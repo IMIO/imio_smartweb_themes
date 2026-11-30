@@ -94,3 +94,9 @@
     }
   }
 }
+
+// Titre h2 « À la une » : masqué visuellement mais conservé pour les
+// technologies d'assistance (hiérarchie h1 > h2 > h3).
+.a-la-une.focus .section-title {
+  @include visually-hidden;
+}

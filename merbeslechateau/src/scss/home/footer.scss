@@ -115,3 +115,12 @@ footer .image.d-block.w-100 svg {
 body footer#portal-footer-wrapper .smartweb-footer .sectiontext {
   max-width: 100%;
 }
+
+// Lien d'évitement « Aller à la navigation » : la règle blanche du pied de
+// page l'emportait sur celle de la base, d'où un texte blanc sur fond blanc au focus.
+#portal-footer-wrapper
+  #portal-footer
+  #smartweb-footer
+  a.skip-before-footer.show-on-focus {
+  color: #000 !important;
+}
