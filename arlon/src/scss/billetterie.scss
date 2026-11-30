@@ -44,6 +44,13 @@
   }
 }
 
+// PC (≥ lg) : le bouton est repoussé à droite de la zone de menu, juste avant E-guichet.
+@include media-breakpoint-up(lg) {
+  #portal-globalnav > li.nav_billetterie {
+    margin-left: auto;
+  }
+}
+
 // Menu burger (< lg) : le thème de base impose couleur et padding en !important
 // sur les entrées de premier niveau et une bordure basse sur .nav-link.
 // On reprend la main avec la même spécificité, pour ce seul bouton.
