@@ -17,6 +17,45 @@
   display: block;
 }
 
+// Menu ouvert (#portal-globalnav.activated) : les liens passent en blanc ($nav-link-open-color)
+// pour se détacher du voile sombre. Le fond blanc de l'en-tête est retiré tant que le menu
+// est ouvert, sinon ce serait du blanc sur blanc.
+@include media-breakpoint-up(md) {
+  #portal-header #portal-header-top:has(#portal-globalnav.activated)::after {
+    display: none;
+  }
+
+  // Entrée dont le sous-menu est ouvert : la base impose son vert en !important (3,9:1 sur le
+  // voile, trop faible), d'où le !important ici. Voir $nav-link-active-open-color.
+  #portal-globalnav-wrapper
+    #portal-globalnav-collapse
+    #portal-globalnav
+    > li.show-nav.has_subtree
+    > a {
+    color: $nav-link-active-open-color !important;
+  }
+}
+
+// Chevrons et soulignement du menu : l'image de base est verte (2,4:1 sur blanc). On garde
+// cette image comme masque et on la colore selon l'état : foncé sur fond clair, clair sur
+// le voile sombre du menu ouvert.
+@include media-breakpoint-up(lg) {
+  #portal-globalnav > li.has_subtree > a::after {
+    background: $nav-link-active-color;
+    mask: $nav-link-drop center / contain no-repeat;
+  }
+
+  #portal-globalnav.activated > li.has_subtree > a {
+    &::before {
+      background-color: $nav-link-active-open-color;
+    }
+
+    &::after {
+      background: $nav-link-active-open-color;
+    }
+  }
+}
+
 // sub header
 html:has(body.section-home-page) {
   overflow-x: hidden;
