@@ -1,0 +1,63 @@
+// Bouton « BILLETTERIE » du menu principal (lien externe vers la billetterie).
+// Contrastes (WCAG AA) : #fff sur $billetterie-bg ≈ 15:1 ; $billetterie-bg sur #fff idem.
+// Cible tactile ≥ 44 px, état de focus visible, bordure conservée en mode contraste élevé.
+
+#portal-globalnav > li.nav_billetterie > a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  margin: -10px 0; // recentre le bouton (44 px) sur la ligne de texte (24 px) des autres entrées
+  padding: 0.5rem 1.25rem;
+  border: 2px solid $billetterie-bg;
+  border-radius: 50px;
+  background: $billetterie-bg;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+  }
+
+  // Pictogramme « lien externe » décoratif (le lien s'ouvre dans un nouvel onglet)
+  &::after {
+    content: "";
+    width: 0.8em;
+    height: 0.8em;
+    background-color: currentcolor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 3h9v9M13 3 3 13' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: #fff;
+    color: $billetterie-bg;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $primary-svg;
+    outline-offset: 3px;
+  }
+}
+
+// Menu burger (< lg) : le thème de base impose couleur et padding en !important
+// sur les entrées de premier niveau et une bordure basse sur .nav-link.
+// On reprend la main avec la même spécificité, pour ce seul bouton.
+@include media-breakpoint-down(lg) {
+  #portal-globalnav-collapse #portal-globalnav > li.nav_billetterie > a {
+    width: fit-content;
+    margin: 6.5px 0; // 44 + 13 = 57 px : même hauteur qu'une entrée standard, rien ne bouge en dessous
+    padding: 0.5rem 1.25rem !important;
+    border: 2px solid $billetterie-bg;
+    color: #fff !important;
+
+    &:hover,
+    &:focus-visible {
+      color: $billetterie-bg !important;
+    }
+  }
+}
