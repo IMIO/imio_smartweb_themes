@@ -104,6 +104,20 @@ $enable-roboto-webfont: false;
   font-family: $font-family-title;
 }
 
+// Menu ouvert : le voile sombre de la base (.mask-menu) recouvre l'en-tête, mais E-guichet
+// reste en $primary (contraste 1,03:1). Il passe en blanc tant que le voile est affiché,
+// comme les liens du menu, y compris au survol que la base force en noir.
+body:has(.mask-menu.in)
+  #portal-header
+  #portal-header-top
+  #header-links
+  a.account {
+  &,
+  span {
+    color: #fff !important;
+  }
+}
+
 .contact-type-position {
   background-color: #f1f1f1;
 }

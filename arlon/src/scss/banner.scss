@@ -1,6 +1,22 @@
 #portal-header #portal-header-top::after {
   display: none;
 }
+
+// Menu sticky : en haut de page l'en-tête reste transparent sur la page d'accueil
+// (.sticky-is-top), mais dès qu'il est fixé au scroll il retrouve son fond blanc, sinon
+// le contenu défile derrière les liens.
+#portal-header
+  #portal-header-top:is(.sticky, .sticky-demi-active, .sticky-hidden)::after {
+  display: block;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+}
+
+// Mini-sites (ArlonFolies...) : la bannière sombre passe sous l'en-tête fixe, le fond
+// blanc reste donc en permanence, même en haut de page.
+.is-in-minisite #portal-header #portal-header-top::after {
+  display: block;
+}
+
 // sub header
 html:has(body.section-home-page) {
   overflow-x: hidden;
