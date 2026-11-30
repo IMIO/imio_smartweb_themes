@@ -17,6 +17,25 @@
   display: block;
 }
 
+// Lien « Aller vers arlon.be » (.to-portal) : avec le menu sticky il est en position absolue
+// en haut de page (core). Sur les vues Événements / Annuaire, la base force pourtant le header
+// en `position: relative !important` : le lien se cale alors sur ce header, descend sous le menu
+// fixe et devient invisible. On repasse le header en static (le lien retrouve le haut de la
+// page, comme ailleurs) et on reporte le z-index: 9 de la base sur le lien et les liens
+// d'évitement, pour qu'ils restent au-dessus du filtre sticky de la vue.
+.is-in-minisite.menu-sticky-on-top:is(
+    .portaltype-imio-smartweb-eventsview,
+    .portaltype-imio-smartweb-directoryview
+  )
+  header#content-header {
+  position: static !important;
+
+  .to-portal,
+  .show-on-focus {
+    z-index: 9;
+  }
+}
+
 // Menu ouvert (#portal-globalnav.activated) : les liens passent en blanc ($nav-link-open-color)
 // pour se détacher du voile sombre. Le fond blanc de l'en-tête est retiré tant que le menu
 // est ouvert, sinon ce serait du blanc sur blanc.
