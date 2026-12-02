@@ -1,0 +1,99 @@
+// Bloc « Partenaires » (maquette « Nos partenaires communaux ») : fond blanc,
+// cartes blanches horizontales sur 3 colonnes, la dernière ligne centrée,
+// icône sur carré rose et flèche ↗ à droite.
+
+.sectionlinks.partenaires {
+  padding-top: 100px;
+  padding-bottom: 100px;
+  background: transparent;
+
+  .section-title {
+    margin-bottom: 60px;
+    font-size: 42px;
+    line-height: 1.084;
+  }
+
+  // 1 colonne, 2 dès md, 3 dès lg (espacées de 32 px, comme les actualités).
+  ul.row {
+    --bs-gutter-y: 32px;
+
+    justify-content: center;
+    margin-bottom: 0;
+
+    @include media-breakpoint-up(lg) {
+      --bs-gutter-x: 32px;
+    }
+  }
+
+  li {
+    @include media-breakpoint-up(md) {
+      width: 50%;
+    }
+
+    @include media-breakpoint-up(lg) {
+      width: calc(100% / 3);
+    }
+  }
+
+  .table_display > a {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 28px 24px 28px 30px; // 118 px de haut avec la bordure
+    background: $white;
+    border: 1px solid rgba($black-color, 10%);
+    border-radius: 10px;
+    color: $cg-gris-carte;
+    text-decoration: none;
+    transition: background 0.2s ease;
+
+    // Flèche ↗ (même tracé que les boutons « voir tout »), couleur du texte.
+    &::after {
+      content: "";
+      flex-shrink: 0;
+      width: 12px;
+      height: 12px;
+      margin-left: auto;
+      background-color: $black-color;
+      mask: url("../../assets/svg/fleche-lien.svg") center / contain no-repeat;
+    }
+
+    &:hover,
+    &:focus {
+      background: $primary;
+
+      .table_title span {
+        color: #fff;
+      }
+
+      &::after {
+        background-color: #fff;
+      }
+    }
+  }
+
+  .image.is-icon {
+    display: flex;
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    background: $cg-rose;
+    border-radius: 9px;
+
+    svg {
+      width: 24px;
+      height: 24px;
+      fill: $primary-svg;
+    }
+  }
+
+  .table_title span {
+    color: $cg-gris-carte;
+    font-family: $font-family-title;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.084;
+  }
+}

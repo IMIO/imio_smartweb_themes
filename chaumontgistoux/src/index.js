@@ -30,4 +30,13 @@ $(document).ready(function () {
   if (checkBanner != null) {
     headerCustom.classList.add("header-custom");
   }
+
+  // « Huit villages, Une commune. » : « Huit » en rouge, « Une » en orange
+  document
+    .querySelectorAll(".home-call-action .section-title")
+    .forEach((title) => {
+      title.innerHTML = title.innerHTML
+        .replace(/\bhuit\b/i, '<span class="title-red">$&</span>')
+        .replace(/\bune\b/i, '<span class="title-orange">$&</span>');
+    });
 });

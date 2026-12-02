@@ -1,0 +1,44 @@
+// Pied de page : vague illustrée de la maquette (villages sur une colline
+// verte) posée au début du footer. SVG exporté de Figma, 1452,5 × 168,9 px,
+// optimisé avec svgo.
+
+// Le footer a overflow: hidden : la vague est donc dedans, en haut. Son fond
+// vert ne commence qu'au niveau du sol de la colline (106,9 px sur 168,9 dans
+// la maquette), pour que le haut de la vague reste sur le fond de la page.
+
+#portal-footer-wrapper {
+  // Largeur de la vague : 1452,5 px max, 1rem de marge de chaque côté.
+  --vague-largeur: min(1452.5px, 100vw - 2rem);
+  --vague-sol: calc(var(--vague-largeur) * 106.9 / 1452.5);
+
+  background: linear-gradient(
+    transparent var(--vague-sol),
+    $footer-bg var(--vague-sol)
+  );
+
+  &::before {
+    content: "";
+    display: block;
+    width: var(--vague-largeur);
+    margin: 0 auto;
+    aspect-ratio: 1452.5 / 168.9;
+    background: url("../../assets/svg/vague-footer.svg") center / contain
+      no-repeat;
+  }
+
+  // Tous les titres et textes en blanc, y compris ceux des sections ajoutées
+  // dans le pied de page (titres en $font-title-color et liens en $primary
+  // sinon). Le lien d'évitement (.show-on-focus) garde son style au focus.
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  li,
+  span,
+  a:not(.show-on-focus) {
+    color: #fff;
+  }
+}

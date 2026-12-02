@@ -1,0 +1,75 @@
+// Bloc « Participez » (classe espace-citoyen-bloc) : fond vert, cartes sombres.
+
+.sectionlinks.espace-citoyen-bloc {
+  background: $primary;
+  box-shadow: 0 0 0 100vmax $primary;
+  clip-path: inset(0 -100vmax);
+
+  // Les lignes (z-index -1) restent au-dessus du fond vert.
+  isolation: isolate;
+
+  // Deux lignes blanches de la maquette (SVG exportés de Figma), aux bords
+  // gauche et droit de l'écran. Elles commencent au-dessus du bloc ; le
+  // clip-path ci-dessus les coupe au haut et au bas du fond vert.
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 calc(50% - 50vw);
+    background:
+      url("../../assets/svg/ligne-participez-gauche.svg") left 0 top -245px no-repeat,
+      url("../../assets/svg/ligne-participez-droite.svg") right 0 top -50px no-repeat;
+    pointer-events: none;
+  }
+
+  .section-title,
+  .table_title span {
+    color: #fff;
+  }
+
+  li {
+    margin-bottom: 1.5rem;
+  }
+
+  .table_display,
+  .table_display > a {
+    height: 100%;
+  }
+
+  .table_display > a {
+    display: block;
+    padding: 1.875rem;
+    background: $cg-vert-carte;
+    border: 1px solid $cg-white-10;
+    border-radius: 6px;
+    text-decoration: none;
+
+    &:hover,
+    &:focus {
+      border-color: $cg-corail;
+    }
+  }
+
+  .image.is-icon {
+    display: flex;
+    width: 60px;
+    height: 60px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    background: $cg-corail;
+    border-radius: 4px;
+
+    svg {
+      width: 24px;
+      height: 24px;
+      fill: #fff;
+    }
+  }
+
+  .table_title span {
+    font-family: $font-family-title;
+    font-weight: 700;
+    font-size: 1.125rem;
+  }
+}

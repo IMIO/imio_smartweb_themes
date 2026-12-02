@@ -1,0 +1,77 @@
+// Menu principal en bureau (maquette) : barre grise arrondie, rubriques en
+// pastille orange au survol, au focus clavier, quand leur sous-menu est
+// ouvert et pour la rubrique de la page en cours. Le menu mobile (sous lg)
+// garde les styles de la base.
+
+@include media-breakpoint-up(lg) {
+  #portal-globalnav {
+    // Espace de chaque côté des rubriques : 22 px comme la maquette dès xl,
+    // 12 px entre lg et xl pour que le menu tienne sur une ligne entre le
+    // logo et « Mon compte ».
+    --menu-espace: 12px;
+
+    // Barre à la largeur des rubriques, centrée entre le logo et les liens.
+    width: auto;
+    margin: 0 auto;
+    padding-right: var(--menu-espace);
+    gap: 0;
+    background: $cg-gris-menu;
+    border-radius: 40px;
+
+    @include media-breakpoint-up(xl) {
+      --menu-espace: 22px;
+    }
+
+    // Même spécificité que la règle de la base (li.has_subtree > a), qui
+    // remet le padding à 0 : on passe par .nav-link.
+    > li > a.nav-link {
+      padding: 25px var(--menu-espace); // 68 px de haut, comme la maquette
+      border-radius: 40px;
+      font-weight: 700;
+      line-height: normal;
+      text-transform: capitalize;
+      white-space: nowrap;
+      transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+
+      // Soulignement de la base remplacé par la pastille.
+      &::before {
+        display: none;
+      }
+
+      // Flèche des sous-menus : dessinée en masque pour prendre la couleur
+      // du texte (blanche sur la pastille).
+      &::after {
+        background: currentcolor;
+        mask: $nav-link-drop center / contain no-repeat;
+      }
+
+      &:hover,
+      &:focus-visible {
+        background: $cg-corail;
+        color: #fff;
+      }
+    }
+
+    > li.inPath > a.nav-link {
+      background: $cg-corail;
+      color: #fff;
+    }
+  }
+
+  // Rubrique dont le sous-menu est ouvert. La base force la couleur avec
+  // !important sur ce sélecteur : même sélecteur, même !important.
+  #portal-globalnav-wrapper
+    #portal-globalnav-collapse
+    #portal-globalnav
+    > li.show-nav.has_subtree
+    > a {
+    background: $cg-corail;
+    color: #fff !important;
+  }
+}

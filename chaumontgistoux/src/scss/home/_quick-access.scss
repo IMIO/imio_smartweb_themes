@@ -1,0 +1,104 @@
+// « Accédez en un clic » (maquette) : fond beige pleine largeur, titre à
+// gauche, tuiles centrées en colonnes de 194 px, filet bas de 5 px en
+// alternance corail (variable $quick-access-shadow) / vert.
+
+.sectionlinks.quick-access {
+  padding-top: 48px;
+  padding-bottom: 100px;
+
+  // Fond pleine largeur peint hors de la boîte (border-image-outset) :
+  // contrairement à 100vw, il ne crée pas de défilement horizontal, et
+  // contrairement à clip-path, il ne coupe pas les fleurs ci-dessous.
+  border-image: linear-gradient($grey-bg, $grey-bg) fill 0 / 0 / 0 100vmax;
+
+  // Les fleurs (z-index -1) restent au-dessus du fond de la section.
+  isolation: isolate;
+
+  // Fleurs décoratives au bord gauche de l'écran, à cheval sur le bas du
+  // hero et le haut de cette section (SVG de la maquette, 147 × 378 px).
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -292px;
+    left: calc(50% - 50vw);
+    width: 147px;
+    height: 378px;
+    background: url("../../assets/svg/fleurs-gauche.svg") no-repeat;
+    pointer-events: none;
+  }
+
+  .section-title {
+    max-width: 553px;
+    color: $font-title-color;
+    font-size: 42px;
+    line-height: 1.084;
+  }
+
+  .body-section {
+    ul {
+      --bs-gutter-x: 0;
+
+      gap: 2rem 44px;
+      margin-bottom: 0;
+    }
+
+    // Colonnes de 150 px (+ 44 px d'écart = 194 px) : un intitulé long
+    // passe sur deux lignes comme sur la maquette.
+    li {
+      flex: 0 0 150px;
+      width: 150px;
+    }
+
+    .table_title span {
+      display: block;
+      line-height: 1.084;
+    }
+
+    // Survol et focus clavier : la tuile s'enfonce sur son filet comme une
+    // touche pressée. Elle descend de 3 px et le filet passe de 5 à 2 px :
+    // le bas du filet ne bouge pas. L'intitulé se souligne.
+    li a {
+      .image.d-block {
+        transition:
+          transform 0.15s ease,
+          box-shadow 0.15s ease;
+
+        @media (prefers-reduced-motion: reduce) {
+          transition: none;
+        }
+      }
+
+      &:hover,
+      &:focus-visible {
+        .image.d-block {
+          transform: translateY(3px);
+          box-shadow: 0 2px 0 $cg-corail;
+        }
+
+        .table_title span {
+          text-decoration: underline;
+        }
+      }
+
+      &:focus-visible {
+        outline: 3px solid $primary;
+        outline-offset: 4px;
+        border-radius: 9px;
+      }
+    }
+
+    li:nth-child(even) a:is(:hover, :focus-visible) .image.d-block {
+      box-shadow: 0 2px 0 $primary;
+    }
+  }
+
+  li:nth-child(even) a .image.d-block {
+    background: $cg-vert-pale;
+    box-shadow: 0 5px 0 $primary;
+
+    svg {
+      fill: $primary;
+    }
+  }
+}

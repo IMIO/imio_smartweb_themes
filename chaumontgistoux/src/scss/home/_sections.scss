@@ -1,0 +1,221 @@
+// Fonds de section et cartes : pas de variable de fond pour l'à la une
+// et les actualités, ni de style pour les cartes en vue « liste ».
+
+.a-la-une {
+  background: $grey-bg;
+  box-shadow: 0 0 0 100vmax $grey-bg;
+  clip-path: inset(0 -100vmax);
+}
+
+.a-la-une .swiper-slide > a {
+  @include media-breakpoint-up(lg) {
+    border: 1px solid $cg-border;
+    border-radius: $global-radius;
+    background: $white;
+  }
+}
+
+// Actualités (fond beige) et agenda (fond blanc) -------------------------
+// Les deux sections sont déjà en pleine largeur (100vw) dans la base.
+
+.sectionnews {
+  background: $grey-bg;
+
+  // Les décors (z-index -1) restent au-dessus du fond de la section.
+  isolation: isolate;
+
+  // Décors de la maquette, exportés de Figma : ligne à gauche, ligne à
+  // droite (elles s'arrêtent au bas de la section) et église posée en
+  // bas à droite.
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background:
+      url("../../assets/svg/ligne-actualites-gauche.svg") left 101px top -8px no-repeat,
+      url("../../assets/svg/ligne-actualites-droite.svg") right 0 top 371px
+        no-repeat,
+      url("../../assets/svg/eglise.svg") right bottom no-repeat;
+    pointer-events: none;
+  }
+}
+
+.sectionnews,
+.sectionevents {
+  .section-title {
+    font-size: 42px;
+    line-height: 1.084;
+  }
+
+  .swiper_category {
+    position: absolute;
+  }
+
+  // Carrousel : bordure des cartes (pas de variable).
+  .swiper-slide > a {
+    border: 1px solid $cg-border;
+  }
+
+  // Vue « liste » : 3 colonnes espacées de 32 px, sans puces. Sous lg,
+  // l'espacement par défaut (24 px) : 32 px déborderait de l'écran.
+  .body-section ul.row {
+    --bs-gutter-y: 32px;
+
+    list-style: none;
+
+    @include media-breakpoint-up(lg) {
+      --bs-gutter-x: 32px;
+    }
+  }
+
+  .table_display {
+    height: 100%;
+  }
+
+  // Carte blanche arrondie. La bordure est une ombre intérieure : la
+  // photo, pleine largeur, la recouvre en haut comme sur la maquette.
+  .table_image {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    padding-bottom: 48px;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: inset 0 0 0 1px $cg-border;
+    text-decoration: none;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+
+    .image {
+      aspect-ratio: 469 / 245;
+      background-position: center;
+      background-size: cover;
+      border-radius: 20px;
+    }
+
+    // Survol et focus clavier : la carte se soulève avec une ombre et le
+    // titre se souligne.
+    &:hover,
+    &:focus-visible {
+      transform: translateY(-4px);
+      box-shadow:
+        inset 0 0 0 1px $cg-border,
+        0 12px 24px rgba($black-color, 12%);
+
+      .table_title {
+        text-decoration: underline;
+      }
+    }
+
+    &:focus-visible {
+      outline: 3px solid $primary;
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+
+      &:hover,
+      &:focus-visible {
+        transform: none;
+      }
+    }
+  }
+
+  .table_category {
+    margin-top: 20px;
+    padding: 0 24px;
+    font-size: 0.875rem;
+  }
+
+  // Date précédée de l'icône calendrier (marges, couleur et taille : voir
+  // plus bas, variables $actu-date-* / $event-date-*).
+  .table_date {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25em;
+    font-weight: 500;
+    line-height: 1.084;
+
+    &::before {
+      content: "";
+      width: 18px;
+      height: 20px;
+      margin-right: 4px;
+      background: url("../../assets/svg/calendrier.svg") no-repeat;
+    }
+  }
+
+  .table_title {
+    padding: 0 24px;
+    color: $primary;
+    font-family: $font-family-title;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .table_description {
+    padding: 0 24px;
+
+    p {
+      margin: 8px 0 0;
+
+      &:empty {
+        display: none;
+      }
+    }
+  }
+
+  // Bouton « voir tout » : flèche ↗ à droite du texte. Le ::after de la
+  // base (soulignement) est réutilisé ; il prend la couleur du texte, donc
+  // devient blanc au survol.
+  .see_all a {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+
+    &::after,
+    &:hover::after,
+    &:focus::after {
+      position: static;
+      width: 12px;
+      height: 12px;
+      background-color: currentcolor;
+      mask: url("../../assets/svg/fleche-lien.svg") center / contain no-repeat;
+    }
+  }
+}
+
+// La base n'importe pas sections/_se-table-view, qui appliquait les
+// variables de date à la vue « liste » : on les applique ici.
+.sectionnews .table_date {
+  margin: $actu-date-margin;
+  padding: $actu-date-padding;
+  color: $actu-date-color;
+  font-size: $actu-date-font-size;
+}
+
+// Dates d'événement au format « Le 07/05 » / « Du 03/12 au 05/12 ».
+.sectionevents .table_date {
+  margin: $event-date-margin;
+  padding: $event-date-padding;
+  color: $event-date-color;
+  font-size: $event-date-font-size;
+
+  > div {
+    display: flex;
+  }
+
+  .from_on,
+  .to {
+    margin-right: 0.25em;
+  }
+
+  .day::after {
+    content: "/";
+  }
+}

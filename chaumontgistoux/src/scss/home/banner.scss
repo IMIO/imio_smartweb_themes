@@ -1,0 +1,192 @@
+// Icône flèche des liens (carré blanc), trait de la couleur $color.
+// escape-svg() vient de Bootstrap : il encode « # », « < » et « > ».
+@function cg-arrow-icon($color) {
+  @return escape-svg(
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56' fill='none'><rect width='56' height='56' rx='12' fill='white'/><path d='M23.4165 32.5832L32.5832 23.4165M32.5832 31.6665V23.4165H24.3332' stroke='#{$color}' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/></svg>")
+  );
+}
+
+// Le hero n'a deux colonnes qu'à partir de xxl (1400 px) : en dessous, le
+// titre (≈ 600 px) et l'anneau (644 px) se chevauchent. On masque alors le
+// slider et la section « Huit villages » reprend sa place dans la page.
+
+// Slider en rond, entouré de l'anneau des villages (maquette) :
+// anneau exporté de Figma en 644 px, photo ronde de 540 px centrée,
+// soit 52 px d'écart de chaque côté.
+.smartweb_herobanner {
+  @include media-breakpoint-down(xxl) {
+    display: none;
+  }
+
+  max-width: 644px;
+  aspect-ratio: 1;
+  right: -50%;
+  transform: initial;
+  background: url("../../assets/svg/anneau-villages.svg") center / contain
+    no-repeat;
+
+  .bannerSwiper {
+    position: absolute;
+    inset: calc(52 / 644 * 100%);
+    height: auto;
+    border-radius: 50%;
+    box-shadow: 0 20px 50px rgba($black-color, 18%);
+
+    // Safari ne découpe pas en rond les slides animées sans nouveau
+    // contexte d'empilement.
+    isolation: isolate;
+  }
+}
+
+// Colonne gauche du hero, posée par-dessus l'en-tête (visiteurs seulement,
+// pour ne pas gêner l'édition).
+body:not(.userrole-authenticated) .home-call-action.sectionlinks {
+  @include media-breakpoint-up(xxl) {
+    position: absolute;
+    top: 160px;
+    padding: 0;
+  }
+}
+
+.home-call-action.sectionlinks {
+  // Sous 992 px, la base centre les .row de la page d'accueil : les marges
+  // automatiques (ici et sur les liens) gardent le bloc aligné à gauche,
+  // comme le reste de la page.
+  margin-right: auto;
+
+  // Au-dessus des fleurs décoratives de la section « En un clic »
+  // (voir _quick-access.scss), qui remontent sous les cartes.
+  z-index: 1;
+  background-color: transparent;
+  max-width: 654px;
+  font-family: Arimo, sans-serif;
+
+  .section-container {
+    padding: 0;
+  }
+
+  // Surtitre « Bienvenue » au-dessus du titre, précédé d'un filet rouge
+  // de 56 × 4 px dessiné par le dégradé (maquette).
+  .section-container::before {
+    content: "Bienvenue";
+    display: block;
+    margin-bottom: 32px;
+    padding-left: 72px; // filet de 56 px + 16 px d'écart
+    background: linear-gradient($cg-tomate, $cg-tomate) left center / 56px 4px
+      no-repeat;
+    color: $cg-gris-fonce;
+    font-family: $font-family-base;
+    font-size: clamp(1.75rem, 5vw, 44px); // 44 px dès 880 px de large
+    font-weight: 700;
+    line-height: normal;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    font-family: $font-family-title;
+    font-size: clamp(2.75rem, 9vw, 84px); // 84 px dès 933 px de large
+
+    .title-red {
+      color: $red;
+    }
+
+    .title-orange {
+      color: $orange;
+    }
+  }
+
+  // Sans gouttière, la .row n'a plus sa marge négative de -12px :
+  // les cadres des liens s'alignent sur le bord gauche du titre.
+  .row {
+    --bs-gutter-x: 0;
+
+    gap: 10px 0;
+  }
+
+  ul li {
+    margin-right: auto;
+    border-radius: 16px;
+    max-width: 460px;
+    transition: background-color 0.2s ease;
+
+    // Le lien remplit tout le cadre : toute la surface survolée est cliquable.
+    a {
+      display: block;
+      padding: 1rem;
+      border-radius: 16px;
+
+      // Focus clavier : anneau blanc dans le cadre (contraste > 6:1 sur les
+      // deux fonds).
+      &:focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: -8px;
+      }
+    }
+
+    a,
+    span {
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .table_title {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+
+      &::after {
+        content: "";
+        flex-shrink: 0;
+        width: 56px;
+        height: 56px;
+        margin-left: auto;
+        background: no-repeat center / contain;
+        transition: transform 0.2s ease;
+      }
+    }
+
+    // Survol et focus clavier : fond plus sombre, la flèche part vers le haut
+    // à droite.
+    &:hover,
+    &:has(a:focus-visible) {
+      .table_title::after {
+        transform: translate(4px, -4px);
+      }
+    }
+
+    // La flèche prend la couleur du fond de son cadre.
+    &:nth-child(odd) {
+      background-color: $red;
+
+      .table_title::after {
+        background-image: cg-arrow-icon($red);
+      }
+
+      &:hover,
+      &:has(a:focus-visible) {
+        background-color: color-mix(in srgb, $red, #000 20%);
+      }
+    }
+
+    &:nth-child(even) {
+      background-color: $green;
+
+      .table_title::after {
+        background-image: cg-arrow-icon($green);
+      }
+
+      &:hover,
+      &:has(a:focus-visible) {
+        background-color: color-mix(in srgb, $green, #000 35%);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &,
+      .table_title::after {
+        transition: none;
+      }
+    }
+  }
+}
