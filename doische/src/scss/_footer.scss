@@ -394,6 +394,13 @@
   }
 }
 
+// La base (base/src/scss/_trucaverif.scss) réduit à 0px de large, en !important, les icônes de la
+// section de liens dont l'identifiant est « liens-utiles » : on leur rend leurs 20px.
+// Même sélecteur que la base (identifiant compris) pour l'emporter.
+#portal-footer-wrapper .smartweb-footer #body-section-liens-utiles a .image {
+  width: 20px !important;
+}
+
 // Barre du bas : fond plus sombre (blanc 16,6:1), liens légaux à gauche, mention iMio à droite
 #portal-colophon {
   margin: 0;
