@@ -197,6 +197,17 @@
         display: inline-flex;
         font-size: 20px;
       }
+
+      // Site internet : adresse en toutes lettres, à la taille du texte, passe à la ligne
+      li.website {
+        flex-basis: 100%;
+
+        a {
+          display: inline;
+          font-size: 16px;
+          overflow-wrap: anywhere;
+        }
+      }
     }
 
     // Adresse : icône repère à gauche, rue / localité / pays empilés à droite

@@ -177,6 +177,39 @@ $contact-text-color: $doische-ink; // 15,7:1 sur $doische-card
         text-decoration: none;
       }
     }
+
+    // Site internet : rangé par Plone avec les réseaux sociaux, mais affiché en toutes lettres
+    // (adresse complète) : lien texte sur toute la largeur, pas de rond
+    li.website {
+      flex-basis: 100%;
+      order: -1; // au-dessus des ronds des réseaux sociaux
+
+      a {
+        display: inline;
+        width: auto;
+        height: auto;
+        border-radius: 0;
+        background: none;
+        color: $doische-ink; // 15,7:1 sur la carte
+        font-size: 16px;
+        line-height: 1.5;
+        overflow-wrap: anywhere; // les longues adresses passent à la ligne sans déborder
+        text-decoration: underline $doische-ink;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 3px;
+        transition:
+          color $doische-hover-fade,
+          text-decoration-color $doische-hover-fade;
+
+        &:hover,
+        &:focus-visible {
+          background: none;
+          color: $doische-blue; // 6,9:1 sur la carte
+          text-decoration: underline $doische-green;
+          text-decoration-thickness: 2px;
+        }
+      }
+    }
   }
 
   .contact_address span {
