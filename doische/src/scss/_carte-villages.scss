@@ -6,7 +6,9 @@
 // Section texte Plone de classe « carte-village » : premier paragraphe = titre,
 // deuxième = texte, troisième = liens vers les villages séparés par des retours à la ligne.
 
-.sectiontext.carte-village {
+// Préfixé par #portal-column-content : avec la seule classe, la base l'emporte
+// (.sectiontext .section-text .body-section.figure-top la remet en colonne, image au-dessus)
+#portal-column-content .sectiontext.carte-village {
   // Pleine largeur, centrée par marges (pas de demi-pixel, pas de débordement)
   --section-width: calc(100vw - var(--scrollbar-width, 0px));
 
