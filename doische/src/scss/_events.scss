@@ -1,0 +1,328 @@
+// Agenda (Événements) — maquette Figma Doische (node 71:696)
+// Titre Exo 2 48 bleu + vague, 3 cartes sans fond (photo arrondie 260px, catégorie verte,
+// date avec calendrier, titre Exo 2 22), pastilles et bouton « Tous les événements ».
+// À gauche : grands arcs gris du blason (calque « forme-bg » de la maquette, node 71:1087).
+
+$event-image-height: 260px;
+
+.sectionevents {
+  // Pleine largeur (pour les arcs), centrée par marges : pas de demi-pixel, pas de débordement
+  --section-width: calc(100vw - var(--scrollbar-width, 0px));
+
+  left: auto;
+  width: var(--section-width);
+  max-width: none;
+  margin-right: calc((100% - var(--section-width)) / 2);
+  margin-left: calc((100% - var(--section-width)) / 2);
+  padding: var(--doische-gap) 0; // rythme commun (_spacing.scss)
+  transform: none;
+  isolation: isolate; // les arcs (z-index -1) restent derrière le contenu de la section
+
+  // Les cartes cachées du carrousel (découpé en clip-path, voir .body-section.swiper)
+  // comptent dans la largeur de la page : on coupe à la largeur de l'écran, sans toucher aux ombres
+  overflow-x: clip;
+
+  // Arcs du blason : 252px hors de l'écran à gauche, seuls leurs bords arrondis se voient
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: calc(
+      var(--doische-gap) - 41px
+    ); // 41px au-dessus du titre, comme la maquette
+    left: -252px;
+    width: 552px;
+    height: 1964.57px;
+    background: url("../../assets/svg/arcs-gauche.svg") no-repeat;
+    pointer-events: none;
+
+    @include media-breakpoint-down(lg) {
+      display: none; // trop près du contenu sur petit écran
+    }
+  }
+
+  .container {
+    padding-right: calc(var(--bs-gutter-x) * 0.5);
+    padding-left: calc(var(--bs-gutter-x) * 0.5);
+  }
+
+  // Titre de section (contenu Plone) : Exo 2 48 bleu, petite vague en dessous
+  .section-title {
+    margin: 0 0 40px;
+    color: $doische-blue; // 7,4:1
+    font-family: $font-family-display;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: left;
+
+    &::after {
+      content: "";
+      display: block;
+      width: 87px;
+      height: 18px;
+      margin-top: 14px;
+      background: url("../../assets/svg/souligne-vague.svg") center / 87px 18px
+        no-repeat; // décor (bleu clair #009fe3)
+    }
+
+    @include media-breakpoint-up(lg) {
+      font-size: 48px;
+    }
+  }
+
+  // Le carrousel masque ce qui dépasse (overflow: hidden), ce qui coupait net les ombres.
+  // On le remplace par une découpe plus large : 22px sur les côtés (les cartes voisines,
+  // à 24px, restent cachées) et assez en haut et en bas pour la carte soulevée et son ombre.
+  .body-section.swiper {
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+    clip-path: inset(-40px -22px -60px);
+
+    .swiper-wrapper {
+      padding-bottom: 0;
+    }
+  }
+
+  // Carte : pas de fond, photo arrondie puis date et titre
+  .swiper-slide {
+    & > a {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-radius: 0;
+      background: transparent;
+    }
+
+    .swiper-image {
+      height: $event-image-height;
+      margin: 0 0 8px; // 18px avec l'écart de 10px
+      padding-bottom: 0;
+      border-radius: 20px;
+      aspect-ratio: auto;
+      background-position: center;
+      background-size: cover;
+      transition:
+        box-shadow $doische-hover-fade,
+        transform $doische-hover-fade;
+    }
+
+    // Catégorie : pastille verte en haut à gauche de la photo
+    .swiper_category {
+      position: absolute;
+      z-index: 1;
+      top: 20px;
+      left: 20px;
+      margin: 0;
+      transition: transform $doische-hover-fade;
+
+      span {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 14px;
+        background: $doische-green;
+        color: #fff; // 4,9:1
+        font-family: $font-family-header;
+        font-size: 14px;
+        font-weight: 700;
+        line-height: normal;
+        text-transform: none;
+      }
+    }
+
+    // Date : calendrier Lucide + « Le 01/12 » ou « Du 04/12 au 06/12 », Nunito Sans 15/600 bleu
+    .swiper_date {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      margin: 0;
+      padding: 0;
+      color: #006daa; // 5,6:1
+      font-family: $font-family-header;
+      font-size: 15px;
+      font-weight: 600;
+
+      &::before {
+        content: "";
+        flex-shrink: 0;
+        width: 16px;
+        height: 16px;
+        margin-right: 2px;
+        background: url("../../assets/svg/lucide-calendar.svg") center / 16px
+          16px no-repeat;
+      }
+
+      > div,
+      span {
+        margin: 0;
+        padding: 0;
+        color: inherit;
+        font: inherit;
+      }
+    }
+
+    .swiper_title {
+      margin: 0;
+      padding: 0;
+
+      h3 {
+        margin: 0;
+        color: $doische-ink; // 16,9:1
+        font-family: $font-family-display;
+        font-size: 22px;
+        font-weight: 600;
+        line-height: 1.3;
+        text-decoration: underline transparent;
+        text-decoration-thickness: 3px;
+        text-underline-offset: 6px;
+        transition:
+          color $doische-hover-fade,
+          text-decoration-color $doische-hover-fade;
+      }
+    }
+
+    .swiper_description {
+      display: none; // absente de la maquette
+    }
+
+    // Survol : photo soulevée de 10px avec une ombre, titre bleu souligné de vert
+    & > a:hover,
+    & > a:focus-visible {
+      .swiper-image,
+      .swiper_category {
+        transform: translateY(-10px);
+
+        @media (prefers-reduced-motion: reduce) {
+          transform: none;
+        }
+      }
+
+      .swiper-image {
+        box-shadow: 0 16px 28px -8px rgb(0 58 92 / 22%); // débord latéral 20px
+      }
+
+      .swiper_title h3 {
+        color: $doische-blue;
+        text-decoration-color: $doische-green;
+      }
+    }
+
+    & > a:focus-visible {
+      outline: 2px solid $doische-blue;
+      outline-offset: 4px;
+    }
+  }
+
+  // Flèches : rondes 44px, gris translucide, au milieu des photos, 18px à l'intérieur des bords
+  .swiper-button-prev,
+  .swiper-button-next {
+    top: $event-image-height * 0.5;
+    width: 44px;
+    height: 44px;
+    margin-top: -22px;
+    border-radius: 22px;
+    background: rgb(207 207 207 / 75%);
+    box-shadow: none;
+    transition: background-color $doische-hover-fade;
+
+    &::after {
+      content: "";
+      display: block;
+      width: 22px;
+      height: 22px;
+      background: #000;
+    }
+
+    &:hover,
+    &:focus-visible {
+      background-color: #fff;
+    }
+  }
+
+  .swiper-button-prev {
+    left: 18px;
+
+    &::after {
+      mask: url("../../assets/svg/lucide-chevron-left.svg") center / 22px 22px
+        no-repeat;
+    }
+  }
+
+  .swiper-button-next {
+    right: 18px;
+
+    &::after {
+      mask: url("../../assets/svg/lucide-chevron-right.svg") center / 22px 22px
+        no-repeat;
+    }
+  }
+
+  // Pastilles cliquables (mixin doische-bullets) : pilule bleu foncé, points à 30 %
+  .swiper-pagination {
+    @include doische-bullets;
+
+    position: static;
+    margin-top: 33px; // 40px jusqu'au point visible
+  }
+
+  // « Voir tous les événements » : pilule blanche à bord bleu + flèche, centrée
+  .see_all {
+    display: flex;
+    justify-content: center;
+    margin: 40px 0 0;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      height: 56px;
+      padding: 0 56px 0 28px; // place de la flèche
+      border: 2px solid $doische-blue;
+      border-radius: 30px;
+      background: #fff url("../../assets/svg/lucide-arrow-right.svg") right 28px
+        center / 18px 18px no-repeat;
+      color: $doische-blue; // 7,4:1
+      font-family: $font-family-header;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      transition:
+        background-color $doische-hover-fade,
+        background-position $doische-hover-fade,
+        color $doische-hover-fade;
+
+      // La base ajoute un trait sous le texte et, au survol comme après un clic (:focus),
+      // retire la bordure et les coins arrondis et réécrit le fond en raccourci
+      // (« background: transparent ») : sans fond complet ici, la flèche se répétait en mosaïque.
+      &::after {
+        display: none;
+      }
+
+      &:focus {
+        border: 2px solid $doische-blue;
+        border-radius: 30px;
+        background: #fff url("../../assets/svg/lucide-arrow-right.svg") right
+          28px center / 18px 18px no-repeat;
+        color: $doische-blue;
+      }
+
+      // Survol (hors maquette) : fond bleu, texte et flèche blancs (7,4:1), flèche qui avance de 6px
+      &:hover,
+      &:focus-visible {
+        border: 2px solid $doische-blue;
+        border-radius: 30px;
+        background: $doische-blue
+          url("../../assets/svg/lucide-arrow-right-white.svg") right 22px center /
+          18px 18px no-repeat;
+        color: #fff;
+      }
+
+      &:focus-visible {
+        outline: 2px solid $doische-blue;
+        outline-offset: 3px;
+      }
+    }
+  }
+}

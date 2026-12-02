@@ -1,0 +1,239 @@
+// Bannière d'accueil — maquette Figma Doische (node 71:548)
+// Photo pleine largeur 775px, voile dégradé à gauche, titre Exo 2 68/700 blanc,
+// flèches rondes grises translucides sous le titre, vague blanche en bas.
+// Hauteur, couleurs et tailles du texte : voir variables.scss (// banner).
+
+// Marges de la maquette à 1728px : texte et flèches à 57px du bord,
+// flèches à 351px du haut (45,3 % des 775px), 27px sous le titre (qui commence à 253px).
+// En pourcentage : titre et flèches restent au-dessus de la vague quand la bannière raccourcit.
+$banner-gutter: 57px;
+$banner-arrows-top: 45.3%; // 351 / 775
+
+// La bannière ne dépasse jamais la hauteur de l'écran (header de 114px compris),
+// pour que la vague reste visible sans défiler ; 480px au minimum.
+$banner-header-height: 114px;
+$banner-min-height: 480px;
+$banner-arrow-size: 56px;
+$banner-arrow-gap: 11px;
+
+// La vague sert de transition vers la section suivante : pas de marge sous le header
+#portal-header:has(.smartweb_herobanner) {
+  margin-bottom: 0;
+}
+
+.smartweb_herobanner {
+  // 100vw inclut la barre de défilement : --scrollbar-width est posé par index.js
+  --banner-width: calc(100vw - var(--scrollbar-width, 0px));
+
+  // Centrage par marges négatives plutôt que par translateX(-50%) (base) :
+  // la translation tombe souvent sur un demi-pixel, ce qui lisse le bord gauche
+  // de la photo et laisse voir un liseré blanc d'un pixel.
+  left: auto;
+  width: var(--banner-width);
+  margin-right: calc((100% - var(--banner-width)) / 2);
+  margin-left: calc((100% - var(--banner-width)) / 2);
+  transform: none;
+
+  // Contexte d'empilement propre : les z-index internes (vague 2, flèches 10)
+  // restent dans la bannière, qui passe donc sous le voile du menu ouvert (.mask-menu, z-index 1)
+  isolation: isolate;
+
+  // Vague blanche (forme de la maquette), étirée sur toute la largeur
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: -1px; // évite un liseré de photo sous la vague
+    left: 0;
+    // Hauteur proportionnelle à la largeur jusqu'à 1728px (maquette), puis plafonnée :
+    // au-delà, la vague s'étire sans grandir, donc s'aplatit
+    height: min(
+      calc((100vw - var(--scrollbar-width, 0px)) * 179.489 / 1728),
+      179.489px
+    );
+    background: url("../../assets/svg/vague.svg") bottom / 100% 100% no-repeat;
+    pointer-events: none;
+  }
+
+  .bannerSwiper {
+    @include media-breakpoint-up(lg) {
+      height: clamp(
+        #{$banner-min-height},
+        calc(100svh - #{$banner-header-height}),
+        #{$banner-heigh}
+      );
+    }
+
+    // Ordinateur petit écran (992 à 1399px) : 100px de moins que la maquette (775px)
+    @include media-breakpoint-between(lg, xxl) {
+      height: clamp(
+        #{$banner-min-height},
+        calc(100svh - #{$banner-header-height}),
+        #{$banner-heigh - 100px}
+      );
+    }
+
+    // Plus basse en tablette et mobile : la photo est moins rognée sur les côtés
+    @include media-breakpoint-down(lg) {
+      height: 440px;
+    }
+
+    @include media-breakpoint-down(md) {
+      height: 300px;
+    }
+
+    .swiper-slide {
+      // Photo calée en haut : le recadrage coupe le bas, jamais les visages
+      .swiper-banner-image {
+        background-position: center top;
+      }
+
+      // Voile dégradé sur la gauche de la photo, pour la lisibilité du texte blanc.
+      // Au pire (photo blanche), le blanc du titre garde 7:1 sur le voile.
+      .swiper-banner-image::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 63.66%; // 1100 / 1728
+        height: 100%;
+        background: linear-gradient(
+          to right,
+          rgb(1 15 20 / 74%),
+          rgb(1 15 20 / 0%)
+        );
+
+        @include media-breakpoint-down(md) {
+          width: 100%;
+        }
+      }
+
+      // Bloc de texte calé au-dessus des flèches : il grandit vers le haut
+      // si la diapositive a une description ou un lien.
+      .swiper-banner-content-wrapper {
+        position: absolute;
+        bottom: calc(100% - #{$banner-arrows-top} + 27px);
+        left: $banner-gutter;
+        width: auto;
+        max-width: calc(100% - #{$banner-gutter * 2});
+        padding: 0;
+
+        @include media-breakpoint-down(lg) {
+          bottom: auto;
+          top: 120px;
+        }
+
+        @include media-breakpoint-down(md) {
+          top: 72px;
+          left: 16px;
+          max-width: calc(100% - 32px);
+        }
+      }
+
+      // Même chemin que la base (wrapper inclus) pour l'emporter sur ses tailles
+      .swiper-banner-content-wrapper .swiper-banner-content {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        width: auto;
+
+        .swiper-banner-title {
+          font-family: $font-family-display;
+          font-weight: 700;
+          line-height: 1.05;
+
+          @include media-breakpoint-down(lg) {
+            font-size: 52px;
+          }
+
+          @include media-breakpoint-down(md) {
+            font-size: 38px;
+          }
+        }
+
+        // Description masquée : la maquette n'affiche que le titre
+        .swiper-banner-description {
+          display: none;
+        }
+
+        // Lien de la diapositive (hors maquette) : blanc, souligné vert au survol
+        .swiper-banner-link a {
+          color: #fff;
+          font-family: $font-family-header;
+          font-size: 18px;
+          font-weight: 700;
+          text-decoration: underline;
+          text-decoration-thickness: 3px;
+          text-underline-offset: 6px;
+          transition: text-decoration-color $doische-hover-fade;
+
+          &:hover,
+          &:focus {
+            text-decoration-color: $doische-green;
+          }
+
+          &:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 4px;
+          }
+        }
+      }
+    }
+  }
+
+  // Flèches : rondes 56px, gris translucide, chevrons Lucide noirs (masque)
+  .swiper-button-prev,
+  .swiper-button-next {
+    top: $banner-arrows-top;
+    right: auto;
+    width: $banner-arrow-size;
+    height: $banner-arrow-size;
+    margin: 0;
+    border-radius: $banner-arrow-size * 0.5;
+    background: rgb(207 207 207 / 75%);
+    transition: background-color 0.15s ease;
+
+    &::after {
+      content: "";
+      display: block;
+      width: 26px;
+      height: 26px;
+      background: #000;
+    }
+
+    // Survol (hors maquette) : fond blanc plein
+    &:hover,
+    &:focus-visible {
+      background-color: #fff;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+    }
+
+    @include media-breakpoint-down(lg) {
+      display: none;
+    }
+  }
+
+  .swiper-button-prev {
+    left: $banner-gutter;
+
+    &::after {
+      mask: url("../../assets/svg/lucide-chevron-left.svg") center / 26px 26px
+        no-repeat;
+    }
+  }
+
+  .swiper-button-next {
+    left: $banner-gutter + $banner-arrow-size + $banner-arrow-gap;
+
+    &::after {
+      mask: url("../../assets/svg/lucide-chevron-right.svg") center / 26px 26px
+        no-repeat;
+    }
+  }
+}

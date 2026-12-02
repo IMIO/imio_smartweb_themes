@@ -1,0 +1,253 @@
+// Sections de liens des pages intérieures
+// Selon le contenu :
+//   - lien à image (grille ou carrousel) : carte gris-bleu, image arrondie en retrait, la carte monte au survol ;
+//   - lien à icône : carte à pastille (mixin doische-icon-link-card) ;
+//   - lien sans image : ligne gris-bleu arrondie avec rond flèche à droite.
+// Le nombre de colonnes reste celui choisi dans Plone (nb d'éléments par lot).
+// Les blocs « maison » (accès rapides, bon à savoir, partenaires) gardent leurs propres styles.
+
+#{$doische-interior}
+  .sectionlinks:not(.quick-access, .bon-a-savoir, .nos-partenaires-bloc) {
+  ul.row {
+    --bs-gutter-x: 24px;
+    --bs-gutter-y: 24px;
+
+    padding-left: 0;
+
+    > li {
+      list-style: none;
+    }
+  }
+
+  .table_display {
+    height: 100%;
+  }
+
+  // ——— Lien à image (grille) ———
+  a.table_image:has(> .image.is-image) {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    height: 100%;
+    padding: 12px 12px 20px;
+    border-radius: 24px;
+    background: $doische-card;
+    text-decoration: none;
+    transition: transform $doische-hover-fade;
+
+    .image.is-image {
+      margin: 0;
+      border-radius: 16px;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+  }
+
+  .display-carre a.table_image .image.is-image {
+    aspect-ratio: 1;
+  }
+
+  // ——— Lien à image (carrousel) ———
+  .body-section.swiper {
+    // 12px de marge en haut : la carte survolée monte sans être coupée
+    margin-top: -12px;
+    padding-top: 12px;
+
+    .swiper-wrapper {
+      padding-bottom: 0;
+    }
+  }
+
+  .swiper-slide {
+    height: auto;
+  }
+
+  .swiper-slide > a.swiper_link {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    height: 100%;
+    padding: 12px 12px 20px;
+    border-radius: 24px;
+    background: $doische-card;
+    text-decoration: none;
+    transition: transform $doische-hover-fade;
+
+    .swiper-image {
+      width: 100%;
+      margin: 0;
+      border-radius: 16px;
+      background-position: center;
+      background-size: cover;
+    }
+
+    .swiper_title h3 {
+      margin: 0;
+    }
+  }
+
+  // Titre commun aux cartes à image (grille et carrousel) : Exo 2 encre
+  a.table_image:has(> .image.is-image) .table_title,
+  a.swiper_link .swiper_title {
+    margin: 0;
+    padding: 0 8px;
+
+    span,
+    h3 {
+      @include doische-hover-underline;
+
+      color: $doische-ink; // 15,7:1 sur $doische-card
+      font-family: $font-family-display;
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+  }
+
+  // Survol des cartes à image : la carte monte de 10px, titre bleu souligné de vert
+  a.table_image:has(> .image.is-image),
+  .swiper-slide > a.swiper_link {
+    &:hover,
+    &:focus-visible {
+      transform: translateY(-10px);
+
+      @media (prefers-reduced-motion: reduce) {
+        transform: none;
+      }
+
+      span,
+      h3 {
+        color: $doische-blue; // 6,9:1
+        text-decoration-color: $doische-green;
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid $doische-blue;
+      outline-offset: 3px;
+    }
+  }
+
+  // ——— Lien à icône ———
+  a.table_image:has(> .image.is-icon) {
+    @include doische-icon-link-card;
+  }
+
+  // En liste (1 élément par rangée), la carte haute serait vide : version horizontale
+  // (pastille à gauche, titre à côté, flèche centrée à droite)
+  .nb-items-batch-1 a.table_image:has(> .image.is-icon) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 18px;
+    min-height: 0;
+    padding: 14px 64px 14px 14px;
+    border-radius: 22px;
+
+    &::after {
+      top: 50%;
+      margin-top: -10px;
+      transform: none;
+    }
+
+    &:hover::after,
+    &:focus-visible::after {
+      transform: translate(3px, -3px);
+    }
+  }
+
+  // ——— Lien sans image : ligne comme les fichiers, flèche oblique dans un rond ———
+  a.table_image.no-image {
+    @include doische-row-link(
+      url("../../assets/svg/lucide-arrow-up-right.svg"),
+      translate(3px, -3px)
+    );
+
+    height: 100%;
+
+    .image.d-block {
+      display: none;
+    }
+
+    .table_title {
+      margin: 0;
+
+      span {
+        @include doische-hover-underline;
+
+        color: $doische-ink; // 15,7:1
+        font-family: $font-family-header;
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 1.4;
+      }
+    }
+
+    &:hover .table_title span,
+    &:focus-visible .table_title span {
+      color: $doische-blue; // 6,3:1 sur le gris de survol
+      text-decoration-color: $doische-green;
+    }
+  }
+
+  // ——— Contrôles des carrousels ———
+  .swiper-button-prev,
+  .swiper-button-next {
+    top: 40%;
+    width: 52px;
+    height: 52px;
+    margin: 0;
+    border-radius: 26px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgb(0 58 92 / 18%);
+    transition: background-color $doische-hover-fade;
+
+    &::after {
+      content: "";
+      display: block;
+      width: 22px;
+      height: 22px;
+      background: $doische-blue; // 7,4:1
+      mask: center / 22px 22px no-repeat;
+      transition: background-color $doische-hover-fade;
+    }
+
+    &:hover {
+      background: $doische-blue;
+
+      &::after {
+        background: #fff;
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid $doische-blue;
+      outline-offset: 3px;
+    }
+  }
+
+  .swiper-button-prev {
+    left: 20px;
+
+    &::after {
+      mask-image: url("../../assets/svg/lucide-arrow-left.svg");
+    }
+  }
+
+  .swiper-button-next {
+    right: 20px;
+
+    &::after {
+      mask-image: url("../../assets/svg/lucide-arrow-right.svg");
+    }
+  }
+
+  // Pastilles cliquables, comme à l'accueil
+  .swiper-pagination {
+    @include doische-bullets;
+
+    position: static;
+    margin-top: 21px;
+  }
+}

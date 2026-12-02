@@ -1,0 +1,100 @@
+// Pages intérieures — éléments de la page elle-même
+
+// Titre de la page : comme les titres de l'accueil (Exo 2 bleu + vague), un peu plus petit.
+// Ciblé par sa position (en-tête de #content) : dossiers, collections… ont un simple <h1>.
+// Vues Actualités / Agenda / Annuaire exclues : leur titre est géré par
+// smartweb-webcomponents (en développement), on garde le rendu de base.
+body:not(
+    .portaltype-imio-smartweb-portalpage,
+    .portaltype-imio-smartweb-newsview,
+    .portaltype-imio-smartweb-eventsview,
+    .portaltype-imio-smartweb-directoryview
+  )
+  #content
+  > header
+  h1 {
+  margin: 0 0 24px;
+  color: $doische-blue; // 7,4:1
+  font-family: $font-family-display;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
+
+  &::after {
+    content: "";
+    display: block;
+    width: 87px;
+    height: 18px;
+    margin-top: 14px;
+    background: url("../../assets/svg/souligne-vague.svg") left center / 87px
+      18px no-repeat; // décor
+  }
+
+  @include media-breakpoint-up(md) {
+    font-size: 44px;
+  }
+}
+
+// Titres des sections de la page (texte, liens, fichiers, galerie, contact…) : Exo 2 encre, sans vague.
+// Les blocs « maison » réutilisables (actualités, agenda, bon à savoir…) gardent leur grand titre.
+#{$doische-interior}
+  .sortable-section:not(
+    .sectionnews,
+    .sectionevents,
+    .quick-access,
+    .bon-a-savoir,
+    .bulletins-communaux-bloc,
+    .nos-partenaires-bloc,
+    .bloc-newsletter
+  )
+  .section-title {
+  display: block;
+  margin: 0 0 24px;
+  padding: 0;
+  color: $doische-ink; // 16,9:1
+  font-family: $font-family-display;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: left;
+
+  // Pas de décor (la base des fichiers prévoit un ::before)
+  &::before {
+    display: none;
+  }
+
+  @include media-breakpoint-down(md) {
+    margin-bottom: 18px;
+    font-size: 22px;
+  }
+}
+
+// Liens des sections texte : soulignés encre ; au survol, texte bleu souligné de vert.
+// (Les ancres vides des sections n'ont pas de href.)
+#{$doische-interior} .sectiontext .body-section .text a[href] {
+  @include doische-hover-underline($offset: 3px);
+
+  color: $doische-ink; // 16,9:1
+  text-decoration-color: $doische-ink;
+
+  &:hover,
+  &:focus-visible {
+    color: $doische-blue; // 7,4:1
+    text-decoration-color: $doische-green;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $doische-blue;
+    outline-offset: 2px;
+  }
+}
+
+// Encadré « mark » (vert clair arrondi : variables $mark-* dans variables.scss) :
+// ses liens suivent la règle ci-dessus (encre, bleus soulignés de vert au survol ;
+// souligné vert 4,2:1 sur le fond de l'encadré).
+
+// Chaque section forme son propre contexte d'empilement : les z-index internes (Swiper…)
+// restent dans la section et passent sous le voile du menu principal (.mask-menu).
+#{$doische-interior} .sortable-section {
+  isolation: isolate;
+}

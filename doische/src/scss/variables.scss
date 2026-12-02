@@ -1,11 +1,30 @@
 //*// COLORS
+// Palette maquette Figma Doische (contrastes mesurés sur blanc)
+$doische-ink: #1d1d1b !default; // texte du menu — 16,9:1
+$doische-blue: #005a8c !default; // boutons du header — 7,4:1 (blanc sur bleu : 7,4:1)
+$doische-green: #008249 !default; // chevrons du menu — 4,9:1 (WCAG 1.4.11 : 3:1 requis)
+
+// Fondu commun des survols : soulignés et couleur du texte
+$doische-hover-fade: 0.3s ease !default;
+
+// Pied de page : bleu nuit (blanc 14:1)
+$doische-night: #002a43 !default;
+$doische-footer-gap: 64px !default; // écart des tiers : carte des villages et pied de page
+
 $primary: #222831 !default;
-$primary-svg: #235789 !default;
+$primary-svg: #005a8c !default;
 
 //*// TYPOGRAPHY
 
 @import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&display=swap");
+
+$font-family-header: "Nunito Sans", sans-serif !default;
+$font-family-display: "Exo 2", sans-serif !default; // titre de la bannière
+$font-family-footer: "Outfit", sans-serif !default; // titres du pied de page (maquette)
 
 $font-family-base: "Roboto", sans-serif !default;
 $font-family-title: "Nunito", sans-serif !default;
@@ -62,15 +81,16 @@ $swiper-raduis: 50px !default;
 $swipper-bullet-color: $primary-svg !default;
 
 //*// HEADER
-$main-logo-max-width: 115px !default;
-$header-top-padding: 1rem 0 !default;
+// Maquette : header 114px de haut, logo 258×78, menu Nunito Sans 17/700
+$main-logo-max-width: 258px !default;
+$header-top-padding: 18px 0 !default;
 $header-top-background: #fff !default;
-$header-center-nav: false !default;
-$header-nav-margin: 0 1rem 0 1rem !default;
-$header-nav-link-color: $primary !default;
-$header-nav-link-font-size: 16px !default;
-$header-nav-link-font-family: $font-family-base !default;
-$header-links-color: $primary !default;
+$header-center-nav: true !default;
+$header-nav-margin: 0 !default;
+$header-nav-link-color: $doische-ink !default;
+$header-nav-link-font-size: 17px !default;
+$header-nav-link-font-family: $font-family-header !default;
+$header-links-color: $doische-blue !default;
 $header-links-account-margin: 0 !default;
 $header-links-account-padding: 0 !default;
 $header-links-account-border: solid 0 #000 !default;
@@ -80,7 +100,7 @@ $header-links-account-hover-bg: transparent !default;
 $header-links-account-hover-color: #000 !default;
 $header-search-icon-color: #000 !default;
 $header-search-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1"  width="16" height="16"><path fill="#{url-encoded-color($header-search-icon-color)}" d="M11.08,6.77a4.31,4.31,0,1,0-4.31,4.31h0A4.32,4.32,0,0,0,11.08,6.77Zm4.92,8A1.24,1.24,0,0,1,14.77,16a1.17,1.17,0,0,1-.86-.37l-3.3-3.28a6.77,6.77,0,1,1,1.74-1.74l3.3,3.3A1.25,1.25,0,0,1,16,14.77Z"/></svg>') !default;
-$toggler-color: white !default;
+$toggler-color: "rgb(0,90,140)" !default; // bleu Doische, visible sur fond blanc (7,4:1)
 $header-toggler-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='#{$toggler-color}' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !default;
 
 //bredcrumb
@@ -93,14 +113,14 @@ $nav-mask-background: rgb(15 11 11 / 76%) !default;
 $nav-title-font-family: $font-family-base !default;
 $nav-link-color: $primary !default;
 $nav-link-open-color: $primary !default;
-$nav-link-active-color: $primary-svg !default;
+$nav-link-active-color: $doische-blue !default;
 $nav-link-font-size: initial !default;
 $nav-link-font-weight: 500 !default;
 $nav-link-drop-color: $primary !default;
 $nav-link-drop: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1"  width="8.444" height="5.2"><path d="M.247.254a.831.831 0 0 1 1.2 0l2.78 2.854L7.011.254A.831.831 0 0 1 8.2.264a.882.882 0 0 1 .01 1.215L4.825 4.946a.835.835 0 0 1-.6.254 1.529 1.529 0 0 1-.6-.254L.247 1.479a.882.882 0 0 1 0-1.226Z" fill="#{url-encoded-color($nav-link-drop-color)}"/></svg>') !default;
 $nav-link-drop-color-mobile: #000 !default;
 $nav-link-drop-mobile: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="6" height="9"><path fill="%23000" d="M0.256056 8.20064C0.175109 8.12308 0.110695 8.02993 0.0666899 7.92682C0.0226851 7.82371 -3.21599e-08 7.71275 -3.70604e-08 7.60064C-4.19609e-08 7.48853 0.0226851 7.37758 0.0666899 7.27447C0.110695 7.17135 0.175109 7.07821 0.256056 7.00064L3.11006 4.22064L0.256055 1.43664C0.177451 1.35858 0.11525 1.26558 0.0731093 1.16312C0.030969 1.06067 0.00974056 0.950818 0.0106723 0.840037C0.011604 0.729257 0.034677 0.619781 0.0785346 0.518048C0.122392 0.416314 0.186149 0.324378 0.266055 0.247643C0.428692 0.0905508 0.64545 0.00192103 0.871559 6.00434e-05C1.09767 -0.00180095 1.31586 0.0832488 1.48106 0.237643L4.94806 3.62264C5.02845 3.70052 5.09236 3.79377 5.13599 3.89685C5.17963 3.99992 5.20209 4.11071 5.20206 4.22264C5.16148 4.43857 5.07485 4.64321 4.94806 4.82264L1.48106 8.20064C1.31659 8.35962 1.0968 8.44849 0.868056 8.44849C0.639315 8.44849 0.41952 8.35962 0.255056 8.20064L0.256056 8.20064Z" /></svg>') !default;
-$nav-first-level-gap: 30px !default;
+$nav-first-level-gap: 36px !default; // écart entre les entrées du menu (maquette)
 $nav-first-level-uppercase: false !default;
 $nav-quick-link-color: $primary-svg !default;
 $nav-quick-link-size: 18px !default;
@@ -108,54 +128,54 @@ $nav-quick-link-weight: bold !default;
 $nav-quick-link-padding: 0 !default;
 $nav-sub-link-font-size: $nav-link-font-size !default;
 $nav-sub-link-font-weight: $nav-link-font-weight !default;
-$nav-overlay-radius: $global-radius !default;
-$nav-overlay-title-color: $primary !default;
+$nav-overlay-radius: 10px !default; // coins du panneau de sous-menu
+$nav-overlay-title-color: $doische-blue !default; // titre du sous-menu (ex. « Je suis ») — 7,4:1
 $nav-overlay-title-font-size: 24px !default;
 $nav-overlay-title-font-weight: bold !default;
-$nav-overlay-next-color-hover: $primary !default;
-$nav-overlay-next-icon-color: #000;
-$nav-overlay-next-icon-hover-color: $primary;
+$nav-overlay-next-color-hover: $doische-blue !default; // texte du sous-menu au survol (7,4:1)
+$nav-overlay-next-icon-color: $doische-green; // flèches du sous-menu, comme les chevrons — 4,9:1
+$nav-overlay-next-icon-hover-color: $doische-blue;
 $nav-overlay-next-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="6" height="9"><path fill="#{url-encoded-color($nav-overlay-next-icon-color)}" d="M0.256056 8.20064C0.175109 8.12308 0.110695 8.02993 0.0666899 7.92682C0.0226851 7.82371 -3.21599e-08 7.71275 -3.70604e-08 7.60064C-4.19609e-08 7.48853 0.0226851 7.37758 0.0666899 7.27447C0.110695 7.17135 0.175109 7.07821 0.256056 7.00064L3.11006 4.22064L0.256055 1.43664C0.177451 1.35858 0.11525 1.26558 0.0731093 1.16312C0.030969 1.06067 0.00974056 0.950818 0.0106723 0.840037C0.011604 0.729257 0.034677 0.619781 0.0785346 0.518048C0.122392 0.416314 0.186149 0.324378 0.266055 0.247643C0.428692 0.0905508 0.64545 0.00192103 0.871559 6.00434e-05C1.09767 -0.00180095 1.31586 0.0832488 1.48106 0.237643L4.94806 3.62264C5.02845 3.70052 5.09236 3.79377 5.13599 3.89685C5.17963 3.99992 5.20209 4.11071 5.20206 4.22264C5.16148 4.43857 5.07485 4.64321 4.94806 4.82264L1.48106 8.20064C1.31659 8.35962 1.0968 8.44849 0.868056 8.44849C0.639315 8.44849 0.41952 8.35962 0.255056 8.20064L0.256056 8.20064Z" /></svg>') !default;
 $nav-overlay-next-icon-hover: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="6" height="9"><path fill="#{url-encoded-color($nav-overlay-next-icon-hover-color)}" d="M0.256056 8.20064C0.175109 8.12308 0.110695 8.02993 0.0666899 7.92682C0.0226851 7.82371 -3.21599e-08 7.71275 -3.70604e-08 7.60064C-4.19609e-08 7.48853 0.0226851 7.37758 0.0666899 7.27447C0.110695 7.17135 0.175109 7.07821 0.256056 7.00064L3.11006 4.22064L0.256055 1.43664C0.177451 1.35858 0.11525 1.26558 0.0731093 1.16312C0.030969 1.06067 0.00974056 0.950818 0.0106723 0.840037C0.011604 0.729257 0.034677 0.619781 0.0785346 0.518048C0.122392 0.416314 0.186149 0.324378 0.266055 0.247643C0.428692 0.0905508 0.64545 0.00192103 0.871559 6.00434e-05C1.09767 -0.00180095 1.31586 0.0832488 1.48106 0.237643L4.94806 3.62264C5.02845 3.70052 5.09236 3.79377 5.13599 3.89685C5.17963 3.99992 5.20209 4.11071 5.20206 4.22264C5.16148 4.43857 5.07485 4.64321 4.94806 4.82264L1.48106 8.20064C1.31659 8.35962 1.0968 8.44849 0.868056 8.44849C0.639315 8.44849 0.41952 8.35962 0.255056 8.20064L0.256056 8.20064Z" /></svg>') !default;
 
 //sub-header
 $subsite-container-padding: 0 !default;
-$subsite-navbar-bg: #f3f3f3 !default;
-$subsite-logo-background: $primary !default;
-$subsite-logo-padding: 0.3em 0.5rem !default;
+$subsite-navbar-bg: #f4f7f9 !default; // gris-bleu clair des cartes intérieures
+$subsite-logo-background: $doische-blue !default;
+$subsite-logo-padding: 8px 18px !default;
 $subsite-logo-margin: 1rem 0 0 0 !default;
-$subsite-logo-radius: 10px !default;
-$subsite-logo-color: $font-title-color-light !default;
+$subsite-logo-radius: 999px !default;
+$subsite-logo-color: #fff !default; // 7,4:1 sur le bleu
 
 //sub-sitenav
 $subsite-container-background: transparent !default;
-$sub-nav-link-color: $font-title-color-dark !default;
-$sub-nav-link-open-color: current !default;
-$sub-nav-link-active-color: $font-title-color-dark !default;
-$sub-nav-link-unedrline-color: $font-title-color-dark !default;
+$sub-nav-link-color: $doische-ink !default; // 15,7:1 sur #f4f7f9
+$sub-nav-link-open-color: $doische-ink !default;
+$sub-nav-link-active-color: $doische-ink !default;
+$sub-nav-link-unedrline-color: $doische-green !default; // souligné vert (comme le menu)
 $sub-nav-scrollbar-height: 4px !default;
-$sub-nav-scrollbar-thumb-color: rgba(#000, 0.5) !default;
+$sub-nav-scrollbar-thumb-color: rgba($doische-blue, 0.5) !default;
 $sub-nav-scrollbar-track-color: rgba(#fff, 0.15) !default;
-$sub-nav-scroll-indicator-color: #355d3f !default;
-$sub-nav-scroll-arrow-color: #000 !default;
+$sub-nav-scroll-indicator-color: $doische-blue !default;
+$sub-nav-scroll-arrow-color: $doische-blue !default;
 
 //*// SECTION HOMEPAGE
 
 // banner
 $banner-enable-full-width: true !default;
-$banner-heigh: 500px !default;
+$banner-heigh: 775px !default; // maquette, à 1728px de large
 $banner-content-width: max-content !default;
 $banner-content-max-width: 100% !default;
 $banner-content-margin: 0 !default;
-$banner-content-padding: 1rem !default;
-$banner-content-background: rgb(256 256 256 / 50%) !default;
-$banner-content-is-vertical-center: true !default;
-$banner-content-title-font-size: 50px !default;
-$banner-content-title-color: black !default;
+$banner-content-padding: 0 !default;
+$banner-content-background: transparent !default; // lisibilité assurée par le voile dégradé
+$banner-content-is-vertical-center: false !default;
+$banner-content-title-font-size: 68px !default;
+$banner-content-title-color: #fff !default;
 $banner-content-title-text-transform: initial !default;
 $banner-content-text-align: left !default;
-$banner-content-description-font-size: 18px !default;
-$banner-content-description-color: black !default;
+$banner-content-description-font-size: 20px !default;
+$banner-content-description-color: #fff !default;
 
 // see_all
 $see-all-padding: 0 !default;
@@ -179,24 +199,24 @@ $see-all-hover-underline-width: 50% !default;
 
 // Quick access
 $quick-access-section-full-width: false !default;
-$quick-access-title-color: $primary !default;
+$quick-access-title-color: $doische-ink !default; // 16,9:1
 $quick-access-title-margin: $home-section-title-margin !default;
 $quick-access-title-padding: $home-section-title-padding !default;
 $quick-access-title-align: $home-section-title-align !default;
-$quick-access-container-padding: 1rem 0 !default;
-$quick-access-width: 100px !default;
-$quick-access-height: 100px !default;
-$quick-access-background: #fff !default;
-$quick-access-border: solid 1px $primary !default;
+$quick-access-container-padding: 23px 0 56px !default; // + 24px en haut d'« À la une » = 80px entre deux sections blanches
+$quick-access-width: 90px !default;
+$quick-access-height: 90px !default;
+$quick-access-background: $doische-green !default; // pictos blancs sur vert : 4,9:1
+$quick-access-border: 0 !default;
 $quick-access-border-radius: 100px !default;
 $quick-access-shadow: none !default;
-$quick-access-svg-width: 40px !default;
-$quick-access-svg-color: $primary !default;
-$quick-access-item-title-margin: 1rem 0 0 0 !default;
-$quick-access-title-font-size: 18px !default;
-$quick-access-title-color: $primary !default;
+$quick-access-svg-width: 38px !default;
+$quick-access-svg-color: #fff !default;
+$quick-access-item-title-margin: 20px 0 0 0 !default;
+$quick-access-title-font-size: 20px !default;
+$quick-access-title-color: $doische-ink !default; // 16,9:1
 $quick-access-title-text-transform: initial !default;
-$quick-access-title-weight: 400 !default;
+$quick-access-title-weight: 600 !default;
 
 $quick-access-enable-full-bg: false !default;
 $quick-access-full-bg-color: $primary !default;
@@ -346,11 +366,11 @@ $newsletter-text-color: #fff !default;
 
 //*// SECTION TEXTE
 $font-size-texte: $font-size-base !default;
-$mark-background-color: #f3f3f3 !default;
-$mark-color: #5c5c5c !default;
-$mark-padding-sec: 20px 45px 20px 26px !default;
-$mark-border: solid 2px $primary !default;
-$mark-radius: $global-radius !default;
+$mark-background-color: #e0f0e9 !default; // vert Doische à 12 % : encadré « mark »
+$mark-color: $doische-ink !default; // 14,3:1 sur le vert clair
+$mark-padding-sec: 22px 28px !default;
+$mark-border: 0 !default;
+$mark-radius: 20px !default;
 $mark-weight: 500 !default;
 $list-style-color: $primary !default;
 $list-style-custom: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="5.082" height="7.337"><path d="M4 2.55 1.71.29A1 1 0 0 0 .29 1.71l1.55 1.54L.29 4.8a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0L4 4a1 1 0 0 0 0-1.45Z" fill="#{url-encoded-color($list-style-color)}"/></svg>') !default;
@@ -379,12 +399,12 @@ $section-contact-portrait-ration: calc(4 / 5);
 $section-contact-background: #f3f3f3 !default;
 
 // section-files
-$section-file-background-color: $primary !default;
-$enable-full-width-section-files: true !default;
-$enable-light-color-section-files: true !default;
+$section-file-background-color: transparent !default;
+$enable-full-width-section-files: false !default;
+$enable-light-color-section-files: false !default;
 
 // section-link
-$section-link-background-color: #f8f8f8;
+$section-link-background-color: transparent;
 $enable-full-width-section-link: true;
 $enable-light-color-section-link: false;
 
@@ -406,7 +426,7 @@ $message-warning: #c06d01;
 $message-error: #ae2609;
 
 //QUICK ACCESS
-$quick-access-title-font-family: $font-family-title !default;
+$quick-access-title-font-family: $font-family-header !default;
 
 //SEE ALL
 $see-all-font-family: $font-family-title !default;
@@ -423,3 +443,11 @@ $see-all-font-family: $font-family-title !default;
   --bs-breadcrumb-padding-y: 10px !important;
   --bs-breadcrumb-bg: transparent !important;
 }
+
+// Bannière cookies : boutons bleus, inversés au survol (blanc sur bleu et bleu sur blanc : 7,4:1)
+$cookie-banner-bg: $doische-blue !default;
+$cookie-banner-color: #fff !default;
+$cookie-banner-border: 2px solid $doische-blue !default;
+$cookie-banner-hv-bg: #fff !default;
+$cookie-banner-hv-color: $doische-blue !default;
+$cookie-banner-hv-border: 2px solid $doische-blue !default;

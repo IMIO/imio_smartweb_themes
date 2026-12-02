@@ -19,3 +19,34 @@ $enable-roboto-webfont: false;
 //// STYLES
 
 // ... add your styles here
+
+@import "./mixins";
+@import "./spacing";
+@import "./header";
+@import "./banner";
+@import "./quick-access";
+@import "./a-la-une";
+@import "./actualites";
+@import "./events";
+@import "./bon-a-savoir";
+@import "./bulletins";
+@import "./partenaires";
+@import "./newsletter";
+@import "./carte-villages";
+@import "./footer";
+@import "./cookies";
+
+// Pages intérieures
+@import "./page";
+@import "./images";
+@import "./subsite";
+@import "./section-links";
+@import "./section-files";
+@import "./section-contact";
+
+.r-item-img.r-item-img-placeholder {
+  background: url("../../assets/svg/placeholder.jpg");
+  background-size: cover;
+  background-position: center;
+  z-index: -1 !important;
+}

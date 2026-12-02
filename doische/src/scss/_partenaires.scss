@@ -1,0 +1,210 @@
+// Nos partenaires — maquette Figma Doische (node 71:875)
+// Bloc gris arrondi (comme « Bon à savoir »), titre Exo 2 48 bleu + vague,
+// cartes blanches bordées : logo 110×80 à gauche, nom Exo 2 20 et lien « Visiter le site » (dessiné en CSS).
+// Section de liens Plone en carrousel, à laquelle la classe « nos-partenaires-bloc » est donnée.
+
+.sectionlinks.nos-partenaires-bloc {
+  // Pleine largeur pour le bloc gris, centrée par marges (pas de demi-pixel, pas de débordement)
+  --section-width: calc(100vw - var(--scrollbar-width, 0px));
+
+  left: auto;
+  width: var(--section-width);
+  max-width: none;
+  margin-right: calc((100% - var(--section-width)) / 2);
+  margin-left: calc((100% - var(--section-width)) / 2);
+  padding: var(--doische-inset) 0; // du bord du bloc gris au contenu (_spacing.scss)
+  background: transparent;
+  transform: none;
+  isolation: isolate; // le bloc gris (z-index -1) reste derrière le contenu de la section
+
+  // Les cartes cachées du carrousel (découpé en clip-path, voir .body-section.swiper)
+  // comptent dans la largeur de la page : on coupe à la largeur de l'écran, sans toucher aux ombres
+  overflow-x: clip;
+
+  // Bloc gris arrondi sur toute la hauteur de la section, à 30px des bords de l'écran
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 30px;
+    border-radius: 80px;
+    background: #f0f0f0;
+
+    // Tablette et mobile : pleine largeur, sans arrondi (comme les Actualités)
+    @include media-breakpoint-down(lg) {
+      right: 0;
+      left: 0;
+      border-radius: 0;
+    }
+  }
+
+  .container {
+    padding-right: calc(var(--bs-gutter-x) * 0.5);
+    padding-left: calc(var(--bs-gutter-x) * 0.5);
+  }
+
+  // Titre de section (contenu Plone) : Exo 2 48 bleu, petite vague en dessous
+  .section-title {
+    margin: 0 0 40px;
+    padding: 0;
+    color: $doische-blue; // 6,5:1 sur le gris
+    font-family: $font-family-display;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: left;
+
+    &::after {
+      content: "";
+      display: block;
+      width: 87px;
+      height: 18px;
+      margin-top: 14px;
+      background: url("../../assets/svg/souligne-vague.svg") center / 87px 18px
+        no-repeat; // décor (bleu clair #009fe3)
+    }
+
+    @include media-breakpoint-up(lg) {
+      font-size: 48px;
+    }
+  }
+
+  // Le carrousel masque ce qui dépasse (overflow: hidden), ce qui couperait la carte soulevée
+  // et son ombre. Découpe élargie à la place (comme les Actualités) : 22px sur les côtés
+  // (la carte voisine, à 24px, reste cachée), large en haut et en bas.
+  .body-section.swiper {
+    width: 100%;
+    min-width: 0;
+    overflow: visible;
+    padding: 0;
+    clip-path: inset(-40px -22px -60px);
+
+    .swiper-wrapper {
+      padding-bottom: 0;
+    }
+  }
+
+  .swiper-slide {
+    height: auto;
+
+    // Carte : blanche, bord gris-bleu 1,5px (décor), coins 20px ; logo à gauche, texte à droite
+    & > a {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr);
+      grid-template-rows: 1fr auto auto 1fr;
+      column-gap: 22px;
+      align-items: center;
+      height: 100%;
+      padding: 22px 24px;
+      border: 1.5px solid #d6dee4;
+      border-radius: 20px;
+      background: #fff;
+      text-decoration: none;
+      transition:
+        box-shadow $doische-hover-fade,
+        transform $doische-hover-fade;
+    }
+
+    // Logo : affiché en entier dans un cadre clair 110×80, à 5px du bord.
+    // Fusion « Produit » (multiply) : le blanc des logos prend le gris du cadre
+    // au lieu de former un rectangle blanc ; les couleurs du logo restent intactes.
+    .swiper-image {
+      box-sizing: border-box;
+      width: 110px;
+      height: 80px;
+      margin: 0;
+      padding: 5px;
+      border-radius: 12px;
+      aspect-ratio: auto;
+      background-color: #f4f7f9;
+      background-blend-mode: multiply;
+      background-clip: border-box;
+      background-origin: content-box;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: contain;
+      grid-column: 1;
+      grid-row: 1 / -1;
+    }
+
+    .swiper_title {
+      margin: 0;
+      padding: 0;
+      grid-column: 2;
+      grid-row: 2;
+
+      h3 {
+        margin: 0;
+        color: $doische-ink; // 16,9:1
+        font-family: $font-family-display;
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 1.25;
+        text-decoration: underline transparent;
+        text-decoration-thickness: 3px;
+        text-underline-offset: 6px;
+        transition:
+          color $doische-hover-fade,
+          text-decoration-color $doische-hover-fade;
+      }
+    }
+
+    // « Visiter le site » + icône Lucide lien externe, Nunito Sans 16/700 bleu (5,6:1)
+    & > a::after {
+      content: "Visiter le site";
+      justify-self: start;
+      margin-top: 6px;
+      padding-right: 26px; // icône de 18px + 8px d'écart
+      background: url("../../assets/svg/lucide-external-link.svg") right center /
+        18px 18px no-repeat;
+      color: #006daa;
+      font-family: $font-family-header;
+      font-size: 16px;
+      font-weight: 700;
+      transition: padding-right $doische-hover-fade;
+      grid-column: 2;
+      grid-row: 3;
+    }
+
+    // Survol (comme « Bon à savoir ») : carte soulevée de 10px avec une ombre,
+    // nom bleu souligné de vert, icône qui avance
+    & > a:hover,
+    & > a:focus-visible {
+      box-shadow: 0 16px 28px -8px rgb(0 59 92 / 22%); // débord latéral 20px, sous la découpe de 22px
+      transform: translateY(-10px);
+
+      .swiper_title h3 {
+        color: $doische-blue;
+        text-decoration-color: $doische-green;
+      }
+
+      &::after {
+        padding-right: 32px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        transform: none;
+      }
+    }
+
+    & > a:focus-visible {
+      outline: 2px solid $doische-blue;
+      outline-offset: 3px;
+    }
+  }
+
+  // Pas de flèches : elles passaient sur les logos de ces cartes basses.
+  // La navigation passe par les pastilles, rendues cliquables dans index.js.
+  .swiper-button-prev,
+  .swiper-button-next {
+    display: none;
+  }
+
+  // Pastilles cliquables (mixin doische-bullets) : elles remplacent les flèches
+  .swiper-pagination {
+    @include doische-bullets($doische-blue); // active 6,5:1 sur le gris
+
+    position: static;
+    margin-top: 17px; // 24px jusqu'au point visible
+  }
+}

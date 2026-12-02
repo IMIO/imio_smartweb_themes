@@ -1,0 +1,314 @@
+// Bulletins communaux — maquette Figma Doische (node 71:826)
+// À gauche : titre Exo 2 48 bleu sur deux lignes + vague, bouton vert « Tous les bulletins ».
+// À droite : 3 couvertures portrait bordées, titre Exo 2 18, lien « Télécharger » (dessiné en CSS).
+// Section collection Plone à laquelle la classe « bulletins-communaux-bloc » est donnée.
+// La maquette a aussi un texte d'introduction : la section Plone n'en fournit pas.
+
+.sectioncollection.bulletins-communaux-bloc {
+  // Pleine largeur, centrée par marges : la découpe des couvertures (clip-path)
+  // ne doit pas faire déborder la page (cartes cachées du carrousel)
+  --section-width: calc(100vw - var(--scrollbar-width, 0px));
+
+  left: auto;
+  width: var(--section-width);
+  max-width: none;
+  margin-right: calc((100% - var(--section-width)) / 2);
+  margin-left: calc((100% - var(--section-width)) / 2);
+  padding: var(--doische-gap) 0; // rythme commun (_spacing.scss)
+  overflow-x: clip;
+  background: transparent;
+  transform: none;
+
+  .container {
+    padding-right: calc(var(--bs-gutter-x) * 0.5);
+    padding-left: calc(var(--bs-gutter-x) * 0.5);
+  }
+
+  // Desktop : titre et bouton à gauche (centrés verticalement), couvertures à droite.
+  // Colonnes dans le rapport de la maquette (400 / 824) pour tenir aussi entre 992 et 1400px.
+  .nb-items-batch-3 {
+    @include media-breakpoint-up(lg) {
+      display: grid;
+      grid-template-columns: minmax(0, 400fr) minmax(0, 824fr);
+      grid-template-rows: 1fr auto auto 1fr;
+      column-gap: 48px;
+    }
+
+    @include media-breakpoint-up(xxl) {
+      column-gap: 72px;
+    }
+  }
+
+  // Titre de section (contenu Plone) : Exo 2 bleu, petite vague en dessous
+  .section-title {
+    margin: 0 0 32px;
+    padding: 0;
+    color: $doische-blue; // 7,4:1
+    font-family: $font-family-display;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.05;
+    text-align: left;
+
+    &::after {
+      content: "";
+      display: block;
+      width: 87px;
+      height: 18px;
+      margin-top: 14px;
+      background: url("../../assets/svg/souligne-vague.svg") center / 87px 18px
+        no-repeat; // décor (bleu clair #009fe3)
+    }
+
+    @include media-breakpoint-up(lg) {
+      margin: 0;
+      font-size: 40px;
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    @include media-breakpoint-up(xxl) {
+      font-size: 48px;
+    }
+  }
+
+  // Couvertures : découpe élargie (comme les Actualités) pour la couverture soulevée et son ombre ;
+  // 14px sur les côtés, la couverture voisine (à 28px) reste cachée
+  .body-section.swiper {
+    // Largeur forcée à celle de la colonne : sans overflow: hidden, la grille dimensionnerait
+    // le carrousel d'après ses diapositives, que Swiper élargit d'après lui (boucle sans fin)
+    width: 100%;
+    min-width: 0;
+    overflow: visible;
+    padding: 0;
+    clip-path: inset(-40px -14px -60px);
+
+    .swiper-wrapper {
+      padding-bottom: 0;
+    }
+
+    @include media-breakpoint-up(lg) {
+      grid-column: 2;
+      grid-row: 1 / -1;
+      align-self: center;
+    }
+  }
+
+  .swiper-slide {
+    height: auto;
+
+    & > a {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      height: 100%;
+      background: transparent;
+      text-decoration: none;
+    }
+
+    // Couverture portrait, bordure bleu pâle (décor), coins 12px
+    .swiper-image {
+      width: 100%;
+      margin: 0;
+      padding-bottom: 0;
+      border: 1px solid #d6e6ef;
+      border-radius: 12px;
+      aspect-ratio: 255 / 362;
+      background-color: #fff;
+      background-position: center top;
+      background-size: cover;
+      transition:
+        box-shadow $doische-hover-fade,
+        transform $doische-hover-fade;
+    }
+
+    .swiper_title {
+      margin: 0;
+      padding: 0;
+
+      h3 {
+        margin: 0;
+        color: $doische-ink; // 16,9:1
+        font-family: $font-family-display;
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 1.3;
+        text-decoration: underline transparent;
+        text-decoration-thickness: 3px;
+        text-underline-offset: 6px;
+        transition:
+          color $doische-hover-fade,
+          text-decoration-color $doische-hover-fade;
+      }
+    }
+
+    .swiper_description {
+      display: none; // absente de la maquette
+    }
+
+    // « Télécharger » + icône Lucide, Nunito Sans 16/700 bleu (5,6:1) ;
+    // « (PDF) » seulement si le fichier lié est bien un PDF
+    & > a::after {
+      content: "Télécharger";
+      padding-right: 26px; // icône de 18px + 8px d'écart
+      background: url("../../assets/svg/lucide-download.svg") right center /
+        18px 18px no-repeat;
+      color: #006daa;
+      font-family: $font-family-header;
+      font-size: 16px;
+      font-weight: 700;
+      transition: background-position $doische-hover-fade;
+    }
+
+    & > a[href$=".pdf" i]::after {
+      content: "Télécharger (PDF)";
+    }
+
+    // Survol : couverture soulevée de 10px avec une ombre, titre bleu souligné de vert,
+    // icône de téléchargement qui descend de 3px (le sens d'un téléchargement)
+    & > a:hover,
+    & > a:focus-visible {
+      .swiper-image {
+        box-shadow: 0 14px 22px -10px rgb(0 58 92 / 30%); // débord latéral 12px
+        transform: translateY(-10px);
+
+        @media (prefers-reduced-motion: reduce) {
+          transform: none;
+        }
+      }
+
+      .swiper_title h3 {
+        color: $doische-blue;
+        text-decoration-color: $doische-green;
+      }
+
+      &::after {
+        background-position: right calc(50% + 3px);
+      }
+    }
+
+    & > a:focus-visible {
+      outline: 2px solid $doische-blue;
+      outline-offset: 4px;
+    }
+  }
+
+  // Flèches (s'il y a plus de 3 bulletins) : rondes 44px, gris translucide, au milieu des couvertures
+  .swiper-button-prev,
+  .swiper-button-next {
+    top: 40%;
+    width: 44px;
+    height: 44px;
+    margin-top: -22px;
+    border-radius: 22px;
+    background: rgb(207 207 207 / 75%);
+    box-shadow: none;
+    transition: background-color $doische-hover-fade;
+
+    &::after {
+      content: "";
+      display: block;
+      width: 22px;
+      height: 22px;
+      background: #000;
+    }
+
+    &:hover,
+    &:focus-visible {
+      background-color: #fff;
+    }
+  }
+
+  .swiper-button-prev {
+    left: 12px;
+
+    &::after {
+      mask: url("../../assets/svg/lucide-chevron-left.svg") center / 22px 22px
+        no-repeat;
+    }
+  }
+
+  .swiper-button-next {
+    right: 12px;
+
+    &::after {
+      mask: url("../../assets/svg/lucide-chevron-right.svg") center / 22px 22px
+        no-repeat;
+    }
+  }
+
+  // Pastilles cliquables (mixin doische-bullets), affichées seulement s'il reste des bulletins à faire défiler
+  .swiper-pagination {
+    @include doische-bullets;
+
+    position: static;
+    margin-top: 17px; // 24px jusqu'au point visible
+  }
+
+  // « Voir tous » : pilule à bord vert, texte et flèche verts (4,9:1)
+  // Centré sous les couvertures en tablette et mobile ; aligné sur le titre dans la colonne de gauche en desktop
+  .see_all {
+    display: flex;
+    justify-content: center;
+    margin: 32px 0 0;
+
+    @include media-breakpoint-up(lg) {
+      justify-content: flex-start;
+      margin-top: 24px;
+      grid-column: 1;
+      grid-row: 3;
+    }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      height: 56px;
+      padding: 0 56px 0 28px; // place de la flèche
+      border: 2px solid $doische-green;
+      border-radius: 30px;
+      background: #fff url("../../assets/svg/lucide-arrow-right-green.svg")
+        right 28px center / 18px 18px no-repeat;
+      color: $doische-green;
+      font-family: $font-family-header;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      transition:
+        background-color $doische-hover-fade,
+        background-position $doische-hover-fade,
+        color $doische-hover-fade;
+
+      // La base ajoute un trait sous le texte et, au survol comme après un clic (:focus),
+      // retire la bordure et les coins arrondis et réécrit le fond en raccourci :
+      // on garde la pilule et un fond complet dans tous les états
+      &::after {
+        display: none;
+      }
+
+      &:focus {
+        border: 2px solid $doische-green;
+        border-radius: 30px;
+        background: #fff url("../../assets/svg/lucide-arrow-right-green.svg")
+          right 28px center / 18px 18px no-repeat;
+        color: $doische-green;
+      }
+
+      // Survol (hors maquette) : fond vert, texte et flèche blancs (4,9:1), flèche qui avance de 6px
+      &:hover,
+      &:focus-visible {
+        border: 2px solid $doische-green;
+        border-radius: 30px;
+        background: $doische-green
+          url("../../assets/svg/lucide-arrow-right-white.svg") right 22px center /
+          18px 18px no-repeat;
+        color: #fff;
+      }
+
+      &:focus-visible {
+        outline: 2px solid $doische-green;
+        outline-offset: 3px;
+      }
+    }
+  }
+}

@@ -1,0 +1,259 @@
+// Mixins partagés du thème Doische
+
+// Pastilles des carrousels (Swiper), cliquables (voir index.js) :
+// point visible de 10px dans une zone de clic de 24px, pilule de 28px pour l'élément affiché.
+// À appliquer sur .swiper-pagination ; la position et l'écart au contenu restent dans chaque section
+// (le point visible est à 7px du bord de sa zone de clic).
+@mixin doische-bullets(
+  $active: $doische-blue,
+  $inactive: rgba($doische-blue, 30%)
+) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0; // l'écart vient de la zone de clic
+
+  // Rien à faire défiler : Swiper verrouille les pastilles, on les masque (display: flex les réaffichait)
+  &.swiper-pagination-lock {
+    display: none;
+  }
+
+  .swiper-pagination-bullet {
+    box-sizing: content-box;
+    width: 10px;
+    height: 10px;
+    margin: 0;
+    padding: 7px;
+    border-radius: 12px; // 5px sur le point visible
+    background-color: $inactive !important; // la base force la couleur active en !important
+    background-clip: content-box !important;
+    opacity: 100%;
+    cursor: pointer;
+    transition:
+      width $doische-hover-fade,
+      background-color $doische-hover-fade;
+
+    &:focus-visible {
+      outline: 2px solid $active;
+      outline-offset: -3px;
+    }
+  }
+
+  .swiper-pagination-bullet-active {
+    width: 28px;
+    background-color: $active !important;
+  }
+}
+
+// ——— Pages intérieures ———
+
+// Portée des styles intérieurs : toutes les pages sauf l'accueil (page « portalpage »),
+// dont les sections ont leurs propres fichiers (_bon-a-savoir.scss, _carte-villages.scss…)
+$doische-interior: "body:not(.portaltype-imio-smartweb-portalpage) #portal-column-content";
+
+// Couleurs des cartes intérieures
+$doische-card: #f4f7f9; // encre 15,7:1 · gris 7,1:1 · bleu 6,9:1 · vert 4,6:1
+$doische-card-hover: #e8eef3; // encre 14,4:1
+$doische-grey: #4a5560; // intertitres, tailles de fichiers — 7,1:1 sur $doische-card
+
+// Souligné vert au survol (épaisseur fixe : le raccourci text-decoration la remettrait à « auto »)
+@mixin doische-hover-underline($color: $doische-green, $offset: 4px) {
+  text-decoration: underline transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: $offset;
+  transition:
+    color $doische-hover-fade,
+    text-decoration-color $doische-hover-fade;
+}
+
+// Carte « lien à icône » : carte gris-bleu, pastille blanche à picto bleu, flèche oblique ;
+// au survol : carte bleue, pastille verte à picto blanc, texte et flèche blancs (7,4:1).
+// À inclure sur le <a class="table_image"> qui contient .image.is-icon.
+@mixin doische-icon-link-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  height: 100%;
+  min-height: 184px;
+  padding: 24px 24px 26px;
+  border-radius: 24px;
+  background: $doische-card;
+  text-align: left;
+  text-decoration: none;
+  transition: background-color $doische-hover-fade;
+
+  @include media-breakpoint-down(lg) {
+    gap: 20px;
+    min-height: 150px;
+    padding: 18px 18px 20px;
+  }
+
+  .image.d-block {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    margin: 0;
+    border: 0;
+    border-radius: 28px;
+    background: #fff;
+    transition: background-color $doische-hover-fade;
+
+    svg {
+      width: 26px;
+      height: 26px;
+      fill: $doische-blue;
+      transition: fill $doische-hover-fade;
+
+      :is(path, circle, rect, polygon, ellipse):not([fill="none"]) {
+        fill: inherit;
+      }
+    }
+  }
+
+  .table_title {
+    margin: 0;
+
+    span {
+      display: block;
+      color: $doische-ink; // 15,7:1
+      font-family: $font-family-display;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.3;
+      text-decoration: none;
+      transition: color $doische-hover-fade;
+
+      @include media-breakpoint-down(lg) {
+        font-size: 18px;
+      }
+    }
+  }
+
+  // Flèche Lucide arrow-up-right (masque : couleur via background-color)
+  &::after {
+    content: "";
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    width: 20px;
+    height: 20px;
+    background: $doische-blue; // 6,9:1
+    mask: url("../../assets/svg/lucide-arrow-up-right.svg") center / 20px 20px
+      no-repeat;
+    transform: translate(-6px, 6px); // remonte en oblique au survol
+    transition:
+      transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+      background-color $doische-hover-fade;
+
+    @include media-breakpoint-down(lg) {
+      top: 18px;
+      right: 18px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transform: none !important;
+    }
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: $doische-blue;
+
+    .image.d-block {
+      background: $doische-green;
+
+      svg {
+        fill: #fff; // 4,9:1
+      }
+    }
+
+    .table_title span {
+      color: #fff; // 7,4:1
+    }
+
+    &::after {
+      background: #fff;
+      transform: translate(0, 0);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid $doische-blue;
+    outline-offset: 3px;
+  }
+}
+
+// Ligne de lien / fichier : bloc gris-bleu arrondi, rond blanc à droite avec une icône Lucide
+// (masque) ; au survol, le rond passe en bleu, l'icône en blanc et se décale ($nudge).
+@mixin doische-row-link($icon, $nudge: translateX(4px)) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 72px;
+  padding: 16px 72px 16px 22px; // place pour le rond (40px) à droite
+  border-radius: 18px;
+  background: $doische-card;
+  color: $doische-ink;
+  text-align: left;
+  text-decoration: none;
+  transition: background-color $doische-hover-fade;
+
+  // Rond blanc
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    margin-top: -20px;
+    border-radius: 20px;
+    background: #fff;
+    transition: background-color $doische-hover-fade;
+  }
+
+  // Icône dans le rond
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 27px;
+    width: 18px;
+    height: 18px;
+    margin-top: -9px;
+    background: $doische-blue; // 7,4:1 sur blanc
+    mask: $icon center / 18px 18px no-repeat;
+    transition:
+      transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+      background-color $doische-hover-fade;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: $doische-card-hover;
+
+    &::before {
+      background: $doische-blue;
+    }
+
+    &::after {
+      background: #fff; // 7,4:1
+      transform: $nudge;
+
+      @media (prefers-reduced-motion: reduce) {
+        transform: none;
+      }
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid $doische-blue;
+    outline-offset: 3px;
+  }
+}

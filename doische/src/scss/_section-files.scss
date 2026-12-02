@@ -1,0 +1,66 @@
+// Sections de fichiers des pages intérieures
+// Une ligne gris-bleu arrondie par fichier : titre, taille, rond « télécharger » à droite.
+// Fond de section, pleine largeur et texte clair de la base désactivés via
+// les variables $section-file-* / $enable-*-section-files (variables.scss).
+
+#{$doische-interior} .sectionfiles {
+  // .body-section : plus spécifique que la règle de base des pages qui décalait la liste
+  .body-section ul.row {
+    --bs-gutter-x: 24px;
+    --bs-gutter-y: 16px;
+
+    margin-left: calc(var(--bs-gutter-x) * -0.5);
+    padding-left: 0;
+
+    > li {
+      margin: var(--bs-gutter-y) 0 0;
+      list-style: none;
+    }
+  }
+
+  .table_display {
+    height: 100%;
+  }
+
+  a.table_image {
+    @include doische-row-link(
+      url("../../assets/svg/lucide-download.svg"),
+      translateY(3px)
+    );
+
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2px;
+    height: 100%;
+
+    .table_title {
+      margin: 0;
+
+      span {
+        @include doische-hover-underline;
+
+        color: $doische-ink; // 15,7:1
+        font-family: $font-family-header;
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+      }
+    }
+
+    // Taille du fichier (invisible dans la base : même couleur que le fond)
+    .item_infos {
+      color: $doische-grey; // 7,1:1
+      font-family: $font-family-header;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    &:hover .table_title span,
+    &:focus-visible .table_title span {
+      color: $doische-blue; // 6,3:1
+      text-decoration-color: $doische-green;
+    }
+  }
+}

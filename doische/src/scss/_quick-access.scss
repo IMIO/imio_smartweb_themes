@@ -1,0 +1,157 @@
+// Accès rapides — maquette Figma Doische (node 71:561)
+// Tuiles réparties en largeurs égales sur une ligne, rond vert 90px, picto blanc 38px,
+// libellé Nunito Sans 20/600. Tailles et couleurs : voir variables.scss (// Quick access).
+
+.sectionlinks.quick-access {
+  // Pas d'espacement générique de section (68,8px en haut et en bas dans la base) :
+  // la vague fait la transition en haut, et l'écart du bas est réglé par $quick-access-container-padding
+  padding-top: 0;
+  padding-bottom: 0;
+
+  .body-section {
+    // Une seule ligne de tuiles de même largeur (Plone en met 4 par ligne)
+    @include media-breakpoint-up(lg) {
+      ul.row {
+        flex-wrap: nowrap;
+        margin-bottom: 0;
+      }
+
+      li {
+        flex: 1 0 0;
+        width: auto;
+        max-width: none;
+      }
+    }
+
+    // Mobile : deux tuiles par ligne plutôt qu'une, avec un rond un peu plus petit
+    @include media-breakpoint-down(md) {
+      padding-bottom: 48px;
+
+      ul.row {
+        row-gap: 24px;
+      }
+
+      li {
+        flex: 0 0 50%;
+        max-width: 50%;
+      }
+
+      li a .image.d-block {
+        width: 72px;
+        height: 72px;
+
+        svg {
+          width: 30px;
+        }
+      }
+
+      li a .table_title {
+        margin-top: 14px;
+
+        span {
+          font-size: 17px;
+        }
+      }
+    }
+
+    li a {
+      padding: 20px 8px 0;
+
+      // Les pictos de Plone peuvent colorer leurs formes une à une : elles suivent le blanc du rond
+      .image.d-block
+        svg
+        :is(path, circle, rect, polygon, ellipse):not([fill="none"]) {
+        fill: inherit;
+      }
+
+      // Rond : il se soulève avec un léger rebond, et une onde verte s'en échappe
+      .image.d-block {
+        position: relative;
+        transition:
+          background-color 0.2s ease,
+          box-shadow 0.3s ease,
+          transform 0.3s cubic-bezier(0.34, 1.3, 0.64, 1); // léger rebond
+
+        // Onde : anneau vert qui grandit et s'efface
+        &::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          border: 2px solid $doische-green;
+          border-radius: 50%;
+          opacity: 0%;
+          pointer-events: none;
+        }
+
+        svg {
+          transition: transform 0.3s cubic-bezier(0.34, 1.3, 0.64, 1);
+        }
+      }
+
+      .table_title span {
+        line-height: 1.25;
+        text-decoration: underline transparent;
+        text-decoration-thickness: 3px;
+        text-underline-offset: 6px;
+        transition:
+          color $doische-hover-fade,
+          text-decoration-color $doische-hover-fade;
+      }
+
+      // Survol (hors maquette) : rond bleu (picto blanc 7,4:1), libellé bleu souligné de vert
+      &:hover,
+      &:focus-visible {
+        .image.d-block {
+          background-color: $doische-blue;
+          box-shadow: 0 6px 14px rgb(0 90 140 / 18%);
+          transform: translateY(-3px);
+
+          &::after {
+            animation: doische-quick-access-wave 0.6s ease-out;
+          }
+
+          svg {
+            transform: scale(1.06);
+          }
+        }
+
+        .table_title span {
+          color: $doische-blue;
+          text-decoration-color: $doische-green;
+        }
+      }
+
+      &:focus-visible {
+        outline: 2px solid $doische-blue;
+        outline-offset: 4px;
+      }
+
+      // Mouvement réduit demandé par le système : seulement le changement de couleur
+      @media (prefers-reduced-motion: reduce) {
+        &:hover,
+        &:focus-visible {
+          .image.d-block,
+          .image.d-block svg {
+            transform: none;
+          }
+
+          .image.d-block::after {
+            animation: none;
+          }
+        }
+      }
+    }
+  }
+}
+
+@keyframes doische-quick-access-wave {
+  0% {
+    opacity: 50%;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0%;
+    transform: scale(1.25);
+  }
+}

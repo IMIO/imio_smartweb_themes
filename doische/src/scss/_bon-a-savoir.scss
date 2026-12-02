@@ -1,0 +1,199 @@
+// Bon à savoir — maquette Figma Doische (node 71:763)
+// Grand bloc gris arrondi, titre Exo 2 48 bleu + vague, 4 cartes blanches :
+// rond bleu 56px + picto blanc, titre Exo 2 21, lien vert « En savoir plus » (dessiné en CSS).
+// Section de liens Plone à laquelle la classe « bon-a-savoir » est donnée dans sa configuration.
+
+.sectionlinks.bon-a-savoir {
+  // Pleine largeur pour le bloc gris, centrée par marges (pas de demi-pixel, pas de débordement)
+  --section-width: calc(100vw - var(--scrollbar-width, 0px));
+
+  left: auto;
+  width: var(--section-width);
+  max-width: none;
+  margin-right: calc((100% - var(--section-width)) / 2);
+  margin-left: calc((100% - var(--section-width)) / 2);
+  padding: var(--doische-inset) 0; // du bord du bloc gris au contenu (_spacing.scss)
+  background: transparent;
+  transform: none;
+  isolation: isolate; // le bloc gris (z-index -1) reste derrière le contenu de la section
+
+  // Bloc gris arrondi sur toute la hauteur de la section, à 30px des bords de l'écran
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 30px;
+    border-radius: 80px;
+    background: #f0f0f0;
+
+    // Tablette et mobile : pleine largeur, sans arrondi (comme les Actualités)
+    @include media-breakpoint-down(lg) {
+      right: 0;
+      left: 0;
+      border-radius: 0;
+    }
+  }
+
+  .container {
+    padding-right: calc(var(--bs-gutter-x) * 0.5);
+    padding-left: calc(var(--bs-gutter-x) * 0.5);
+  }
+
+  // Titre de section (contenu Plone) : Exo 2 48 bleu, petite vague en dessous
+  .section-title {
+    margin: 0 0 40px;
+    padding: 0;
+    color: $doische-blue; // 7,4:1 sur blanc, 6,5:1 sur le gris
+    font-family: $font-family-display;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: left;
+
+    &::after {
+      content: "";
+      display: block;
+      width: 87px;
+      height: 18px;
+      margin-top: 14px;
+      background: url("../../assets/svg/souligne-vague.svg") center / 87px 18px
+        no-repeat; // décor (bleu clair #009fe3)
+    }
+
+    @include media-breakpoint-up(lg) {
+      font-size: 48px;
+    }
+  }
+
+  // Grille : 4 cartes de même largeur (24px d'écart), 2 en tablette, 1 en mobile
+  .body-section {
+    padding: 0;
+
+    ul.row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin: 0;
+      padding: 0;
+
+      @include media-breakpoint-up(md) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      @include media-breakpoint-up(lg) {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    li {
+      width: auto;
+      max-width: none;
+      padding: 0;
+      list-style: none;
+    }
+
+    .table_display {
+      height: 100%;
+    }
+  }
+
+  // Carte : blanche, coins 20px, ombre bleutée légère
+  li a.table_image {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    height: 100%;
+    padding: 30px 28px;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgb(0 59 92 / 8%);
+    text-align: left;
+    text-decoration: none;
+    transition:
+      box-shadow $doische-hover-fade,
+      transform $doische-hover-fade;
+
+    // Rond bleu 56px, picto Plone en blanc (7,4:1)
+    .image.d-block {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      margin: 0;
+      border: 0;
+      border-radius: 28px;
+      background: $doische-blue;
+
+      svg {
+        width: 28px;
+        height: 28px;
+        fill: #fff;
+
+        // Les pictos peuvent colorer leurs formes une à une : elles suivent le blanc du rond
+        :is(path, circle, rect, polygon, ellipse):not([fill="none"]) {
+          fill: inherit;
+        }
+      }
+    }
+
+    .table_title {
+      margin: 0;
+
+      span {
+        color: $doische-ink; // 16,9:1
+        font-family: $font-family-display;
+        font-size: 21px;
+        font-weight: 600;
+        line-height: 1.3;
+        text-decoration: underline transparent;
+        text-decoration-thickness: 3px;
+        text-underline-offset: 6px;
+        transition:
+          color $doische-hover-fade,
+          text-decoration-color $doische-hover-fade;
+      }
+    }
+
+    // « En savoir plus » + flèche Lucide, vert Nunito Sans 16/700 (4,9:1)
+    &::after {
+      content: "En savoir plus";
+      margin-top: auto; // toujours en bas de la carte, même si les titres ont des hauteurs différentes
+      padding-right: 26px; // flèche de 18px + 8px d'écart
+      background: url("../../assets/svg/lucide-arrow-right-green.svg") right
+        center / 18px 18px no-repeat;
+      color: $doische-green;
+      font-family: $font-family-header;
+      font-size: 16px;
+      font-weight: 700;
+      transition: padding-right $doische-hover-fade;
+    }
+
+    // Survol : carte soulevée de 10px, titre bleu souligné de vert, flèche qui avance
+    &:hover,
+    &:focus-visible {
+      box-shadow: 0 16px 32px rgb(0 59 92 / 16%);
+      transform: translateY(-10px);
+
+      .table_title span {
+        color: $doische-blue;
+        text-decoration-color: $doische-green;
+      }
+
+      &::after {
+        padding-right: 32px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        transform: none;
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid $doische-blue;
+      outline-offset: 4px;
+    }
+  }
+}

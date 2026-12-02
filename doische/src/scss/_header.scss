@@ -1,0 +1,268 @@
+// Header — maquette Figma Doische (node 71:462)
+// Logo 258×78, menu Nunito Sans 17/700 avec chevrons Lucide verts,
+// « Mon compte » en pilule à bord bleu, recherche ronde 56px à bord bleu.
+// Taille, police, couleur et écart du menu : voir variables.scss (//*// HEADER).
+
+#portal-header #portal-header-top {
+  #portal-logo img {
+    width: 100%;
+    height: auto;
+  }
+
+  // Logo | menu | outils répartis comme dans la maquette :
+  // la base pousse les outils à droite (margin-left: auto), ce qui colle le menu au logo.
+  @include media-breakpoint-up(lg) {
+    #portal-globalnav {
+      justify-content: center;
+    }
+
+    #header-links {
+      margin-left: 0;
+      gap: 12px;
+    }
+  }
+
+  #portal-globalnav > li > a {
+    font-weight: 700;
+    line-height: normal;
+    transition: color $doische-hover-fade;
+
+    &:hover,
+    &:focus {
+      color: $doische-blue;
+    }
+
+    // Souligné vert au survol, pour toutes les entrées du premier niveau
+    // (la base ne le prévoit que pour celles qui ont un sous-menu, en bleu)
+    @include media-breakpoint-up(lg) {
+      position: relative;
+
+      &::before {
+        content: "";
+        position: absolute;
+        right: 0;
+        bottom: -3px;
+        left: 0;
+        height: 3px;
+        border-radius: 1.5px;
+        background-color: $doische-green;
+        opacity: 0%;
+        transition: opacity $doische-hover-fade;
+      }
+
+      &:hover::before,
+      &:focus::before {
+        opacity: 100%;
+      }
+    }
+  }
+
+  // Chevron Lucide en masque : il prend la couleur du lien au survol
+  #portal-globalnav > li.has_subtree > a {
+    @include media-breakpoint-up(lg) {
+      &::after {
+        width: 16px;
+        height: 16px;
+        margin-left: 6px;
+        background: $doische-green;
+        mask: url("../../assets/svg/lucide-chevron-down.svg") center / 16px 16px
+          no-repeat;
+      }
+
+      &:hover::after,
+      &:focus::after {
+        background: $doische-blue;
+      }
+    }
+  }
+
+  // Panneau du sous-menu : 15px plus bas que la base (2.25rem), coins arrondis via $nav-overlay-radius
+  @include media-breakpoint-up(lg) {
+    #portal-globalnav > li > .has_subtree {
+      margin-top: calc(2.25rem + 15px);
+    }
+  }
+
+  // Sous-menu (ex. « Je suis ») : même souligné vert au survol, titre compris, desktop uniquement.
+  // text-decoration plutôt qu'un trait positionné : il suit les libellés sur deux lignes.
+  @include media-breakpoint-up(lg) {
+    #portal-globalnav .dropdown ul .nav-link,
+    #portal-globalnav .dropdown .nav-title a {
+      text-decoration: underline transparent;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 6px;
+      transition:
+        color $doische-hover-fade,
+        text-decoration-color $doische-hover-fade;
+
+      &:hover,
+      &:focus {
+        text-decoration-color: $doische-green;
+      }
+    }
+  }
+
+  #portal-globalnav > li > a:focus-visible,
+  #header-links a:focus-visible {
+    outline: 2px solid $doische-blue;
+    outline-offset: 4px;
+  }
+
+  // Boutons du header : bord bleu 2px sur fond blanc (texte bleu 7,4:1).
+  // Survol (hors maquette) : fond bleu, contenu blanc (7,4:1).
+  // « Mon compte » est ciblé via #header-actions : sur mobile, la base déplace ce bloc dans le menu burger.
+  #header-actions .account,
+  #header-links #search-link a {
+    border: 2px solid $doische-blue;
+    background-color: #fff;
+    color: $doische-blue;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+
+    &::before {
+      content: "";
+      display: block;
+      flex-shrink: 0;
+      background: $doische-blue;
+    }
+
+    &:hover,
+    &:focus-visible {
+      border: 2px solid $doische-blue;
+      background-color: $doische-blue;
+      color: #fff !important;
+
+      &::before {
+        background: #fff;
+      }
+    }
+  }
+
+  #header-actions .account {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 56px;
+    padding: 0 28px;
+    border-radius: 30px;
+    font-family: $font-family-header;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: normal;
+    text-decoration: none;
+
+    &::before {
+      width: 20px;
+      height: 20px;
+      mask: url("../../assets/svg/lucide-user.svg") center / 20px 20px no-repeat;
+    }
+
+    // Le libellé est dans un <span> que la base colore : on le fait suivre le bouton
+    span {
+      color: inherit !important;
+    }
+  }
+
+  // Préfixé par #header-links pour l'emporter sur la règle de la base (même chemin)
+  #header-links #search-link a {
+    width: 56px;
+    height: 56px;
+    border-radius: 28px;
+
+    &::before {
+      width: 22px;
+      height: 22px;
+      mask: url("../../assets/svg/lucide-search.svg") center / 22px 22px
+        no-repeat;
+    }
+  }
+}
+
+// Petits écrans d'ordinateur (992 à 1199px) : logo, menu et outils ne tiennent pas sur une ligne
+// avec les tailles de la maquette (les mots du menu se coupaient). Logo réduit à 190px et
+// « Mon compte » en rond de 56px comme la loupe (icône seule ; le libellé reste lu par les
+// lecteurs d'écran). Les liens du menu ne passent jamais à la ligne.
+#portal-header #portal-header-top {
+  @include media-breakpoint-up(lg) {
+    #portal-globalnav > li > a {
+      white-space: nowrap;
+    }
+  }
+
+  @include media-breakpoint-only(lg) {
+    #portal-logo {
+      max-width: 190px;
+    }
+
+    #header-actions .account {
+      justify-content: center;
+      width: 56px;
+      padding: 0;
+
+      span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+    }
+  }
+
+  // 1200 à 1399px : la base passe l'écart du menu à 36px et le menu touchait « Mon compte ».
+  // Logo à 220px et écart de 24px ; « Mon compte » garde son libellé.
+  @include media-breakpoint-only(xl) {
+    #portal-logo {
+      max-width: 220px;
+    }
+
+    #portal-globalnav {
+      gap: 24px;
+    }
+  }
+}
+
+// Bouton burger (mobile et tablette) : même rond que la loupe (56px, bord bleu 2px, fond blanc),
+// pictos Lucide « menu » / « x » en masque, toujours bleus (7,4:1). Pas de remplissage au survol :
+// sur écran tactile, le survol reste collé après l'appui et le rond restait plein.
+// Préfixé par #portal-header #portal-globalnav-wrapper pour l'emporter sur la base, qui retire
+// bord et fond au focus et dessine son burger noir en image de fond
+// (#portal-globalnav-wrapper button[aria-expanded] .navbar-toggler-icon).
+#portal-header #portal-globalnav-wrapper .navbar-toggler {
+  @include media-breakpoint-down(lg) {
+    display: flex !important; // la base force display: block !important
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    margin-right: calc(
+      var(--bs-gutter-x, 1.5rem) * -0.5
+    ); // le menu est dans un 2e conteneur : même écart au bord que la loupe (12px)
+    padding: 0;
+    border: 2px solid $doische-blue;
+    border-radius: 28px;
+    background-color: #fff;
+    box-shadow: none;
+
+    .navbar-toggler-icon {
+      width: 22px;
+      height: 22px;
+      background: $doische-blue;
+      mask: url("../../assets/svg/lucide-menu.svg") center / 22px 22px no-repeat;
+    }
+
+    // Menu ouvert : croix
+    &[aria-expanded="true"] .navbar-toggler-icon {
+      mask-image: url("../../assets/svg/lucide-x.svg");
+    }
+
+    // Contour clavier comme les autres boutons du header
+    // (!important : la base impose un contour noir de 3px en !important)
+    &:focus-visible {
+      outline: 2px solid $doische-blue !important;
+      outline-offset: 4px;
+    }
+  }
+}

@@ -1,0 +1,158 @@
+// Carte des villages — maquette Figma Doische (node 71:932, haut du pied de page)
+// Bande bleu nuit pleine largeur, à l'accueil seulement : carte illustrée dans un cadre blanc
+// (1er tiers) et texte (2 tiers) : titre Outfit 46 blanc + vague, texte, étiquettes des villages.
+// Même grille en tiers que le pied de page (_footer.scss) : le blason est centré sous la carte.
+
+// Section texte Plone de classe « carte-village » : premier paragraphe = titre,
+// deuxième = texte, troisième = liens vers les villages séparés par des retours à la ligne.
+
+.sectiontext.carte-village {
+  // Pleine largeur, centrée par marges (pas de demi-pixel, pas de débordement)
+  --section-width: calc(100vw - var(--scrollbar-width, 0px));
+
+  left: auto;
+  width: var(--section-width);
+  max-width: none;
+  margin: 0 calc((100% - var(--section-width)) / 2);
+  padding: var(--doische-inset) 0; // du bord du bloc bleu nuit au contenu (_spacing.scss)
+  background: $doische-night;
+  color: #fff; // 14,9:1
+  transform: none;
+
+  .container {
+    padding-right: calc(var(--bs-gutter-x) * 0.5);
+    padding-left: calc(var(--bs-gutter-x) * 0.5);
+  }
+
+  // Trois tiers (comme le pied de page) : carte dans le 1er, texte sur les 2 suivants
+  .body-section {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    align-items: center;
+    padding: 0;
+
+    @include media-breakpoint-up(md) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: $doische-footer-gap;
+    }
+  }
+
+  // Carte : cadre blanc de 5px, coins 28px, image recadrée (proportions de la maquette)
+  figure {
+    margin: 0;
+    overflow: hidden;
+    border: 5px solid #fff;
+    border-radius: 28px;
+    background: #fff;
+
+    // Proportions portées par l'image et non par le cadre : Safari (WebKit) ne calcule pas
+    // « height: 100% » dans un cadre dimensionné par aspect-ratio (image de hauteur 0)
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 20px;
+      object-fit: cover;
+      aspect-ratio: 383 / 340; // 393 × 350 moins le cadre de 5px
+    }
+
+    @include media-breakpoint-up(md) {
+      grid-column: 1;
+    }
+  }
+
+  .text {
+    max-width: none; // la base limite les textes à 760px
+    margin: 0;
+
+    @include media-breakpoint-up(md) {
+      grid-column: 2 / span 2;
+    }
+
+    // La base ajoute 16px sous chaque paragraphe : écarts gérés ici seulement
+    p {
+      margin: 0 0 22px;
+      padding: 0;
+      color: #fff;
+      font-family: $font-family-header;
+      font-size: 17px;
+      line-height: 1.55;
+
+      &:last-child,
+      &:empty {
+        margin-bottom: 0;
+      }
+
+      &:empty {
+        display: none;
+      }
+    }
+
+    // Premier paragraphe = titre : Outfit 46/700 blanc, petite vague en dessous
+    > p:first-child {
+      max-width: 7em; // « Dix villages, / une commune » sur deux lignes, comme la maquette
+      color: #fff;
+      font-family: $font-family-footer;
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.05;
+
+      &::after {
+        content: "";
+        display: block;
+        width: 87px;
+        height: 18px;
+        margin-top: 22px;
+        background: url("../../assets/svg/souligne-vague.svg") center / 87px
+          18px no-repeat; // décor (bleu clair #009fe3, 5:1 sur le bleu nuit)
+      }
+
+      @include media-breakpoint-up(lg) {
+        font-size: 46px;
+      }
+    }
+
+    // Paragraphe des villages : étiquettes translucides (retours à la ligne masqués)
+    // (dernier contenu visible : pas de marge, un paragraphe vide peut suivre)
+    > p:has(> a) {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 0;
+
+      br {
+        display: none;
+      }
+
+      a {
+        padding: 7px 14px;
+        border: 1px solid rgb(255 255 255 / 20%);
+        border-radius: 16px;
+        background: rgb(255 255 255 / 10%);
+        color: #fff; // 12:1 sur l'étiquette
+        font-size: 14px;
+        font-weight: 600;
+        line-height: normal;
+        text-decoration: none;
+        transition:
+          background-color $doische-hover-fade,
+          border-color $doische-hover-fade;
+
+        // Survol (hors maquette) : étiquette verte, texte blanc (4,9:1)
+        &:hover,
+        &:focus-visible {
+          border-color: $doische-green;
+          background: $doische-green;
+          color: #fff;
+        }
+
+        &:focus-visible {
+          outline: 2px solid #fff;
+          outline-offset: 2px;
+        }
+      }
+    }
+  }
+}

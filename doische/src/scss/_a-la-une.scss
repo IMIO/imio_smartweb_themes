@@ -1,0 +1,298 @@
+// À la une — maquette Figma Doische (node 71:609)
+// Photo arrondie 740×470 à gauche, flèches rondes grises sur la photo ;
+// à droite : titre de section Exo 2 48 bleu + vague, titre de l'actualité Exo 2 30,
+// bouton pilule « Lire la suite » (dessiné en CSS : Plone ne le fournit pas).
+
+// Maquette à 1296px de contenu : photo 740×470, texte 484, écart 72.
+// Les deux colonnes restent dans ce rapport à toutes les largeurs desktop :
+// la photo n'écrase plus le texte entre 992 et 1400px.
+$a-la-une-image-ratio: 740 / 470;
+$a-la-une-image-share: 740 / (740 + 484); // part de la photo, hors écart
+
+.sectionnews.a-la-une {
+  // Pas de pleine largeur ici (pas de fond) : la base la met à 100vw et la translate,
+  // ce qui débordait de la largeur de la barre de défilement.
+  // width: 100% (et non auto) : en auto, le carrousel prend la largeur de son contenu et s'étire à l'infini
+  left: auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 24px 0 32px; // + 16px en haut des Actualités = 48px sous « À la une »
+  transform: none;
+
+  // La base retire la gouttière : on la remet pour s'aligner sur le header et les accès rapides
+  .container {
+    padding-right: calc(var(--bs-gutter-x) * 0.5);
+    padding-left: calc(var(--bs-gutter-x) * 0.5);
+  }
+
+  .nb-items-batch-1 {
+    // Écart entre photo et texte, et largeur de la photo (reprise par les flèches et les pastilles)
+    --alaune-gap: 48px;
+    --alaune-image-width: calc(
+      (100% - var(--alaune-gap)) * #{$a-la-une-image-share}
+    );
+
+    position: relative;
+
+    @include media-breakpoint-up(xxl) {
+      --alaune-gap: 72px;
+    }
+  }
+
+  // TEST : titre de section Plone masqué, remplacé par « À la une » écrit en CSS
+  // dans chaque diapositive (voir .swiper_title::before)
+  .section-title {
+    display: none;
+  }
+
+  .swiper-slide {
+    & > a {
+      position: relative; // repère de la catégorie posée sur la photo
+      background: transparent; // la base pose le fond gris des cartes d'actualité
+
+      @include media-breakpoint-up(lg) {
+        grid-template-columns: minmax(0, 740fr) minmax(0, 484fr);
+        grid-template-rows: 1fr auto auto 1fr; // bloc de texte centré verticalement
+        column-gap: var(--alaune-gap);
+      }
+    }
+
+    // Mobile et tablette : ratio paysage de la base. Desktop : ratio de la maquette (740×470),
+    // la photo suit la largeur de sa colonne.
+    .swiper-image {
+      padding-bottom: 0;
+      border-radius: 24px;
+      background-position: center;
+      background-size: cover;
+
+      @include media-breakpoint-up(lg) {
+        height: auto;
+        aspect-ratio: $a-la-une-image-ratio;
+        align-self: center;
+        grid-column: 1;
+        grid-row: 1 / -1;
+      }
+    }
+
+    // Catégorie : pastille verte en haut à gauche de la photo, comme les cartes Actualités de la maquette
+    // (la photo est en haut du lien en mobile comme en desktop)
+    .swiper_category {
+      position: absolute;
+      z-index: 1;
+      top: 20px;
+      left: 20px;
+      margin: 0;
+      padding: 0;
+
+      span {
+        display: inline-block;
+        margin: 0;
+        padding: 6px 14px;
+        border-radius: 14px;
+        background: $doische-green;
+        color: #fff; // 4,9:1
+        font-family: $font-family-header;
+        font-size: 14px;
+        font-weight: 700;
+        line-height: normal;
+        text-transform: none;
+      }
+    }
+
+    // Date et description : absentes de la maquette « À la une »
+    .swiper_date,
+    .swiper_description {
+      display: none;
+    }
+
+    .swiper_title {
+      margin: 20px 0 0;
+      padding: 0;
+      background: transparent;
+
+      @include media-breakpoint-up(lg) {
+        max-width: 484px;
+        margin: 0;
+        grid-column: 2;
+        grid-row: 2;
+      }
+
+      // « À la une » + petite vague, au-dessus du titre de l'actualité (Exo 2 48 bleu)
+      &::before {
+        content: "\00C0  la une"; // « À la une » (À échappé)
+        display: block;
+        margin-bottom: 22px;
+        padding-bottom: 32px; // 14px d'écart + vague de 18px
+        background: url("../../assets/svg/souligne-vague.svg") left bottom /
+          87px 18px no-repeat; // décor (bleu clair #009fe3)
+        color: $doische-blue; // 7,4:1
+        font-family: $font-family-display;
+        font-size: 36px;
+        font-weight: 700;
+        line-height: 1.2;
+
+        @include media-breakpoint-up(lg) {
+          font-size: 40px;
+        }
+
+        @include media-breakpoint-up(xxl) {
+          font-size: 48px;
+        }
+      }
+
+      h3 {
+        margin: 0;
+        color: $doische-ink; // 16,9:1
+        font-family: $font-family-display;
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 1.25;
+        text-decoration: underline transparent;
+        text-decoration-thickness: 3px;
+        text-underline-offset: 6px;
+        transition:
+          color $doische-hover-fade,
+          text-decoration-color $doische-hover-fade;
+
+        @include media-breakpoint-up(lg) {
+          font-size: 22px;
+        }
+
+        @include media-breakpoint-up(xxl) {
+          font-size: 26px; // maquette : 30px, réduit
+        }
+      }
+    }
+
+    // Bouton « Lire la suite » : même gabarit que « Mon compte » (pilule 56px, bord bleu)
+    & > a::after {
+      content: "Lire la suite";
+      display: inline-flex;
+      align-items: center;
+      justify-self: start;
+      height: 56px;
+      margin-top: 22px;
+      padding: 0 56px 0 28px; // place de la flèche à droite
+      border: 2px solid $doische-blue;
+      border-radius: 30px;
+      background: #fff url("../../assets/svg/lucide-arrow-right.svg") right 28px
+        center / 18px 18px no-repeat;
+      color: $doische-blue; // 7,4:1
+      font-family: $font-family-header;
+      font-size: 16px;
+      font-weight: 700;
+      transition:
+        background-color $doische-hover-fade,
+        background-position $doische-hover-fade,
+        color $doische-hover-fade;
+
+      @include media-breakpoint-up(lg) {
+        grid-column: 2;
+        grid-row: 3;
+      }
+    }
+
+    // Survol de l'actualité : titre bleu souligné de vert, bouton inversé, flèche qui avance de 6px
+    & > a:hover,
+    & > a:focus-visible {
+      .swiper_title h3 {
+        color: $doische-blue;
+        text-decoration-color: $doische-green;
+      }
+
+      &::after {
+        background-color: $doische-blue;
+        background-image: url("../../assets/svg/lucide-arrow-right-white.svg");
+        background-position: right 22px center;
+        color: #fff; // 7,4:1
+      }
+    }
+
+    & > a:focus-visible {
+      outline: 2px solid $doische-blue;
+      outline-offset: 4px;
+    }
+  }
+
+  // Flèches : rondes 44px, gris translucide, posées sur la photo à 20px des bords
+  .swiper-button-prev,
+  .swiper-button-next {
+    width: 44px;
+    height: 44px;
+    margin-top: -22px;
+    border-radius: 22px;
+    background: rgb(207 207 207 / 75%);
+    box-shadow: none;
+    transition: background-color $doische-hover-fade;
+
+    &::after {
+      content: "";
+      display: block;
+      width: 22px;
+      height: 22px;
+      background: #000;
+    }
+
+    &:hover,
+    &:focus-visible {
+      background-color: #fff;
+    }
+
+    // Milieu de la photo (centrée dans la diapositive), hors marge des pastilles (34px)
+    @include media-breakpoint-up(lg) {
+      top: calc(50% - 17px) !important; // la base force top: 50% !important
+    }
+  }
+
+  .swiper-button-prev {
+    left: 20px;
+
+    &::after {
+      mask: url("../../assets/svg/lucide-chevron-left.svg") center / 22px 22px
+        no-repeat;
+    }
+  }
+
+  .swiper-button-next {
+    right: auto;
+    left: calc(var(--alaune-image-width) - 20px - 44px);
+
+    &::after {
+      mask: url("../../assets/svg/lucide-chevron-right.svg") center / 22px 22px
+        no-repeat;
+    }
+
+    @include media-breakpoint-down(lg) {
+      right: 20px;
+      left: auto;
+    }
+  }
+
+  // Place des pastilles sous la photo (la base réservait 50px sous les diapositives)
+  .body-section.swiper {
+    padding-bottom: 41px; // place des pastilles (zone de clic de 24px)
+
+    .swiper-wrapper {
+      padding-bottom: 0;
+    }
+  }
+
+  // Pastilles sous la photo (hors maquette), cliquables (mixin doische-bullets) :
+  // pilule bleu foncé pour l'actualité affichée, points du même bleu à 30 %.
+  // Point visible à 24px sous la photo (marge de 41px du carrousel : 24 + 7 + 10px de point)
+  .swiper-pagination {
+    @include doische-bullets;
+
+    bottom: 0;
+
+    @include media-breakpoint-up(lg) {
+      width: var(--alaune-image-width); // centrées sous la photo
+    }
+  }
+
+  // Pas de lien « voir tout » dans la maquette
+  .see_all {
+    display: none;
+  }
+}

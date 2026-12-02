@@ -1,0 +1,119 @@
+// Navigation de sous-site (barre sous le header des pages d'un sous-site)
+// Couleurs via les variables $subsite-* / $sub-nav-* (variables.scss) : fond gris-bleu,
+// titre en pastille bleue, liens encre soulignés de vert (comme le menu principal).
+
+.subsite-container {
+  #subsite-logo a {
+    font-family: $font-family-header;
+    font-size: 17px;
+    font-weight: 700;
+    transition:
+      background-color $doische-hover-fade,
+      color $doische-hover-fade;
+
+    // Survol : pastille verte, texte blanc (4,9:1)
+    &:hover,
+    &:focus-visible {
+      background: $doische-green;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $doische-blue;
+      outline-offset: 3px;
+    }
+  }
+}
+
+// Souligné vert visible (survol, page courante). Position redonnée à chaque fois :
+// la base le repositionne au survol et sur la page courante (2px, à 10px du bas, 5px des bords).
+@mixin subsite-underline-visible {
+  right: 1rem;
+  bottom: calc(
+    1rem - 3px
+  ); // 3px sous le mot (le lien a 16px de marge intérieure)
+  left: 1rem;
+  height: 3px;
+  opacity: 100%;
+}
+
+// .subsite-container devant : plus spécifique que la base
+// (#subsite-navigation .nav-item-depth-1 > a:hover, qui remettait le texte en noir
+// et un souligné de 2px)
+.subsite-container #subsite-navigation {
+  font-family: $font-family-header;
+
+  // Liens de la barre, ciblés par la structure (> ul > li > a) : les classes
+  // .nav-item-depth-1 ne sont pas toujours écrites dans le HTML par Plone.
+  // Même survol que le menu principal (_header.scss) : texte bleu, souligné vert de 3px
+  // juste sous le mot, chevron Lucide vert qui passe en bleu.
+  > ul > li > a {
+    position: relative;
+    color: $doische-ink; // 15,7:1 sur #f4f7f9
+    font-size: 17px;
+    font-weight: 700;
+    line-height: normal;
+    transition: color $doische-hover-fade;
+
+    // Souligné vert : 3px sous le mot (le lien a 16px de marge intérieure)
+    &::before {
+      content: "";
+      position: absolute;
+      right: 1rem;
+      bottom: calc(1rem - 3px);
+      left: 1rem;
+      height: 3px;
+      border-radius: 1.5px;
+      background-color: $doische-green;
+      opacity: 0%;
+      transition: opacity $doische-hover-fade;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: $doische-blue; // 6,9:1
+
+      &::before {
+        @include subsite-underline-visible;
+      }
+    }
+  }
+
+  // Chevron des entrées à sous-menu : Lucide en masque, vert puis bleu au survol
+  // (comme le menu principal, le souligné passe aussi sous le chevron)
+  > ul > li.has_subtree > a {
+    &::after {
+      width: 16px;
+      height: 16px;
+      margin-left: 6px;
+      background: $doische-green;
+      mask: url("../../assets/svg/lucide-chevron-down.svg") center / 16px 16px
+        no-repeat;
+      transition: background-color $doische-hover-fade;
+    }
+
+    &:hover::after,
+    &:focus-visible::after {
+      background: $doische-blue;
+    }
+  }
+
+  // Page courante : même rendu qu'au survol (texte bleu, souligné vert)
+  > ul > li.inPath > a {
+    color: $doische-blue; // 6,9:1
+
+    &::before {
+      @include subsite-underline-visible;
+    }
+  }
+
+  .nav-dropdown-depth-1 {
+    border-radius: 0 0 16px 16px;
+  }
+
+  li a:focus-visible {
+    outline: 2px solid $doische-blue;
+    outline-offset: -2px;
+  }
+}

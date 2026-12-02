@@ -1,0 +1,152 @@
+// Newsletter — maquette Figma Doische (node 209:2)
+// À gauche : titre Exo 2 48 bleu + vague, texte Nunito Sans 19 gris.
+// À droite : grand bouton carré vert 190px, icône Lucide « send » + « Je m'abonne ».
+// Section texte Plone (classe « bloc-newsletter ») : titre h3, paragraphe(s),
+// et un dernier paragraphe qui ne contient que le lien d'inscription.
+
+.sectiontext.bloc-newsletter {
+  padding: var(--doische-gap) 0; // rythme commun (_spacing.scss)
+
+  // La base retire la gouttière : on la remet pour s'aligner sur les autres sections
+  .container {
+    padding-right: calc(var(--bs-gutter-x) * 0.5);
+    padding-left: calc(var(--bs-gutter-x) * 0.5);
+  }
+
+  .body-section .text {
+    max-width: none; // la base limite les textes à 760px
+    margin: 0;
+
+    @include media-breakpoint-up(lg) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 190px;
+      grid-auto-rows: auto;
+      align-items: center;
+      column-gap: 64px;
+    }
+
+    // Titre : Exo 2 48 bleu, petite vague en dessous
+    h3 {
+      margin: 0 0 16px;
+      color: $doische-blue; // 7,4:1
+      font-family: $font-family-display;
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.15;
+
+      &::after {
+        content: "";
+        display: block;
+        width: 87px;
+        height: 18px;
+        margin-top: 14px;
+        background: url("../../assets/svg/souligne-vague.svg") center / 87px
+          18px no-repeat; // décor (bleu clair #009fe3)
+      }
+
+      @include media-breakpoint-up(lg) {
+        font-size: 48px;
+        grid-column: 1;
+      }
+    }
+
+    // Texte : Nunito Sans 19 gris (7,6:1) ; la base ajoute 16px sous chaque paragraphe
+    p {
+      margin: 0;
+      padding: 0;
+      color: #4a5560;
+      font-family: $font-family-header;
+      font-size: 17px;
+      line-height: 1.55;
+
+      @include media-breakpoint-up(lg) {
+        font-size: 19px;
+        grid-column: 1;
+      }
+    }
+
+    // Dernier paragraphe : le lien d'inscription, à droite sur toute la hauteur
+    > p:last-child {
+      margin-top: 32px;
+      text-align: center; // bouton centré sous le texte, comme les autres boutons « voir tout »
+
+      @include media-breakpoint-up(lg) {
+        margin: 0;
+        grid-column: 2;
+        grid-row: 1 / span 10;
+      }
+    }
+
+    // Tablette et mobile (sous le texte) : pilule verte au gabarit des autres boutons du site
+    // (56px de haut, Nunito Sans 16/700), icône d'envoi de 18px à droite du texte.
+    // Desktop (à droite du texte) : grand carré vert de la maquette, icône de 42px au-dessus du texte.
+    // Blanc sur vert : 4,9:1.
+    > p:last-child > a {
+      display: inline-flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 56px;
+      padding: 0 28px;
+      border-radius: 30px;
+      background: $doische-green;
+      color: #fff;
+      font-family: $font-family-header;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: normal;
+      text-align: center;
+      text-decoration: none;
+      transition: background-color $doische-hover-fade;
+
+      @include media-breakpoint-up(lg) {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        width: 190px;
+        height: 190px;
+        padding: 24px;
+        border-radius: 32px;
+        font-size: 21px;
+      }
+
+      &::before {
+        content: "";
+        flex-shrink: 0;
+        order: 1; // à droite du texte
+        width: 18px;
+        height: 18px;
+        background: url("../../assets/svg/lucide-send.svg") center / contain
+          no-repeat;
+        transition: transform $doische-hover-fade;
+
+        @include media-breakpoint-up(lg) {
+          order: 0; // au-dessus du texte
+          width: 42px;
+          height: 42px;
+        }
+      }
+
+      // Survol (hors maquette) : fond bleu (blanc 7,4:1), l'avion en papier s'envole de 4px
+      &:hover,
+      &:focus-visible {
+        background-color: $doische-blue;
+        color: #fff;
+
+        &::before {
+          transform: translate(4px, -4px);
+
+          @media (prefers-reduced-motion: reduce) {
+            transform: none;
+          }
+        }
+      }
+
+      &:focus-visible {
+        outline: 2px solid $doische-blue;
+        outline-offset: 4px;
+      }
+    }
+  }
+}

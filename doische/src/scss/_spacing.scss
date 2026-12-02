@@ -1,0 +1,14 @@
+// Rythme vertical de l'accueil : une seule échelle pour toutes les sections
+// --doische-gap   : entre une section blanche et la suivante (ou le bord d'un bloc de couleur)
+// --doische-inset : entre le bord d'un bloc de couleur (bleu, gris, bleu nuit) et son contenu
+// Deux sections blanches qui se suivent : 80px de contenu à contenu (voir accès rapides et « À la une »).
+
+:root {
+  --doische-gap: 64px;
+  --doische-inset: 72px;
+
+  @include media-breakpoint-down(lg) {
+    --doische-gap: 48px;
+    --doische-inset: 56px;
+  }
+}
