@@ -47,9 +47,9 @@
 
 // ——— Pages intérieures ———
 
-// Portée des styles intérieurs : toutes les pages sauf l'accueil (page « portalpage »),
+// Portée des styles intérieurs : toutes les pages sauf l’accueil (page « portalpage ») et la page « footer »,
 // dont les sections ont leurs propres fichiers (_bon-a-savoir.scss, _carte-villages.scss…)
-$doische-interior: "body:not(.portaltype-imio-smartweb-portalpage) #portal-column-content";
+$doische-interior: "body:not(.portaltype-imio-smartweb-portalpage, .portaltype-imio-smartweb-footer) #portal-column-content";
 
 // Couleurs des cartes intérieures
 $doische-card: #f4f7f9; // encre 15,7:1 · gris 7,1:1 · bleu 6,9:1 · vert 4,6:1

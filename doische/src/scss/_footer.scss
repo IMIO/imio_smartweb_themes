@@ -60,6 +60,293 @@
   }
 }
 
+// Colonnes du pied de page (blason, coordonnées, liens directs), à inclure dans le conteneur
+// qui porte la rangée des sections : pied de page du site et aperçu de la page « footer »
+@mixin doische-footer-sections {
+  // 3 tiers égaux, même grille que la carte des villages (_carte-villages.scss) :
+  // le blason, centré dans le 1er tiers, tombe sous le centre de la carte
+  > .row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+    margin: 0;
+
+    @include media-breakpoint-up(md) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: $doische-footer-gap;
+    }
+
+    // !important : la base force la largeur des sections contact (« width: 33.333% !important »),
+    // ce qui ne laissait qu'un tiers de sa colonne au bloc des coordonnées
+    > * {
+      width: auto !important;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+    }
+  }
+
+  // Conteneurs internes des sections : pas de marge, la grille gère les espaces
+  .row .container,
+  .section-container {
+    max-width: none;
+    padding: 0;
+  }
+
+  // Colonne 1 : blason centré
+  .logo-footer {
+    .body-section {
+      display: flex;
+      justify-content: center;
+      padding: 0;
+    }
+
+    figure {
+      margin: 0;
+    }
+
+    img {
+      width: auto;
+      max-width: 141px;
+      height: auto;
+    }
+
+    .text:empty {
+      display: none;
+    }
+  }
+
+  // Colonne 2 : coordonnées (section contact Plone)
+  .sectioncontact {
+    // Rangée Bootstrap interne : ses marges de -12px faisaient sortir les coordonnées
+    // de la colonne (collées au bord de l'écran sur mobile)
+    .row {
+      margin-right: 0;
+      margin-left: 0;
+    }
+
+    .body-section {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 0;
+      background: transparent;
+    }
+
+    // div seulement : le titre « Adresse » porte aussi la classe .address
+    div.contact_informations,
+    div.address,
+    div.schedule {
+      display: contents; // les lignes se suivent dans la colonne, comme dans la maquette
+    }
+
+    // Premier titre (« Contact ») = titre de colonne ; les suivants sont masqués visuellement
+    // (gardés pour les lecteurs d'écran) : la maquette n'a qu'un titre par colonne
+    h2 {
+      @include footer-title;
+
+      &.address,
+      &.schedule-title {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+    }
+
+    ul {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin: 0;
+      padding: 0;
+    }
+
+    // Téléphone, e-mail : icône + valeur (le libellé « Téléphone », « Adresse mail » est masqué,
+    // l'icône et le lien tel:/mailto: suffisent)
+    .contact_informations_genral li {
+      @include footer-row;
+
+      font-size: 0;
+
+      a {
+        @include footer-link;
+
+        font-size: 16px;
+        overflow-wrap: anywhere;
+      }
+
+      &:has(a[href^="tel:"]) {
+        @include footer-icon("phone");
+      }
+
+      &:has(a[href^="mailto:"]) {
+        @include footer-icon("mail");
+      }
+    }
+
+    // Réseaux sociaux du contact : icône seule, en ligne
+    .contact_informations_social {
+      flex-direction: row;
+
+      a {
+        @include footer-link;
+
+        display: inline-flex;
+        font-size: 20px;
+      }
+    }
+
+    // Adresse : icône repère à gauche, rue / localité / pays empilés à droite
+    .contact_address {
+      @include footer-icon("map-pin");
+
+      display: grid;
+      grid-template-columns: 20px 1fr;
+      column-gap: 12px;
+
+      &::before {
+        grid-row: 1 / span 3;
+      }
+
+      span {
+        display: block;
+        grid-column: 2;
+      }
+    }
+
+    .itinerary {
+      margin: -8px 0 0 32px;
+
+      a {
+        @include footer-link;
+
+        text-decoration-color: rgb(255 255 255 / 50%);
+      }
+    }
+
+    // Horaires : icône horloge + état du jour (le tableau complet reste disponible au clic)
+    .schedule > div {
+      @include footer-row;
+      @include footer-icon("clock");
+
+      flex-wrap: wrap;
+    }
+
+    .opening_informations {
+      @include footer-link;
+
+      flex: 1;
+
+      // Chevron du tableau des horaires : la base le dessine en noir, invisible sur le bleu nuit.
+      // Chevron Lucide blanc en masque.
+      &::after {
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        margin-left: 6px;
+        background: #fff;
+        mask: url("../../assets/svg/lucide-chevron-down.svg") center / 14px
+          14px no-repeat;
+        vertical-align: -2px;
+      }
+    }
+
+    .table_schedule {
+      width: 100%;
+      margin: 8px 0 0 32px;
+      color: #fff;
+      font-size: 14px;
+
+      td {
+        padding: 2px 12px 2px 0;
+        border: 0;
+        background: transparent;
+        color: #fff;
+      }
+    }
+  }
+
+  // Colonne 3 : liens directs (section de liens Plone) : icône 20px + texte gras blanc
+  .link-footer {
+    .section-title {
+      @include footer-title;
+    }
+
+    .body-section {
+      padding: 0;
+    }
+
+    ul.row {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin: 0;
+      padding: 0;
+    }
+
+    li {
+      width: auto;
+      padding: 0;
+      list-style: none;
+    }
+
+    a.table_image {
+      @include footer-row;
+
+      color: #fff;
+      text-decoration: none;
+
+      .image.d-block {
+        display: flex;
+        flex-shrink: 0;
+        width: 20px;
+        height: 20px;
+        margin: 2px 0 0;
+        border: 0;
+        background: transparent;
+
+        svg {
+          width: 20px;
+          height: 20px;
+          fill: #fff;
+
+          :is(path, circle, rect, polygon, ellipse):not([fill="none"]) {
+            fill: inherit;
+          }
+        }
+      }
+
+      .table_title {
+        margin: 0;
+
+        span {
+          color: #fff;
+          font-family: $font-family-header;
+          font-size: 16px;
+          font-weight: 700;
+          text-decoration: underline transparent;
+          text-decoration-thickness: 2px;
+          text-underline-offset: 5px;
+          transition: text-decoration-color $doische-hover-fade;
+        }
+      }
+
+      &:hover .table_title span,
+      &:focus-visible .table_title span {
+        text-decoration-color: $doische-green;
+      }
+
+      &:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 3px;
+      }
+    }
+  }
+}
+
 #portal-footer-wrapper {
   margin: 0;
   padding: 0;
@@ -90,280 +377,8 @@
       }
     }
 
-    // 3 tiers égaux, même grille que la carte des villages (_carte-villages.scss) :
-    // le blason, centré dans le 1er tiers, tombe sous le centre de la carte
-    > .container > .row {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 48px;
-      margin: 0;
-
-      @include media-breakpoint-up(md) {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: $doische-footer-gap;
-      }
-
-      // !important : la base force la largeur des sections contact (« width: 33.333% !important »),
-      // ce qui ne laissait qu'un tiers de sa colonne au bloc des coordonnées
-      > * {
-        width: auto !important;
-        max-width: none;
-        margin: 0;
-        padding: 0;
-      }
-    }
-
-    // Conteneurs internes des sections : pas de marge, la grille gère les espaces
-    .row .container,
-    .section-container {
-      max-width: none;
-      padding: 0;
-    }
-
-    // Colonne 1 : blason centré
-    .logo-footer {
-      .body-section {
-        display: flex;
-        justify-content: center;
-        padding: 0;
-      }
-
-      figure {
-        margin: 0;
-      }
-
-      img {
-        width: auto;
-        max-width: 141px;
-        height: auto;
-      }
-
-      .text:empty {
-        display: none;
-      }
-    }
-
-    // Colonne 2 : coordonnées (section contact Plone)
-    .sectioncontact {
-      .body-section {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-        padding: 0;
-        background: transparent;
-      }
-
-      // div seulement : le titre « Adresse » porte aussi la classe .address
-      div.contact_informations,
-      div.address,
-      div.schedule {
-        display: contents; // les lignes se suivent dans la colonne, comme dans la maquette
-      }
-
-      // Premier titre (« Contact ») = titre de colonne ; les suivants sont masqués visuellement
-      // (gardés pour les lecteurs d'écran) : la maquette n'a qu'un titre par colonne
-      h2 {
-        @include footer-title;
-
-        &.address,
-        &.schedule-title {
-          position: absolute;
-          width: 1px;
-          height: 1px;
-          overflow: hidden;
-          clip-path: inset(50%);
-          white-space: nowrap;
-        }
-      }
-
-      ul {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-        margin: 0;
-        padding: 0;
-      }
-
-      // Téléphone, e-mail : icône + valeur (le libellé « Téléphone », « Adresse mail » est masqué,
-      // l'icône et le lien tel:/mailto: suffisent)
-      .contact_informations_genral li {
-        @include footer-row;
-
-        font-size: 0;
-
-        a {
-          @include footer-link;
-
-          font-size: 16px;
-          overflow-wrap: anywhere;
-        }
-
-        &:has(a[href^="tel:"]) {
-          @include footer-icon("phone");
-        }
-
-        &:has(a[href^="mailto:"]) {
-          @include footer-icon("mail");
-        }
-      }
-
-      // Réseaux sociaux du contact : icône seule, en ligne
-      .contact_informations_social {
-        flex-direction: row;
-
-        a {
-          @include footer-link;
-
-          display: inline-flex;
-          font-size: 20px;
-        }
-      }
-
-      // Adresse : icône repère à gauche, rue / localité / pays empilés à droite
-      .contact_address {
-        @include footer-icon("map-pin");
-
-        display: grid;
-        grid-template-columns: 20px 1fr;
-        column-gap: 12px;
-
-        &::before {
-          grid-row: 1 / span 3;
-        }
-
-        span {
-          display: block;
-          grid-column: 2;
-        }
-      }
-
-      .itinerary {
-        margin: -8px 0 0 32px;
-
-        a {
-          @include footer-link;
-
-          text-decoration-color: rgb(255 255 255 / 50%);
-        }
-      }
-
-      // Horaires : icône horloge + état du jour (le tableau complet reste disponible au clic)
-      .schedule > div {
-        @include footer-row;
-        @include footer-icon("clock");
-
-        flex-wrap: wrap;
-      }
-
-      .opening_informations {
-        @include footer-link;
-
-        flex: 1;
-
-        // Chevron du tableau des horaires : la base le dessine en noir, invisible sur le bleu nuit.
-        // Chevron Lucide blanc en masque.
-        &::after {
-          display: inline-block;
-          width: 14px;
-          height: 14px;
-          margin-left: 6px;
-          background: #fff;
-          mask: url("../../assets/svg/lucide-chevron-down.svg") center / 14px
-            14px no-repeat;
-          vertical-align: -2px;
-        }
-      }
-
-      .table_schedule {
-        width: 100%;
-        margin: 8px 0 0 32px;
-        color: #fff;
-        font-size: 14px;
-
-        td {
-          padding: 2px 12px 2px 0;
-          border: 0;
-          background: transparent;
-          color: #fff;
-        }
-      }
-    }
-
-    // Colonne 3 : liens directs (section de liens Plone) : icône 20px + texte gras blanc
-    .link-footer {
-      .section-title {
-        @include footer-title;
-      }
-
-      .body-section {
-        padding: 0;
-      }
-
-      ul.row {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-        margin: 0;
-        padding: 0;
-      }
-
-      li {
-        width: auto;
-        padding: 0;
-        list-style: none;
-      }
-
-      a.table_image {
-        @include footer-row;
-
-        color: #fff;
-        text-decoration: none;
-
-        .image.d-block {
-          display: flex;
-          flex-shrink: 0;
-          width: 20px;
-          height: 20px;
-          margin: 2px 0 0;
-          border: 0;
-          background: transparent;
-
-          svg {
-            width: 20px;
-            height: 20px;
-            fill: #fff;
-
-            :is(path, circle, rect, polygon, ellipse):not([fill="none"]) {
-              fill: inherit;
-            }
-          }
-        }
-
-        .table_title {
-          margin: 0;
-
-          span {
-            color: #fff;
-            font-family: $font-family-header;
-            font-size: 16px;
-            font-weight: 700;
-            text-decoration: underline transparent;
-            text-decoration-thickness: 2px;
-            text-underline-offset: 5px;
-            transition: text-decoration-color $doische-hover-fade;
-          }
-        }
-
-        &:hover .table_title span,
-        &:focus-visible .table_title span {
-          text-decoration-color: $doische-green;
-        }
-
-        &:focus-visible {
-          outline: 2px solid #fff;
-          outline-offset: 3px;
-        }
-      }
+    > .container {
+      @include doische-footer-sections;
     }
   }
 }
