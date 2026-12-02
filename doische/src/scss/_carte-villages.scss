@@ -64,6 +64,12 @@
     }
   }
 
+  // Titre de section masqué : visible seulement des rédacteurs connectés (gris foncé par défaut,
+  // illisible sur le bleu nuit) : blanc atténué pour rappeler qu'il est masqué en ligne
+  .hidden-section-title {
+    color: rgb(255 255 255 / 70%); // 8,6:1
+  }
+
   .text {
     max-width: none; // la base limite les textes à 760px
     margin: 0;
@@ -91,9 +97,12 @@
       }
     }
 
-    // Premier paragraphe = titre : Outfit 46/700 blanc, petite vague en dessous
-    > p:first-child {
-      max-width: 7em; // « Dix villages, / une commune » sur deux lignes, comme la maquette
+    // Première ligne = titre : Outfit 46/700 blanc, petite vague en dessous.
+    // Paragraphe ou titre (Titre 2, 3 ou 4 choisi dans l'éditeur) : même rendu.
+    > :is(p, h2, h3, h4):first-child {
+      max-width: 7em;
+      margin: 0 0 22px;
+      padding: 0; // « Dix villages, / une commune » sur deux lignes, comme la maquette
       color: #fff;
       font-family: $font-family-footer;
       font-size: 36px;
