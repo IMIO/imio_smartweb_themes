@@ -160,3 +160,15 @@ body #portal-header #portal-header-top #portal-logo {
 .sectionevents {
   background: $primary;
 }
+
+// Boutons « Voir tous… » : leur fond est $primary, comme celui de l'agenda et du
+// bulletin communal ; un contour blanc les détache du fond (au repos comme au survol).
+.sectionevents .see_all a,
+#container-section-bulletin-communal .see_all a {
+  border-color: #fff;
+
+  &:hover,
+  &:focus {
+    border-color: #fff;
+  }
+}

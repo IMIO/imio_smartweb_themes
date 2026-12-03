@@ -7,13 +7,15 @@
   margin-left: 0;
 }
 
-@media sreen and (max-width: 575px) {
-  #portal-footer-wrapper .smartweb-footer .row {
-    text-align: center;
+// Mobile (colonnes empilées sous 576 px) : le logo touchait « CONTACT » et les
+// blocs étaient collés les uns aux autres ; le logo est aussi aligné sur le texte.
+@include media-breakpoint-down(sm) {
+  #smartweb-footer > .container > .row > [class*="col-"] + [class*="col-"] {
+    margin-top: 2rem;
+  }
 
-    .twitter a,
-    .sectiontext {
-      margin: 0 auto;
-    }
+  #smartweb-footer #body-section-logo {
+    padding-left: 12px;
+    margin-bottom: 0.5rem;
   }
 }

@@ -14,20 +14,22 @@
     z-index: -1;
   }
 
+  // Flex (et non grid) : une dernière ligne incomplète est centrée au lieu de
+  // rester collée à gauche (ex. 3 sites sur 2 colonnes en mobile).
   .row {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(155px, 155px));
-    grid-gap: 40px;
-    grid-auto-rows: 1fr;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
     align-items: center;
     justify-content: center;
 
     li {
       position: relative;
       display: flex;
+      flex: 0 0 155px;
       justify-content: center;
       align-items: center;
-      width: auto;
+      width: 155px;
       background: #ffff;
       border: 1px solid #d3d3d3;
       border-radius: 20px;

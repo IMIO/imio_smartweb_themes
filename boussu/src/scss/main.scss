@@ -256,16 +256,6 @@ $enable-roboto-webfont: false;
   }
 }
 
-@media sreen and (max-width: 989px) {
-  #portal-header #portal-header-top #portal-logo {
-    max-width: 144px;
-
-    svg {
-      width: 100%;
-    }
-  }
-}
-
 .sectionlinks.quick-access .body-section li a .image.d-block svg {
   height: 40px;
 }
