@@ -1,0 +1,34 @@
+// Vignettes (Actualités, À la Une, Agenda, Bulletin communal) : zoom de l'image
+// au survol de la carte. Le zoom porte sur un pseudo-élément qui reprend l'image
+// de fond, pour que l'arrondi et le rognage de la vignette soient conservés.
+.sectionnews,
+.sectionselections,
+.sectionevents,
+.sectioncollection {
+  .swiper-image,
+  li .table_image div.image {
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: inherit;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .swiper-image::before,
+    li .table_image div.image::before {
+      transition: transform 0.4s ease;
+    }
+
+    .swiper_link:hover .swiper-image::before,
+    .swiper_link:focus-visible .swiper-image::before,
+    li .table_image:hover div.image::before,
+    li .table_image:focus-visible div.image::before {
+      transform: scale(1.08);
+    }
+  }
+}

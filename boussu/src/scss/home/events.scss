@@ -54,24 +54,6 @@
   margin-bottom: 1.5rem;
 }
 
-.sectionevents li .table_image div.image {
-  position: relative;
-}
-
-.sectionevents li .table_image div.image::after {
-  content: "";
-  background: transparent;
-  transition: all 0.2s ease;
-  position: absolute;
-  inset: 0;
-  border-radius: 10px;
-}
-
-.sectionevents li .table_image:hover div.image::after {
-  background: $primary-svg;
-  opacity: 50%;
-}
-
 .sectionevents .table_date {
   display: flex;
 }

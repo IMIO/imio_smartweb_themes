@@ -1,0 +1,101 @@
+// En-tête et menu mobile (< lg). La barre noire de l'en-tête est le ::after de
+// #portal-header-top (z-index -1) : le panneau du menu (blanc, z-index 98) la
+// recouvrait, et la loupe blanche devenait invisible sur fond blanc.
+@include media-breakpoint-down(lg) {
+  // Menu ouvert (ou en cours d'ouverture / de fermeture) : la barre repasse
+  // au-dessus du panneau et sous le logo, la loupe et le burger (z-index 99).
+  #portal-header-top:has(
+      #portal-globalnav-collapse.show,
+      #portal-globalnav-collapse.collapsing
+    )::after {
+    z-index: 98;
+  }
+
+  // Logo centré dans la barre : avec space-between, la loupe (46 px) et le
+  // burger (56 px) n'ayant pas la même largeur, le logo était décalé de 50 px
+  // (marge de droite du logo et de son image comprises). Trois colonnes
+  // (1fr auto 1fr) le centrent quelle que soit la largeur.
+  #portal-header #portal-header-top {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+
+    #header-links {
+      justify-self: start;
+    }
+
+    #portal-logo {
+      justify-self: center;
+      margin: 0 !important;
+
+      img,
+      svg {
+        margin-right: 0 !important;
+      }
+    }
+
+    #portal-globalnav-wrapper {
+      justify-self: end;
+    }
+  }
+
+  // Sous-menus : « Retour » plus aéré (marge sous la barre noire et autour du
+  // libellé, plus d'espace entre la flèche et le texte, zone de toucher de 56 px).
+  #portal-globalnav-wrapper #portal-globalnav-collapse .prev-nav {
+    min-height: 3.5rem;
+    padding: 1.5rem 0 1.25rem;
+
+    &::before {
+      margin-right: 1rem;
+    }
+  }
+
+  // Menu ouvert : croix blanche à la place du hamburger.
+  .navbar-toggler[aria-expanded="true"] span {
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='%23fff' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M7 7l16 16M23 7L7 23'/%3E%3C/svg%3E") !important;
+  }
+}
+
+// Contour de focus clavier du burger : blanc, car il se détache sur la barre
+// noire (le noir de la base y est invisible).
+.navbar-toggler:focus-visible {
+  outline-color: #fff !important;
+}
+
+// « Mon compte » en évidence : bouton rouge. Couleurs, marges et survol
+// (version PC, dans la barre) : variables $header-links-account-* ;
+// ici la forme, qui est commune à la barre et au panneau mobile.
+#header-actions .account {
+  display: inline-block;
+  border-radius: 50px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+// Le texte est dans un <span> que la base force à $header-links-color (blanc) :
+// il restait blanc sur le fond blanc du survol. Il suit maintenant la couleur du lien.
+#portal-header #portal-header-top #header-links .account span {
+  color: inherit;
+}
+
+// Mobile : le lien est déplacé dans le panneau du menu (sous les entrées) ;
+// les variables ne s'y appliquent pas, d'où un bouton pleine largeur ici.
+@include media-breakpoint-down(lg) {
+  #portal-globalnav-collapse #header-actions .account {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2rem;
+    padding: 0.9rem 1.25rem;
+    border: 2px solid $account-color;
+    background: $account-color;
+    color: #fff;
+
+    &:hover,
+    &:focus {
+      border-color: $primary;
+      background: $primary;
+      color: #fff;
+    }
+  }
+}

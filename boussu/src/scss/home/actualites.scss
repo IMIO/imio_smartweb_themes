@@ -59,21 +59,3 @@
     padding: 0.5rem 0;
   }
 }
-
-.sectionnews li .table_image div.image {
-  position: relative;
-}
-
-.sectionnews li .table_image div.image::after {
-  content: "";
-  background: transparent;
-  transition: all 0.2s ease;
-  position: absolute;
-  inset: 0;
-  border-radius: 10px;
-}
-
-.sectionnews li .table_image:hover div.image::after {
-  background: $primary-svg;
-  opacity: 50%;
-}

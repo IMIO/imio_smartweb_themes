@@ -1,3 +1,29 @@
+// Lisibilité du titre sur la photo : texte gras, halo diffus (et non une ombre
+// dure décalée) et léger voile sombre au centre de la bannière, derrière le
+// titre ; les bords de la photo restent lumineux.
+$banner-text-shadow:
+  0 2px 4px rgb(0 0 0 / 50%),
+  0 4px 24px rgb(0 0 0 / 60%);
+
+.smartweb_herobanner .swiper-slide {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: radial-gradient(
+      ellipse 60% 55% at 50% 50%,
+      rgb(0 0 0 / 50%),
+      rgb(0 0 0 / 0%) 100%
+    );
+    pointer-events: none;
+  }
+
+  .swiper-banner-content-wrapper {
+    z-index: 2;
+  }
+}
+
 .swiper-banner-content {
   display: flex;
   align-items: center;
@@ -12,7 +38,8 @@
   }
 
   .swiper-banner-title {
-    text-shadow: #262626 3px 5px 2px;
+    font-weight: 700;
+    text-shadow: $banner-text-shadow;
   }
 
   .swiper-banner-description {
@@ -22,7 +49,7 @@
     p {
       font-size: 65px !important;
       text-transform: uppercase;
-      text-shadow: #262626 3px 5px 2px;
+      text-shadow: $banner-text-shadow;
     }
   }
 }

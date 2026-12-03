@@ -20,6 +20,7 @@ $enable-roboto-webfont: false;
 
 // ... add your styles here
 
+@import "./header";
 @import "./home/banner";
 @import "./home/quick";
 @import "./home/a-la-une";
@@ -30,6 +31,7 @@ $enable-roboto-webfont: false;
 @import "./home/footer";
 @import "./home/newsletter";
 @import "./home/divers";
+@import "./home/vignettes";
 
 // logo
 #portal-logo {

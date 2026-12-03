@@ -1,41 +1,40 @@
-#container-section-quick-access {
+// Accès directs (haut de l'accueil). Sélecteurs sur les classes : l'identifiant
+// du conteneur dépend du titre de la section et peut changer.
+.sectionlinks.quick-access:not(.les-sites) {
+  // Même effet que « Sites de la commune » : bordure rouge au survol / focus
   .table_image {
-    .table_title {
-      span {
-        position: relative;
-        display: inline-block;
-      }
-    }
-
     &:hover,
     &:focus {
-      .table_title {
-        span {
-          &::after {
-            content: "";
-            bottom: -5px;
-            height: 2px;
-            left: 0;
-            position: absolute;
-            right: 0;
-            transition: all 0.3s ease;
-            background-color: #fce181 !important;
-          }
-        }
+      .image.d-block {
+        border: 1px solid $secondary;
       }
     }
   }
 
-  #body-section-quick-access {
-    .row {
-      @include media-breakpoint-down(md) {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(117px, auto));
-        grid-gap: 20px;
-        grid-auto-rows: 1fr;
-        align-items: center;
+  // Mobile : 2 pastilles par ligne (3 dès 576px), dernière ligne centrée
+  .body-section .row {
+    @include media-breakpoint-down(md) {
+      justify-content: center;
+      row-gap: 1.25rem;
+
+      li {
+        width: 50%;
+
+        @include media-breakpoint-up(sm) {
+          width: 33.3333%;
+        }
       }
     }
+  }
+}
+
+// Dès lg, les pastilles flottent sur la bannière (main.scss) : on réserve
+// sous elles la place des libellés pour qu'ils ne touchent pas le titre suivant.
+// « À la Une » a déjà sa réserve (margin-top dans main.scss).
+@include media-breakpoint-up(lg) {
+  .sectionlinks.quick-access:first-child + .sectionnews,
+  .sectionlinks.quick-access:first-child + .sectionevents {
+    padding-top: 7rem !important;
   }
 }
 

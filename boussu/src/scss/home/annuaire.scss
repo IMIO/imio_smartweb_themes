@@ -26,7 +26,7 @@
       height: 155px;
 
       &:hover,
-      &:focus {
+      &:focus-within {
         background: #fff;
         border: solid 1px $secondary;
 

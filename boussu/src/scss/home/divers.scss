@@ -140,3 +140,23 @@ body #portal-header #portal-header-top #portal-logo {
 #container-section-bulletin-communal .swiper-slide .swiper-image {
   padding-bottom: 140%;
 }
+
+#container-section-bulletin-communal .section-title,
+#container-section-bulletin-communal .swiper_title h3 {
+  color: $font-title-color-light;
+}
+
+#container-section-bulletin-communal {
+  .swiper-pagination-bullet {
+    background: #a1a1a1;
+    opacity: 100%;
+  }
+
+  .swiper-pagination-bullet-active {
+    background: #fff !important;
+  }
+}
+
+.sectionevents {
+  background: $primary;
+}
