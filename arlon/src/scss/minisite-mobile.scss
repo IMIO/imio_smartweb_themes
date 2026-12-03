@@ -1,0 +1,20 @@
+// Minisite (ex. /cpas) en smartphone : le logo, plus haut que l'en-tête prévu
+// par le thème de base (78px), recouvrait les entrées du menu et le titre.
+// CSS seul, valable menu sticky ou non (en non sticky, --header-height n'existe pas).
+@media (max-width: 991.98px) {
+  // le panneau du menu et ses sous-menus démarrent sous le logo
+  .is-in-minisite #portal-globalnav-collapse,
+  .is-in-minisite
+    #portal-globalnav-wrapper
+    .navbar-nav
+    li
+    .has_subtree.dropdown {
+    padding-top: 14em;
+  }
+
+  // menu sticky : le cœur réserve --header-height sans la marge de 1.8rem
+  // (barre « Aller vers … ») : le titre de la page passait sous le logo
+  .is-in-minisite.menu-sticky-on-top {
+    padding-top: calc(var(--header-height, 80px) + 1.8rem) !important;
+  }
+}

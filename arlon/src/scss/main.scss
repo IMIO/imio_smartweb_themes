@@ -25,6 +25,7 @@ $enable-roboto-webfont: false;
 @import "billetterie";
 @import "./common/se-link-file";
 @import "./common/sectiongallery";
+@import "./minisite-mobile";
 
 .see_all a::after {
   display: none;
