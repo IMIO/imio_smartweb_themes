@@ -358,6 +358,49 @@
     font-size: 14px;
     font-style: normal;
   }
+
+  // Bloc « Nos partenaires » : image + carte lien accessible (AA)
+  .partenaires-regional {
+    :is(img, mark) {
+      display: block;
+      width: 220px;
+      max-width: 100%;
+      border-radius: 12px;
+    }
+
+    figure {
+      margin: 0 0 16px;
+    }
+
+    mark {
+      padding: 14px 20px;
+      background: #fff;
+      border: 0;
+      box-shadow: 0 6px 18px rgb(0 0 0 / 25%);
+      text-align: center;
+
+      &:focus-within {
+        outline: 3px solid #fff;
+        outline-offset: 3px;
+      }
+
+      a {
+        // !important : bat `#portal-footer-wrapper * { color: #fff !important }` (main.scss)
+        color: $blue-cta !important;
+        font-weight: 600;
+        text-decoration: none;
+
+        &:is(:hover, :focus) {
+          text-decoration: underline;
+        }
+
+        &::after {
+          content: " →";
+          content: " →" / "";
+        }
+      }
+    }
+  }
 }
 
 // Colophon (liens légaux + copyright) — $colofon-bg défini dans variables.scss
