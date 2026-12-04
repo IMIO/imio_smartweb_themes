@@ -80,10 +80,28 @@
     width: 100vw;
     height: 100vh;
     height: 100dvh; // hauteur visible réelle (barres du navigateur mobile)
-    padding: 6em 2em 0;
+    padding: var(--menu-mobile-top, 6em) 2em 2rem;
+    overflow-y: auto; // le menu défile s'il est plus haut que l'écran
+    overscroll-behavior: contain; // sans entraîner la page derrière
     background: #fff;
     transform: translateX(100%);
     transition: transform $menu-mobile-duration $menu-mobile-easing;
+
+    // Bande blanche collée en haut du panneau, de la hauteur de la zone loupe /
+    // logo / burger (--menu-mobile-top) : les entrées qui défilent passent
+    // dessous au lieu de se lire à travers le logo.
+    &::before {
+      content: "";
+      position: sticky;
+      z-index: 1;
+      top: calc(
+        -1 * var(--menu-mobile-top, 6em)
+      ); // le padding du panneau n'entre pas dans le calcul du sticky
+      display: block;
+      height: var(--menu-mobile-top, 6em);
+      margin: calc(-1 * var(--menu-mobile-top, 6em)) -2em 0;
+      background: #fff;
+    }
 
     // Fermé : gardé en display: block (base Bootstrap : none) pour pouvoir
     // glisser, mais masqué aux lecteurs d'écran et au clavier.
@@ -140,7 +158,12 @@
     height: 100vh;
     height: 100dvh;
     max-height: none; // base (≥ md) : 85vh
-    padding-top: $menu-mobile-header-height;
+
+    --menu-submenu-top: max(
+      #{$menu-mobile-header-height},
+      var(--menu-mobile-top, 6em)
+    );
+    padding-top: var(--menu-submenu-top);
     overflow: hidden auto;
     overscroll-behavior: contain; // le défilement ne passe pas à la page
     background: #fff;
@@ -161,6 +184,20 @@
 
     .close-nav {
       display: none;
+    }
+
+    // Bande blanche collée en haut : le titre et les entrées qui défilent passent
+    // dessous au lieu de se lire à travers la loupe / le logo (même principe que
+    // le panneau principal ; le padding latéral du sous-menu est de 2em).
+    &::before {
+      content: "";
+      position: sticky;
+      z-index: 1;
+      top: calc(-1 * var(--menu-submenu-top));
+      display: block;
+      height: var(--menu-submenu-top);
+      margin: calc(-1 * var(--menu-submenu-top)) -2em 0;
+      background: #fff;
     }
   }
 
@@ -259,5 +296,36 @@
   #portal-globalnav-collapse,
   #portal-globalnav-wrapper .navbar-nav li .has_subtree.dropdown {
     transition-duration: 0.01ms !important;
+  }
+}
+
+// =============================================================================
+// Lien « Aller vers … » (.to-portal) des minisites
+// =============================================================================
+// En mobile, le lien devient la dernière entrée du menu (copie créée par
+// nav-submenu.js) au lieu d'une barre au-dessus de l'en-tête, qui décalait le
+// logo vers le bas. En bureau, la barre d'origine reste. Un thème qui stylise
+// cette barre en mobile pose $to-portal-in-menu: false.
+
+.nav-item-to-portal {
+  display: none;
+}
+
+@include media-breakpoint-down(lg) {
+  @if $to-portal-in-menu {
+    .to-portal {
+      display: none;
+    }
+
+    .nav-item-to-portal {
+      display: block;
+    }
+
+    // Menu sticky : le cœur pousse l'en-tête de 1.8rem pour laisser la place à la
+    // barre. Elle est dans le menu : ce décalage devient un vide, et le titre de
+    // la page passerait sous le logo (le cœur ne réserve que --header-height).
+    .is-in-minisite.menu-sticky-on-top #portal-header #portal-header-top {
+      margin-top: 0;
+    }
   }
 }

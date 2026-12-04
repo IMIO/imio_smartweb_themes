@@ -103,6 +103,9 @@ $menu-toggler-icon-open: if(
 // Hauteur de la barre d'en-tête (#portal-header-top) en mobile : 16 px de
 // padding + loupe de 46 px + 16 px. À ajuster si l'en-tête d'un thème diffère.
 $menu-mobile-header-height: 78px !default;
+
+// Lien « Aller vers … » des minisites : entrée du menu mobile (false : barre d'origine)
+$to-portal-in-menu: true !default;
 // Glissement des panneaux : courbe « ease-out » (démarre vite, freine à la fin).
 $menu-mobile-duration: 0.6s !default;
 $menu-mobile-easing: cubic-bezier(0.26, 0.97, 0.71, 0.97) !default;

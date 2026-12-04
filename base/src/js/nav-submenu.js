@@ -263,9 +263,101 @@
     updateVisibility();
   }
 
+  // Lien « Aller vers <portail> » (.to-portal) : en mobile, dernière entrée du
+  // menu au lieu d'une barre au-dessus de l'en-tête (elle décalait le logo de
+  // ~41 px et le faisait recouvrir les premières entrées).
+  // L'original reste dans le DOM (bureau) ; le CSS affiche l'un ou l'autre selon
+  // la largeur, jamais les deux.
+  function moveToPortalIntoMenu() {
+    const source = document.querySelector(".to-portal a");
+    const list = document.getElementById("portal-globalnav");
+    if (!source || !list || list.querySelector(".nav-item-to-portal")) return;
+
+    const link = source.cloneNode(true);
+    link.classList.add("nav-link");
+    link.setAttribute("role", "menuitem");
+    link.querySelector("i")?.setAttribute("aria-hidden", "true"); // flèche décorative
+
+    const item = document.createElement("li");
+    item.className = "nav-item nav-item-to-portal";
+    item.setAttribute("role", "presentation");
+    item.appendChild(link);
+    list.appendChild(item);
+  }
+
+  // Menu mobile : démarre sous ce qui est réellement dessiné dans l'en-tête
+  // (logo, loupe, burger, titre qui déborde), pas sous sa boîte. Mesuré à
+  // l'ouverture du menu et au redimensionnement, publié dans --menu-mobile-top.
+  const MENU_TOP_VAR = "--menu-mobile-top";
+  const MENU_TOP_MARGIN = 16; // px sous le logo
+  const MENU_TOP_TOLERANCE = 14; // chevauchement toléré au-delà du départ (6em)
+  const mobileMenuQuery = window.matchMedia("(max-width: 991.98px)");
+
+  // Rogné (« sr-only ») ou réduit à ~1px : lui ou un ancêtre dans l'en-tête
+  function isVisuallyHidden(el, header) {
+    for (let a = el; a && a !== header.parentElement; a = a.parentElement) {
+      const cs = getComputedStyle(a);
+      const r = a.getBoundingClientRect();
+      if (
+        (cs.clip && cs.clip !== "auto") ||
+        (cs.clipPath && cs.clipPath !== "none") ||
+        (r.width <= 2 && r.height <= 2) ||
+        (cs.overflow === "hidden" && (r.width <= 2 || r.height <= 2))
+      ) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function updateMenuTop() {
+    const root = document.documentElement;
+    const header = document.getElementById("portal-header-top");
+    const panel = document.getElementById("portal-globalnav-collapse");
+    if (!header || !panel || !mobileMenuQuery.matches) {
+      root.style.removeProperty(MENU_TOP_VAR);
+      return;
+    }
+    const base = parseFloat(getComputedStyle(panel).fontSize) * 6; // 6em
+    let bottom = 0;
+    header.querySelectorAll("*").forEach((el) => {
+      if (panel.contains(el)) return;
+      const cs = getComputedStyle(el);
+      if (
+        cs.display === "none" ||
+        cs.visibility === "hidden" ||
+        +cs.opacity === 0
+      )
+        return;
+      const r = el.getBoundingClientRect();
+      if (r.width < 4 || r.height < 4 || isVisuallyHidden(el, header)) return;
+      bottom = Math.max(bottom, r.bottom);
+    });
+    if (bottom > base + MENU_TOP_TOLERANCE) {
+      root.style.setProperty(
+        MENU_TOP_VAR,
+        `${Math.ceil(bottom + MENU_TOP_MARGIN)}px`,
+      );
+    } else {
+      root.style.removeProperty(MENU_TOP_VAR);
+    }
+  }
+
+  function initMenuTop() {
+    if (window.jQuery) {
+      // même événement que index.js : jQuery, pas un événement natif
+      window
+        .jQuery("#portal-globalnav-collapse")
+        .on("show.bs.collapse", updateMenuTop);
+    }
+    window.addEventListener("resize", updateMenuTop, { passive: true });
+  }
+
   function init() {
     initPanelPositioning();
     initScrollButtons();
+    moveToPortalIntoMenu();
+    initMenuTop();
   }
 
   if (document.readyState === "loading") {
