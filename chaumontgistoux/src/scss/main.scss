@@ -10,9 +10,11 @@ $enable-roboto-webfont: false;
 //// STYLES
 
 @import "./home/sections";
+@import "./home/a-la-une";
 @import "./home/quick-access";
 @import "./home/participez";
 @import "./home/partenaires";
 @import "./home/banner";
 @import "./footer";
+@import "./header";
 @import "./menu";

@@ -1,0 +1,78 @@
+// Liens de l'en-tête en bureau (maquette) : « Mon compte » en pilule rouge
+// bordée avec l'icône du guichet, loupe dans un rond. Bordure, couleurs et
+// survol : variables $header-links-*.
+
+// Icône du guichet (SVG exporté de la maquette, optimisé) intégrée au
+// CSS, en rouge et en blanc pour le survol.
+@function guichet-icone($couleur) {
+  @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20.5 18.98'%3E%3Cg fill='none' stroke='#{url-encoded-color($couleur)}' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5'%3E%3Cpath d='M8.35 9.49h3.8M8.35 5.606h3.8M12.15 18.23v-2.914c0-1.072-.851-1.942-1.9-1.942s-1.9.87-1.9 1.942v2.913'/%3E%3Cpath d='M4.55 7.547h-1.9c-1.049 0-1.9.87-1.9 1.943v6.797c0 1.072.851 1.942 1.9 1.942h15.2c1.049 0 1.9-.87 1.9-1.942v-9.71c0-1.073-.851-1.943-1.9-1.943h-1.9'/%3E%3Cpath d='M4.55 18.23V2.692C4.55 1.62 5.401.75 6.45.75h7.6c1.049 0 1.9.87 1.9 1.942V18.23'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+// Même chemin que la base (4 id) pour l'emporter sur elle.
+#portal-header #portal-header-top #header-links {
+  .account {
+    display: flex;
+    height: 48px;
+    align-items: center;
+    gap: 8px;
+    border-radius: 24px;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.5;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+
+    &::before {
+      content: "";
+      flex-shrink: 0;
+      width: 20px;
+      height: 19px;
+      background: guichet-icone($primary-svg) center / contain no-repeat;
+    }
+
+    &:hover::before,
+    &:focus::before {
+      background-image: guichet-icone(#fff);
+    }
+
+    // La base colore aussi les span en rouge : sans ça, le texte resterait
+    // rouge sur le fond rouge du survol.
+    span {
+      color: inherit;
+    }
+
+    &:focus-visible {
+      outline: 3px solid $primary-svg;
+      outline-offset: 3px;
+    }
+  }
+
+  #search-link a {
+    width: 48px;
+    height: 48px;
+    border-color: #d9d9d9;
+    transition: border-color 0.2s ease;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+
+    &::before {
+      width: 18px;
+      height: 18px;
+      background-size: contain;
+    }
+
+    &:hover,
+    &:focus-visible {
+      border-color: $black-color;
+    }
+  }
+}

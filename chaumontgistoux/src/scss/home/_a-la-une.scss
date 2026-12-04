@@ -1,0 +1,296 @@
+// « À la une » (maquette) : fond blanc, photo arrondie à gauche posée sur
+// une carte blanche bordée qui porte le texte, bouton « Lire la suite »,
+// barres de pagination sur la photo, flèches en bas à droite de la carte et
+// château d'eau dessiné au bord gauche de l'écran.
+// Couleurs, tailles et paddings du texte : variables $a-la-une-* .
+
+// Flèche ↗ des liens (assets/svg/fleche-lien.svg), en blanc.
+$a-la-une-fleche-blanche: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M11 11V1H1m10 0L1 11' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+.sectionnews.a-la-une {
+  background: #fff;
+
+  // Le château d'eau (z-index -1) reste au-dessus du fond de la section.
+  isolation: isolate;
+
+  // Château d'eau de la maquette (SVG exporté de Figma, 117 × 353 px), au
+  // bord gauche de l'écran, à hauteur de la carte. Sous xxl, il passerait
+  // sous la photo : on ne l'affiche qu'au-delà.
+  @include media-breakpoint-up(xxl) {
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      bottom: -8px;
+      left: 4px;
+      width: 117px;
+      height: 353px;
+      background: url("../../assets/svg/tour-a-la-une.svg") no-repeat;
+      pointer-events: none;
+    }
+  }
+
+  .section-title {
+    margin-bottom: 45px;
+  }
+
+  .swiper-slide > a {
+    position: relative;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .swiper-image {
+    padding-bottom: 0;
+    aspect-ratio: 16 / 9;
+    background-position: center;
+    background-size: cover;
+  }
+
+  // Taille redonnée ici : la règle des actualités de la base
+  // (.sectionnews .swiper_title h3) l'emporte sur celle de l'à la une.
+  .swiper_title h3 {
+    margin: 0 0 12px;
+    font-size: $a-la-une-item-title-font-size;
+    font-family: $font-family-title;
+    font-weight: 700;
+    line-height: 1.084;
+  }
+
+  .swiper_description p {
+    margin: 0;
+    line-height: 1.52;
+  }
+
+  // Bouton « Lire la suite » : la carte entière est déjà le lien, le
+  // bouton n'est qu'un repère visuel ajouté après la description.
+  .swiper_description::after {
+    content: "Lire la suite";
+    display: inline-block;
+    margin-top: 26px;
+    padding: 8px 44px 8px 17px; // flèche de 10 px à 17 px du bord droit
+    background:
+      $a-la-une-fleche-blanche right 17px center / 10px no-repeat,
+      $primary;
+    border-radius: 20.5px;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.52;
+    transition: background-position 0.2s ease;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  // Survol et focus clavier : titre souligné, flèche du bouton qui part
+  // en haut à droite (comme les liens du hero).
+  .swiper-slide > a:is(:hover, :focus-visible) {
+    .swiper_title h3 {
+      text-decoration: underline;
+    }
+
+    .swiper_description::after {
+      background-position:
+        right 13px top calc(50% - 4px),
+        0 0;
+    }
+  }
+
+  .swiper-slide > a:focus-visible {
+    outline: 3px solid $primary;
+    outline-offset: 3px;
+    border-radius: 20px;
+  }
+
+  // Pagination : barres de 57 × 5 px, grises, rouge pour la diapositive
+  // active ($swipper-bullet-color).
+  .swiper-pagination-bullet {
+    width: 57px;
+    height: 5px;
+    margin: 0 !important;
+    background: #ccc;
+    border-radius: 2px;
+    opacity: 100%;
+  }
+
+  // Flèches : ronds blancs cerclés de beige.
+  .swiper-button-next,
+  .swiper-button-prev {
+    width: 34px;
+    height: 33px;
+    border: 2px solid #e6e3dc;
+    box-shadow: none;
+    transition: border-color 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+      border-color: $black-color;
+    }
+
+    &.swiper-button-disabled {
+      opacity: 50%;
+    }
+  }
+
+  // Bureau : photo 16/9 (58 % du conteneur) qui chevauche la carte texte
+  // de 83 px. La carte est dessinée par le ::before du lien et prend la
+  // hauteur de la photo : titre et description sont coupés (2 lignes, 3
+  // dès xxl) pour tenir à côté. Sous xl, le texte ne tiendrait pas : mise
+  // en page mobile.
+  @include media-breakpoint-up(xl) {
+    .swiper-slide > a {
+      display: grid;
+      grid-template-columns: 58% 28px 1fr 40px;
+      grid-template-rows: minmax(16px, 1fr) repeat(4, auto) minmax(16px, 1fr);
+      align-items: start;
+      isolation: isolate;
+
+      &::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 0 0 0 52.4%;
+        background: #fff;
+        border: 1px solid rgba($black-color, 25%);
+        border-radius: 20px;
+      }
+    }
+
+    .swiper-image {
+      align-self: center;
+      margin: 0;
+      grid-column: 1;
+      grid-row: 1 / -1;
+    }
+
+    .auth_source_container_title,
+    .swiper_date,
+    .swiper_title,
+    .swiper_description {
+      grid-column: 3;
+      margin: 0;
+      padding: 0;
+    }
+
+    .auth_source_container_title {
+      justify-self: start;
+      margin-bottom: 12px;
+      padding: 0.25rem 0.75rem;
+      grid-row: 2;
+    }
+
+    .swiper_date {
+      margin-bottom: 12px;
+      grid-row: 3;
+    }
+
+    .swiper_title {
+      grid-row: 4;
+    }
+
+    .swiper_description {
+      grid-row: 5;
+    }
+
+    .swiper_title h3,
+    .swiper_description p {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+
+    @include media-breakpoint-up(xxl) {
+      .swiper_description p {
+        -webkit-line-clamp: 3;
+      }
+    }
+
+    // Pagination posée sur la photo : plus besoin de la place que la base
+    // lui réserve sous les diapositives.
+    .swiper-wrapper {
+      padding-bottom: 0;
+    }
+
+    .swiper-pagination {
+      bottom: 36px;
+      left: 59px;
+      display: flex;
+      width: auto;
+      gap: 11px;
+    }
+
+    .swiper-button-next,
+    .swiper-button-prev {
+      top: auto !important; // la base les centre avec !important
+      bottom: 36px;
+      margin: 0;
+    }
+
+    .swiper-button-next {
+      right: 29px;
+    }
+
+    .swiper-button-prev {
+      right: 76px;
+      left: auto;
+    }
+  }
+
+  // Mobile et tablette : photo puis texte dans la carte bordée.
+  @include media-breakpoint-down(xl) {
+    .swiper-slide > a {
+      padding-bottom: 24px;
+      border: 1px solid rgba($black-color, 25%);
+      border-radius: 20px;
+    }
+
+    .swiper-image {
+      width: 100%;
+      margin: 0 0 24px;
+    }
+
+    .swiper_date,
+    .swiper_title,
+    .swiper_description {
+      padding: 0 24px;
+    }
+
+    .auth_source_container_title {
+      justify-self: start;
+      margin: 0 24px 12px;
+      padding: 0.25rem 0.75rem;
+    }
+
+    .swiper_title h3 {
+      font-size: 1.75rem;
+    }
+
+    // Toutes les diapositives prennent la hauteur de la plus haute : sans
+    // coupe, une longue description laisse un grand vide sous les autres.
+    .swiper_title h3,
+    .swiper_description p {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+    }
+
+    .swiper_description p {
+      -webkit-line-clamp: 4;
+    }
+
+    .swiper-pagination {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .swiper-pagination-bullet {
+      width: 32px;
+    }
+  }
+}

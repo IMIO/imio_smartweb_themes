@@ -1,7 +1,8 @@
 // Menu principal en bureau (maquette) : barre grise arrondie, rubriques en
 // pastille orange au survol, au focus clavier, quand leur sous-menu est
-// ouvert et pour la rubrique de la page en cours. Le menu mobile (sous lg)
-// garde les styles de la base.
+// ouvert et pour la rubrique de la page en cours. Orange plus foncé que la
+// maquette ($cg-corail-fonce) pour que le texte blanc soit lisible. Le menu
+// mobile (sous lg) garde les styles de la base.
 
 @include media-breakpoint-up(lg) {
   #portal-globalnav {
@@ -53,13 +54,13 @@
 
       &:hover,
       &:focus-visible {
-        background: $cg-corail;
+        background: $cg-corail-fonce;
         color: #fff;
       }
     }
 
     > li.inPath > a.nav-link {
-      background: $cg-corail;
+      background: $cg-corail-fonce;
       color: #fff;
     }
   }
@@ -71,7 +72,7 @@
     #portal-globalnav
     > li.show-nav.has_subtree
     > a {
-    background: $cg-corail;
+    background: $cg-corail-fonce;
     color: #fff !important;
   }
 }

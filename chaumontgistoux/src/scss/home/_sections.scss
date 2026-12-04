@@ -1,24 +1,10 @@
-// Fonds de section et cartes : pas de variable de fond pour l'à la une
-// et les actualités, ni de style pour les cartes en vue « liste ».
-
-.a-la-une {
-  background: $grey-bg;
-  box-shadow: 0 0 0 100vmax $grey-bg;
-  clip-path: inset(0 -100vmax);
-}
-
-.a-la-une .swiper-slide > a {
-  @include media-breakpoint-up(lg) {
-    border: 1px solid $cg-border;
-    border-radius: $global-radius;
-    background: $white;
-  }
-}
+// Actualités, agenda et vue « liste ». L'« À la une » (aussi une
+// .sectionnews) a son propre fichier : _a-la-une.scss.
 
 // Actualités (fond beige) et agenda (fond blanc) -------------------------
 // Les deux sections sont déjà en pleine largeur (100vw) dans la base.
 
-.sectionnews {
+.sectionnews:not(.a-la-une) {
   background: $grey-bg;
 
   // Les décors (z-index -1) restent au-dessus du fond de la section.
@@ -185,7 +171,7 @@
       width: 12px;
       height: 12px;
       background-color: currentcolor;
-      mask: url("../../assets/svg/fleche-lien.svg") center / contain no-repeat;
+      mask: $cg-fleche-lien center / contain no-repeat;
     }
   }
 }

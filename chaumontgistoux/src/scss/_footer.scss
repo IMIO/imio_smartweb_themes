@@ -26,6 +26,14 @@
       no-repeat;
   }
 
+  // En mobile, la vague est basse : on écarte le contenu du sol de la
+  // colline.
+  @include media-breakpoint-down(md) {
+    #portal-footer {
+      padding-top: 2rem;
+    }
+  }
+
   // Tous les titres et textes en blanc, y compris ceux des sections ajoutées
   // dans le pied de page (titres en $font-title-color et liens en $primary
   // sinon). Le lien d'évitement (.show-on-focus) garde son style au focus.
@@ -41,4 +49,11 @@
   a:not(.show-on-focus) {
     color: #fff;
   }
+}
+
+// Colophon (mentions légales, crédits) : hors du footer dans le HTML, sans
+// marge sur les côtés ; le texte touchait les bords de l'écran en mobile.
+#portal-colophon {
+  padding-inline: 1rem;
+  text-align: center;
 }

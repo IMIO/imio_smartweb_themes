@@ -14,6 +14,7 @@ $black-color: #1d1d1b; // encre
 
 // Couleurs propres au thème (pas de variable dans la base)
 $cg-corail: #f15a29;
+$cg-corail-fonce: #c94415; // pastille du menu : blanc dessus à 4,86:1 (AA)
 $cg-rose: #fce3de;
 $cg-vert-carte: #0c3121;
 $cg-border: #bfbfbf;
@@ -25,6 +26,10 @@ $cg-gris-fonce: #4a4a49;
 $cg-gris-texte: #2c2c2c;
 $cg-gris-carte: #3c3c3c;
 $cg-gris-menu: #f7f7f7;
+
+// Flèche ↗ des liens (assets/svg/fleche-lien.svg), intégrée au CSS : sert de
+// masque, elle prend la couleur de fond de l'élément.
+$cg-fleche-lien: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M11 11V1H1m10 0L1 11' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 
 //*// TYPOGRAPHY
 
@@ -97,12 +102,16 @@ $header-nav-link-font-family: "Arimo", sans-serif;
 $header-nav-link-font-size: 1rem;
 $nav-first-level-gap: 0;
 $header-links-color: $primary-svg;
-$header-links-account-padding: 0.5rem 1.25rem;
-$header-links-account-border: solid 1px $primary-svg;
-$header-links-account-hover-border: solid 1px $primary-svg;
+// « Mon compte » (E-Guichet de la maquette) : pilule bordée, icône et
+// hauteur dans _header.scss.
+$header-links-account-padding: 0 20px 0 16px;
+$header-links-account-border: solid 1.5px $primary-svg;
+$header-links-account-hover-border: solid 1.5px $primary-svg;
 $header-links-account-hover-bg: $primary-svg;
 $header-links-account-hover-color: #fff;
-$header-search-icon-color: $black-color;
+
+// Loupe au trait de la maquette (1,5 px, #111).
+$header-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='22 22 23 23'%3E%3Cpath d='M43.994 43.994l-5.114-5.113m2.763-6.642a9.404 9.404 0 1 1-18.808 0 9.404 9.404 0 0 1 18.808 0z' fill='none' stroke='%23111' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 $toggler-color: $black-color;
 
 // see_all
@@ -134,13 +143,15 @@ $quick-access-item-title-margin: 35px 0 0;
 $quick-access-title-font-size: 1.25rem;
 $quick-access-title-weight: 700;
 
-// A la une
-$a-la-une-text-bg: #fff;
+// A la une (mise en page de la carte : home/_a-la-une.scss)
+$a-la-une-text-bg: transparent;
 $a-la-une-item-title-color: $primary;
-$a-la-une-item-title-font-size: 2.5rem;
+$a-la-une-item-title-font-size: 2.625rem;
+$a-la-une-item-title-padding: 0;
 $a-la-une-item-description-font-size: 1.125rem;
-$a-la-une-item-description-color: $black-color;
-$a-la-une-item-image-radius: $global-radius;
+$a-la-une-item-description-color: $primary;
+$a-la-une-item-description-padding: 0;
+$a-la-une-item-image-radius: 20px;
 
 // Actu
 // Les $actu-date-* / $event-date-* servent aussi à la vue « liste »

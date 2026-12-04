@@ -10,20 +10,34 @@
 
   // Deux lignes blanches de la maquette (SVG exportés de Figma), aux bords
   // gauche et droit de l'écran. Elles commencent au-dessus du bloc ; le
-  // clip-path ci-dessus les coupe au haut et au bas du fond vert.
-  &::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: 0 calc(50% - 50vw);
-    background:
-      url("../../assets/svg/ligne-participez-gauche.svg") left 0 top -245px no-repeat,
-      url("../../assets/svg/ligne-participez-droite.svg") right 0 top -50px no-repeat;
-    pointer-events: none;
+  // clip-path ci-dessus les coupe au haut et au bas du fond vert. Sous lg,
+  // elles barreraient le titre et les cartes : on ne les affiche qu'au-delà.
+  @include media-breakpoint-up(lg) {
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0 calc(50% - 50vw);
+      background:
+        url("../../assets/svg/ligne-participez-gauche.svg") left 0 top -245px no-repeat,
+        url("../../assets/svg/ligne-participez-droite.svg") right 0 top -50px no-repeat;
+      pointer-events: none;
+    }
+  }
+
+  // Même alignement à gauche que les autres sections (la base double le
+  // padding des blocs de liens).
+  .section-container {
+    padding-inline: 0;
   }
 
   .section-title,
   .table_title span {
+    color: #fff;
+  }
+
+  .rich_description,
+  .table_description {
     color: #fff;
   }
 

@@ -7,6 +7,12 @@
   padding-bottom: 100px;
   background: transparent;
 
+  // Même alignement à gauche que les autres sections (la base double le
+  // padding des blocs de liens).
+  .section-container {
+    padding-inline: 0;
+  }
+
   .section-title {
     margin-bottom: 60px;
     font-size: 42px;
@@ -55,7 +61,7 @@
       height: 12px;
       margin-left: auto;
       background-color: $black-color;
-      mask: url("../../assets/svg/fleche-lien.svg") center / contain no-repeat;
+      mask: $cg-fleche-lien center / contain no-repeat;
     }
 
     &:hover,
