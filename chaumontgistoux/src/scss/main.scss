@@ -18,3 +18,7 @@ $enable-roboto-webfont: false;
 @import "./footer";
 @import "./header";
 @import "./menu";
+
+#portal-globalnav {
+  padding-right: 0;
+}

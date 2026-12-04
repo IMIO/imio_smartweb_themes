@@ -10,16 +10,24 @@
 // titre (≈ 600 px) et l'anneau (644 px) se chevauchent. On masque alors le
 // slider et la section « Huit villages » reprend sa place dans la page.
 
-// Slider en rond, entouré de l'anneau des villages (maquette) :
-// anneau exporté de Figma en 644 px, photo ronde de 540 px centrée,
-// soit 52 px d'écart de chaque côté.
+// Slider en rond, entouré de l'anneau des villages (maquette) : anneau
+// exporté de Figma en 644 px, photo ronde de 540 px centrée (52 px d'écart
+// de chaque côté, repris en % plus bas).
+// Réduit à la hauteur de la colonne gauche (« Bienvenue », titre et les deux
+// boutons : 480 px), centre gardé à la même place que l'anneau de 644 px.
+$hero-anneau-taille: 550px;
+
 .smartweb_herobanner {
   @include media-breakpoint-down(xxl) {
     display: none;
   }
 
-  max-width: 644px;
+  max-width: $hero-anneau-taille;
   aspect-ratio: 1;
+
+  // Haut aligné sur la colonne gauche (top: 160px, posée sous l'en-tête
+  // de 117 px). 80 px d'écart avec la section suivante.
+  margin: 43px 0 80px calc((644px - #{$hero-anneau-taille}) / 2);
   right: -50%;
   transform: initial;
   background: url("../../assets/svg/anneau-villages.svg") center / contain
