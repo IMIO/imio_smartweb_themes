@@ -37,12 +37,188 @@ figcaption {
   z-index: 0;
 }
 
+// Barre d'édition des sections (balisage : imio.smartweb.core, sections/macros.pt).
+// Les sélecteurs sont préfixés par .header-section pour passer devant le CSS du core.
+// Ne pas toucher au display des liens : le core masque .edit-section-move hors tri.
+$edit-bar-border: #e4e7ec;
+$edit-bar-text: #344054;
+$edit-bar-icon: #667085;
+$edit-bar-hover-bg: #f2f4f7;
+$edit-bar-hover-text: #101828;
+$edit-bar-danger: #b42318;
+$edit-bar-focus: #2563eb;
+
 .container.header-section.hide-in-preview {
-  background-color: #f5f5f5;
-  border: 0 solid #ddd;
-  border-radius: 5px;
+  background-color: #fff;
+  border: 1px solid $edit-bar-border;
+  border-radius: 12px;
+  box-shadow:
+    0 1px 2px rgba(16, 24, 40, 6%),
+    0 1px 3px rgba(16, 24, 40, 4%);
   margin: 1rem auto;
-  padding: 0.2rem;
+  padding: 4px;
+}
+
+.header-section {
+  .edit-section-container {
+    gap: 2px;
+    justify-content: flex-start;
+    padding: 0;
+  }
+
+  .edit-section-link {
+    position: relative;
+    flex-direction: row;
+    gap: 0.4rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: 8px;
+    color: $edit-bar-text;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+
+    i,
+    span {
+      color: inherit;
+    }
+
+    i {
+      font-size: 1rem;
+      line-height: 1;
+      color: $edit-bar-icon;
+      transition: color 0.15s;
+    }
+
+    &:hover {
+      background-color: $edit-bar-hover-bg;
+      color: $edit-bar-hover-text;
+
+      i {
+        color: $edit-bar-hover-text;
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid $edit-bar-focus;
+      outline-offset: 1px;
+    }
+  }
+
+  .edit-section-title {
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  // Séparateurs entre les groupes d'actions
+  .edit-section-move {
+    margin-right: 6px;
+  }
+
+  .edit-section-size {
+    margin-left: 6px;
+  }
+
+  .edit-section-move::after,
+  .edit-section-size::before {
+    content: "";
+    position: absolute;
+    top: 22%;
+    bottom: 22%;
+    width: 1px;
+    background-color: $edit-bar-border;
+  }
+
+  .edit-section-move::after {
+    right: -4px;
+  }
+
+  .edit-section-size::before {
+    left: -4px;
+  }
+
+  .edit-section-container .form-select {
+    border: 1px solid #d0d5dd;
+    border-radius: 6px;
+    background-color: #fff;
+    background-position: right 0.45rem center;
+    background-size: 10px 10px;
+    padding: 0.2rem 1.5rem 0.2rem 0.5rem;
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    color: $edit-bar-text;
+
+    &:hover {
+      border-color: #98a2b3;
+    }
+  }
+
+  // Date de modification puis corbeille, poussées à droite
+  .edit-section-container .documentModified {
+    order: 1;
+    margin-left: auto;
+    padding: 0 0.5rem;
+    font-size: 0.75rem;
+    color: $edit-bar-icon;
+    white-space: nowrap;
+
+    span {
+      font-size: inherit;
+    }
+  }
+
+  .edit-section-delete {
+    order: 2;
+
+    &,
+    i {
+      color: $edit-bar-danger;
+    }
+
+    &:hover {
+      background-color: #fef3f2;
+
+      i {
+        color: $edit-bar-danger;
+      }
+    }
+
+    // Icône seule : le libellé reste lu par les lecteurs d'écran
+    .edit-section-title {
+      @include visually-hidden;
+    }
+  }
+
+  // Barre étroite (mobile, sections 1/2, 1/3…) : icônes seules, infobulle via title
+  @container edit-bar (max-width: 760px) {
+    .edit-section-link:not(.edit-section-size, .edit-section-alignment) {
+      padding: 0.5rem;
+
+      .edit-section-title {
+        @include visually-hidden;
+      }
+    }
+  }
+
+  @container edit-bar (max-width: 560px) {
+    .edit-section-container .documentModified {
+      display: none;
+    }
+  }
+}
+
+.manage-section {
+  container: edit-bar / inline-size;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-section .edit-section-link,
+  .header-section .edit-section-link i {
+    transition: none;
+  }
 }
 
 /* Reset propre */
