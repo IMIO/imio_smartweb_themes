@@ -1,3 +1,8 @@
+## [1.0.5](https://github.com/IMIO/imio_smartweb_themes/compare/base-v1.0.4...base-v1.0.5) (2026-12-08)
+
+* Improve edit bar design (c21279e5)
+* Add pnpm pinned-themes command and prettier fix (f565e6fe)
+
 ## [1.0.4](https://github.com/IMIO/imio_smartweb_themes/compare/base-v1.0.3...base-v1.0.4) (2026-11-23)
 
 * Improve base release workflow (ad117d70)
