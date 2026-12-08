@@ -142,9 +142,19 @@ jobs:
             A build has been triggered by ${{ github.actor }} [![${{ github.actor }}](https://avatars.githubusercontent.com/${{ github.actor }}?size=32 =32x32)](https://github.com/${{ github.actor }}) for the following themes:
             ${{ steps.summary.outputs.summary }}
             [Click here to review the changes and eventually deploy to instances]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)
-  build-push:
+  # Validation unique du déploiement. La protection de l'environnement (required
+  # reviewers) est portée par ce seul job : si elle était sur le job matrix,
+  # GitHub demanderait une validation par lot de jobs mis en file d'attente
+  # (plusieurs clics pour 100+ thèmes).
+  approve:
     environment: ${{ needs.get-changed-directories.outputs.environment }}
     needs: get-changed-directories
+    runs-on: gha-runners-smartweb
+    steps:
+      - name: Deployment approved
+        run: echo "Déploiement validé pour l'environnement ${{ needs.get-changed-directories.outputs.environment }}"
+  build-push:
+    needs: [get-changed-directories, approve]
     runs-on: gha-runners-smartweb
     strategy:
       fail-fast: false
