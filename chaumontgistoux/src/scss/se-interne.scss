@@ -1,0 +1,274 @@
+// Sections de liens et de fichiers des pages intérieures.
+// Même univers que les cartes « Partenaires » de l'accueil
+// (home/_partenaires.scss) : carte blanche bordée, pastille rose avec icône
+// rouge, flèche ↗ à droite, fond vert et texte blanc au survol.
+// Fond de section, pleine largeur et texte clair de la base désactivés via
+// les variables $section-file-* / $section-link-* (variables.scss).
+
+// Icône « télécharger » (Lucide), intégrée au CSS : sert de masque, elle
+// prend la couleur de fond de l'élément.
+$cg-icone-telechargement: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3'/%3E%3C/svg%3E");
+
+// Carte horizontale : contenu à gauche, icône ($icone, en masque) poussée à
+// droite.
+@mixin cg-carte-ligne($icone, $taille-icone) {
+  display: flex;
+  height: 100%;
+  min-height: 72px;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+  background: #fff;
+  border: 1px solid rgba($black-color, 10%);
+  border-radius: 10px;
+  color: $cg-gris-carte;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  &::after {
+    content: "";
+    flex-shrink: 0;
+    width: $taille-icone;
+    height: $taille-icone;
+    margin-left: auto;
+    background-color: $black-color;
+    mask: $icone center / contain no-repeat;
+  }
+
+  .table_title {
+    margin: 0;
+
+    span {
+      color: inherit;
+      font-family: $font-family-title;
+      font-size: 1.125rem;
+      font-weight: 700;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: $primary;
+    color: #fff; // 15,6:1 sur le vert
+    .table_title span {
+      color: #fff; // 15,6:1 sur le vert
+    }
+
+    &::after {
+      background-color: #fff;
+    }
+  }
+
+  &:focus-visible {
+    outline: 3px solid $primary;
+    outline-offset: 3px;
+  }
+}
+
+#portal-column-content .sectionlinks:not(.quick-access, .home-call-action),
+#portal-column-content .sectionfiles {
+  // Le nombre de colonnes choisi dans Plone (col-md-4…) vaut pour la
+  // largeur de l'écran, pas pour celle de la section : dans une section
+  // d'un quart de page, trois cartes côte à côte étaient illisibles. On
+  // passe à 2 puis 1 colonne selon la place réelle.
+  .body-section {
+    container-type: inline-size;
+  }
+
+  // .body-section : plus spécifique que la règle de base des pages
+  // (.portaltype-… #content .sectionfiles ul.row { margin-left: 0 }), qui
+  // décalait la liste de la moitié de la gouttière.
+  .body-section ul.row {
+    --bs-gutter-x: 16px;
+    --bs-gutter-y: 16px;
+
+    margin-inline: calc(var(--bs-gutter-x) * -0.5);
+    margin-bottom: 0;
+    padding-left: 0;
+
+    > li {
+      margin-bottom: 0;
+      list-style: none;
+    }
+  }
+
+  // Seules les grilles de 3 colonnes ou plus passent à 2 : une liste
+  // d'une colonne (col-md-12) doit rester sur toute la largeur.
+  @container (max-width: 699px) {
+    .body-section ul.row > li:is(.col-md-2, .col-md-3, .col-md-4) {
+      width: 50%;
+    }
+  }
+
+  @container (max-width: 459px) {
+    .body-section ul.row > li:is(.col-md-2, .col-md-3, .col-md-4, .col-md-6) {
+      width: 100%;
+    }
+  }
+
+  .table_display {
+    height: 100%;
+  }
+}
+
+// Fichiers : nom, taille dessous, icône « télécharger » à droite.
+#portal-column-content .sectionfiles a.table_image {
+  @include cg-carte-ligne($cg-icone-telechargement, 20px);
+
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 16px;
+  row-gap: 2px;
+
+  .table_title {
+    grid-column: 1;
+  }
+
+  // Taille du fichier (invisible dans la base : même couleur que le fond).
+  .item_infos {
+    grid-column: 1;
+    color: inherit;
+    font-size: 0.875rem;
+  }
+
+  &::after {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+#portal-column-content .sectionlinks:not(.quick-access, .home-call-action) {
+  // Lien sans image et lien à icône : carte horizontale avec flèche ↗.
+  a.table_image:not(:has(> .image.is-image)) {
+    @include cg-carte-ligne($cg-fleche-lien, 12px);
+
+    // Bloc image vide des liens sans image.
+    .image:not(.is-icon) {
+      display: none;
+    }
+  }
+
+  // Pastille rose de l'icône (comme les partenaires).
+  .image.is-icon {
+    display: flex;
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    background: $cg-rose;
+    border-radius: 9px;
+
+    svg {
+      width: 24px;
+      height: 24px;
+      fill: $primary-svg;
+    }
+  }
+
+  // Lien à image (grille ou carrousel) : carte verticale comme les
+  // actualités, image en haut, titre dessous.
+  a.table_image:has(> .image.is-image),
+  .swiper-slide > a.swiper_link {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    gap: 16px;
+    padding-bottom: 24px;
+    background: #fff;
+    border: 1px solid $cg-border;
+    border-radius: 20px;
+    color: $primary;
+    text-decoration: none;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+
+    .image.is-image,
+    .swiper-image {
+      width: 100%;
+      margin: 0;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      border-radius: 20px 20px 0 0;
+    }
+
+    .table_title,
+    .swiper_title {
+      margin: 0;
+      padding: 0 24px;
+
+      span,
+      h3 {
+        margin: 0;
+        color: inherit;
+        font-family: $font-family-title;
+        font-size: 1.125rem;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+    }
+
+    // Survol et focus clavier : la carte se soulève, le titre se souligne
+    // (comme les actualités).
+    &:hover,
+    &:focus-visible {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba($black-color, 12%);
+
+      span,
+      h3 {
+        text-decoration: underline;
+      }
+    }
+
+    &:focus-visible {
+      outline: 3px solid $primary;
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+
+      &:hover,
+      &:focus-visible {
+        transform: none;
+      }
+    }
+  }
+
+  .display-carre a.table_image .image.is-image {
+    aspect-ratio: 1;
+  }
+
+  // Carrousel : place pour la carte qui se soulève, flèches comme
+  // l'« À la une » de l'accueil.
+  .body-section.swiper {
+    margin-top: -8px;
+    padding-top: 8px;
+  }
+
+  .swiper-slide {
+    height: auto;
+  }
+
+  .swiper-button-next,
+  .swiper-button-prev {
+    border: 2px solid #e6e3dc;
+    box-shadow: none;
+    transition: border-color 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+      border-color: $black-color;
+    }
+  }
+}

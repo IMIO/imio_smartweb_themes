@@ -63,6 +63,14 @@
       background: $cg-corail-fonce;
       color: #fff;
     }
+
+    // Sous-menu ouvert : la base ajoute .activated et force toutes les
+    // rubriques en vert avec !important (#portal-globalnav.activated > li
+    // > a). Sur la pastille orange, le texte doit rester blanc.
+    &.activated > li > a.nav-link:is(:hover, :focus-visible),
+    &.activated > li.inPath > a.nav-link {
+      color: #fff !important;
+    }
   }
 
   // Rubrique dont le sous-menu est ouvert. La base force la couleur avec

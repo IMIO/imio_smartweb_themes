@@ -1,0 +1,322 @@
+// Sections contact : carte blanche bordée et arrondie, comme les cartes
+// de liens et de fichiers (se-interne.scss).
+// - Nom précédé d'un filet rouge, comme le « Bienvenue » de l'accueil.
+// - Intitulés (« Contact », « Adresse »…) en petites capitales grises.
+// - Icône au trait devant chaque téléphone, courriel et site.
+// - « Itinéraire » en pilule bordée.
+// Les blocs d'infos se rangent en colonnes selon la largeur de la carte.
+
+// Icône Lucide au trait (viewBox 24 × 24), utilisée en masque : elle prend
+// la couleur de fond de l'élément. escape-svg() vient de Bootstrap.
+@function cg-icone-trait($chemin) {
+  @return escape-svg(
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='#{$chemin}'/></svg>")
+  );
+}
+
+$cg-icone-telephone: cg-icone-trait(
+  "M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+);
+$cg-icone-courriel: cg-icone-trait(
+  "M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm18 2-10 7L2 6"
+);
+$cg-icone-site: cg-icone-trait(
+  "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0zM2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+);
+
+#portal-column-content .section-contact {
+  // Cartes côte à côte (plusieurs contacts) espacées de 24 px ; sous
+  // 280 px de large, elles passent l'une sous l'autre.
+  > .row {
+    gap: 24px;
+    margin-inline: 0;
+  }
+
+  // .body-section : la carte. Même sélecteur que la base
+  // (.contact-type-organization, -mission, -position) pour l'emporter.
+  .body-section {
+    display: grid;
+    min-width: min(100%, 280px);
+    // Colonnes d'au moins 240 px : en dessous (carte d'une demi-page), les
+    // blocs s'empilent plutôt que de couper les adresses e-mail.
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    align-content: start;
+    gap: 24px 32px;
+    padding: 32px;
+    background: #fff;
+    border: 1px solid rgba($black-color, 10%);
+    border-radius: 20px;
+    color: $cg-gris-texte;
+
+    // Cadre décalé des « missions » dans la base.
+    &::after {
+      content: none;
+    }
+
+    @include media-breakpoint-down(md) {
+      padding: 24px;
+    }
+  }
+
+  // Blocs sur toute la largeur de la carte.
+  .contact_logo,
+  .contact_leadimage,
+  .contact_titles,
+  .contact_description,
+  .contact_map,
+  .contact_gallery {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+
+  // Cadres gris avec un appareil photo quand il n'y a pas d'image : on ne
+  // les affiche pas.
+  .contact_placeholder {
+    display: none;
+  }
+
+  .contact_logo img {
+    max-width: 160px;
+    max-height: 80px;
+    object-fit: contain;
+  }
+
+  .contact_leadimage {
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    border-radius: 12px;
+  }
+
+  // Nom du contact, précédé d'un filet rouge de 40 × 3 px.
+  .contact_titles {
+    &::before {
+      content: "";
+      display: block;
+      width: 40px;
+      height: 3px;
+      margin-bottom: 16px;
+      background: $cg-tomate;
+    }
+
+    h2 {
+      margin: 0;
+      color: $primary;
+      font-family: $font-family-title;
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+  }
+
+  .contact_subtitle {
+    margin-top: 6px;
+    color: $cg-gris-fonce;
+  }
+
+  // Intitulés des blocs : petites capitales espacées. .body-section : plus
+  // spécifique que la règle de la base (h3 en 1,25rem).
+  .body-section :is(.contact_informations, .address, .schedule) {
+    h3 {
+      margin: 0 0 12px;
+      color: $cg-gris-fonce; // 8,9:1 sur blanc
+      font-family: $font-family-base;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+  }
+
+  // Bloc « Contact » sans aucune coordonnée : intitulé seul, on le masque.
+  .contact_informations:not(:has(li)) {
+    display: none;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+  }
+
+  // Coordonnées : icône à gauche, libellé (« Secrétariat ») en petit, lien
+  // dessous.
+  .contact_informations_genral li {
+    display: grid;
+    grid-template-columns: 18px 1fr;
+    column-gap: 12px;
+    margin-bottom: 12px;
+    color: $cg-gris-fonce;
+    font-size: 0.875rem;
+    line-height: 1.4;
+
+    &::before {
+      content: "";
+      width: 18px;
+      height: 18px;
+      margin-top: 1px;
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      mask: center / contain no-repeat;
+    }
+
+    &:has(a[href^="tel:"])::before {
+      background-color: $primary-svg;
+      mask-image: $cg-icone-telephone;
+    }
+
+    &:has(a[href^="mailto:"])::before {
+      background-color: $primary-svg;
+      mask-image: $cg-icone-courriel;
+    }
+
+    a {
+      grid-column: 2;
+      color: $black-color;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  // Site internet en lien texte avec un globe, réseaux sociaux en ronds.
+  .contact_informations_social {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+
+    li.website {
+      flex-basis: 100%;
+
+      a {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        color: $black-color;
+        font-weight: 500;
+        text-decoration: none;
+        overflow-wrap: anywhere;
+
+        &::before {
+          content: "";
+          flex-shrink: 0;
+          width: 18px;
+          height: 18px;
+          background-color: $primary-svg;
+          mask: $cg-icone-site center / contain no-repeat;
+        }
+      }
+    }
+
+    li:not(.website) a {
+      display: flex;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba($black-color, 15%);
+      border-radius: 50%;
+      color: $primary;
+      font-size: 1.125rem;
+      text-decoration: none;
+      transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+
+      &:hover,
+      &:focus-visible {
+        background: $primary;
+        border-color: $primary;
+        color: #fff;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+    }
+  }
+
+  .contact_informations_genral a,
+  .contact_informations_social li.website a {
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+      text-decoration-color: $primary-svg;
+      text-underline-offset: 3px;
+    }
+  }
+
+  .contact_address span {
+    line-height: 1.5;
+  }
+
+  // « Itinéraire » : pilule bordée rouge avec la flèche ↗, pleine au survol.
+  .itinerary a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 6px 16px;
+    border: 1px solid $primary-svg;
+    border-radius: 50px;
+    color: $primary-svg; // 6,2:1 sur blanc
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+
+    &::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      background-color: currentcolor;
+      mask: $cg-fleche-lien center / contain no-repeat;
+    }
+
+    &:hover,
+    &:focus-visible {
+      background: $primary-svg;
+      color: #fff;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  // Horaires : lignes séparées par un filet.
+  .schedule table {
+    width: 100%;
+    font-size: 0.875rem;
+
+    td {
+      padding: 6px 0;
+      border-bottom: 1px solid rgba($black-color, 8%);
+
+      &:first-child {
+        padding-right: 12px;
+        color: $cg-gris-fonce;
+      }
+    }
+  }
+
+  .contact_description {
+    line-height: 1.6;
+  }
+
+  .contact_map {
+    overflow: hidden;
+    border-radius: 12px;
+  }
+
+  a:focus-visible {
+    outline: 3px solid $primary;
+    outline-offset: 2px;
+  }
+}

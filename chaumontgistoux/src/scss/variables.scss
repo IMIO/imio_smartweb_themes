@@ -200,3 +200,13 @@ $see-all-font-family: "Roboto", sans-serif; // $font-family-base, pas encore dé
 // Footer (variables Barceloneta)
 $footer-bg: $primary;
 $footer-color: #fff;
+
+// section-files
+$section-file-background-color: transparent !default;
+$enable-full-width-section-files: false !default;
+$enable-light-color-section-files: false !default;
+
+// section-link
+$section-link-background-color: transparent;
+$enable-full-width-section-link: true;
+$enable-light-color-section-link: false;
