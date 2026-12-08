@@ -48,3 +48,12 @@
     }
   }
 }
+
+// Image par défaut des cartes sans image (actualités, agenda, annuaire…) :
+// même principe que Liège, avec le placeholder.jpg propre au thème
+.r-item-img.r-item-img-placeholder {
+  background: url("../../assets/svg/placeholder.jpg");
+  background-size: cover;
+  background-position: center;
+  z-index: -1 !important;
+}
