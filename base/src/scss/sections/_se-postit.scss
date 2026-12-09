@@ -1,19 +1,35 @@
-#body-section-post-it {
+.sectionpostit {
   .swiper-slide {
-    background: #f7f7f7;
-    padding: 2rem 4rem;
-    box-shadow: rgba(0, 0, 0, 16%) 0 1px 4px;
+    padding: $section-postit-item-padding-mobile;
+    border: $section-postit-item-border;
+    border-radius: $section-postit-item-radius;
+    background-color: $section-postit-item-bg;
+    box-shadow: $section-postit-item-shadow;
+    color: $section-postit-item-color;
+    text-align: $section-postit-item-text-align;
+
+    // les flèches (masquées sous md) passent sur les cartes : le padding leur laisse la place
+    @include media-breakpoint-up(md) {
+      padding: $section-postit-item-padding;
+    }
+
+    // le padding de la carte suffit sous le dernier texte
+    > :last-child p {
+      margin-bottom: 0;
+    }
   }
 
-  .swiper-button-prev {
-    top: 50% !important;
-    transform: translateY(-50%) !important;
-    left: 0 !important;
+  .swiper_title h3 {
+    color: $section-postit-title-color;
   }
 
+  .swiper_subtitle p {
+    font-weight: $section-postit-subtitle-weight;
+  }
+
+  // centre des cartes : imio.smartweb.core réserve 50px dessous pour la pagination
+  .swiper-button-prev,
   .swiper-button-next {
-    top: 50% !important;
-    transform: translateY(-50%) !important;
-    right: 0 !important;
+    top: $section-postit-button-top;
   }
 }

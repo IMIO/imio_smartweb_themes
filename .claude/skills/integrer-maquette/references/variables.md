@@ -96,6 +96,26 @@ Un thème ne déclare que les variables qui **diffèrent** de ces valeurs par d�
 | `$header-toggler-icon-close` | `url(svg…)` |
 | `$header-toggler-icon-open` | `url(svg…)` |
 
+## dans ce cas on affiche la croix, sinon l'icône choisie par le thème.
+
+| Variable | Défaut |
+|---|---|
+| `$menu-toggler-icon-cross` | `url(svg…)` |
+| `$menu-toggler-icon-open` | `if(` |
+
+## padding + loupe de 46 px + 16 px. À ajuster si l'en-tête d'un thème diffère.
+
+| Variable | Défaut |
+|---|---|
+| `$menu-mobile-header-height` | `78px` |
+
+## Glissement des panneaux : courbe « ease-out » (démarre vite, freine à la fin).
+
+| Variable | Défaut |
+|---|---|
+| `$menu-mobile-duration` | `0.6s` |
+| `$menu-mobile-easing` | `cubic-bezier(0.26, 0.97, 0.71, 0.97)` |
+
 ## bredcrumb
 
 | Variable | Défaut |
@@ -452,6 +472,22 @@ Un thème ne déclare que les variables qui **diffèrent** de ces valeurs par d�
 | `$section-link-background-color` | `#f8f8f8` |
 | `$enable-full-width-section-link` | `false` |
 | `$enable-light-color-section-link` | `false` |
+
+## section-postit (affichage unique : carrousel)
+
+| Variable | Défaut |
+|---|---|
+| `$section-postit-item-bg` | `#f7f7f7` |
+| `$section-postit-item-color` | `inherit` |
+| `$section-postit-item-padding` | `2rem 4rem` |
+| `$section-postit-item-padding-mobile` | `1.5rem` |
+| `$section-postit-item-border` | `0` |
+| `$section-postit-item-radius` | `$global-radius` |
+| `$section-postit-item-shadow` | `rgba(0, 0, 0, 16%) 0 1px 4px` |
+| `$section-postit-item-text-align` | `left` |
+| `$section-postit-title-color` | `$font-title-color` |
+| `$section-postit-subtitle-weight` | `700` |
+| `$section-postit-button-top` | `calc(50% - 25px)` |
 
 ## section-list-block-img
 

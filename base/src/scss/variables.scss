@@ -419,6 +419,19 @@ $section-link-background-color: #f8f8f8 !default;
 $enable-full-width-section-link: false !default;
 $enable-light-color-section-link: false !default;
 
+// section-postit (affichage unique : carrousel)
+$section-postit-item-bg: #f7f7f7 !default;
+$section-postit-item-color: inherit !default;
+$section-postit-item-padding: 2rem 4rem !default;
+$section-postit-item-padding-mobile: 1.5rem !default;
+$section-postit-item-border: 0 !default;
+$section-postit-item-radius: $global-radius !default;
+$section-postit-item-shadow: rgba(0, 0, 0, 16%) 0 1px 4px !default;
+$section-postit-item-text-align: left !default;
+$section-postit-title-color: $font-title-color !default;
+$section-postit-subtitle-weight: 700 !default;
+$section-postit-button-top: calc(50% - 25px) !default;
+
 // section-list-block-img
 $section-list-block-img-card-title: 1.2rem;
 
