@@ -432,6 +432,11 @@ $section-link-background-color: transparent;
 $enable-full-width-section-link: true;
 $enable-light-color-section-link: false;
 
+// section-postit : garde le rendu d'avant la mise en forme de base (voir common/postit)
+$section-postit-item-bg: transparent;
+$section-postit-item-shadow: none;
+$section-postit-subtitle-weight: 400;
+
 // section-list-block-img
 $section-list-block-img-card-title: 1.25rem;
 

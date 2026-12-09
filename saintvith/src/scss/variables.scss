@@ -391,6 +391,12 @@ $section-link-background-color: $primary-svg;
 $enable-full-width-section-link: true;
 $enable-light-color-section-link: false;
 
+// section-postit : garde le rendu d'avant la mise en forme de base
+$section-postit-item-bg: transparent;
+$section-postit-item-radius: 0;
+$section-postit-item-shadow: 0 0 30px 0 #b0c4de52; // ombre des cartes (home.scss)
+$section-postit-subtitle-weight: 400;
+
 // section-list-block-img
 $section-list-block-img-card-title: 1.2rem;
 
