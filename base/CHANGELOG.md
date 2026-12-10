@@ -1,3 +1,8 @@
+## [1.0.6](https://github.com/IMIO/imio_smartweb_themes/compare/base-v1.0.5...base-v1.0.6) (2026-12-10)
+
+* Defined max-height for sub-menu (d2467f6f)
+* Add variables for sectionposit (02e3b024)
+
 ## [1.0.5](https://github.com/IMIO/imio_smartweb_themes/compare/base-v1.0.4...base-v1.0.5) (2026-12-08)
 
 * Improve edit bar design (c21279e5)
