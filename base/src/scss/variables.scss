@@ -91,6 +91,7 @@ $toggler-color: #000 !default;
 $header-toggler-icon-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='%23000' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E") !default;
 $header-toggler-icon-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='%23000' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E") !default;
 // Menu mobile (_menu-mobile.scss)
+$minisite-logo-max-height: 100px !default;
 // Croix du bouton menu ouvert. Beaucoup de thèmes redéclarent
 // $header-toggler-icon-open avec le hamburger (même icône ouverte et fermée) :
 // dans ce cas on affiche la croix, sinon l'icône choisie par le thème.

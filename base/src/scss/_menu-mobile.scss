@@ -261,3 +261,7 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+.is-in-minisite #portal-logo img {
+  max-height: $minisite-logo-max-height;
+}
