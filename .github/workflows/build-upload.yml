@@ -184,7 +184,19 @@ jobs:
           PLONE_URL: ${{ env.plone_url }}
           PLONE_USERNAME: ${{ secrets.PLONE_USER }}
           PLONE_PASSWORD: ${{ secrets.PLONE_PASSWORD }}
-      - name: Purge cache
+      # Cache Kubernetes (cloud-vinyl) : le site bannit lui-même toutes ses pages
+      # et ressources (endpoint @ban-site-cache d'imio.smartweb.common). Sur le
+      # Varnish Puppet, il ne bannit que le HTML : l'étape suivante y reste nécessaire.
+      - name: Ban site from cache (cloud-vinyl)
+        if: ${{ !env.ACT }} # do not run locally
+        env:
+          PLONE_USERNAME: ${{ secrets.PLONE_USER }}
+          PLONE_PASSWORD: ${{ secrets.PLONE_PASSWORD }}
+        run: |
+          curl --fail-with-body -sS -X POST -H "Accept: application/json" \
+            -u "$PLONE_USERNAME:$PLONE_PASSWORD" "$plone_url/@ban-site-cache"
+      # À retirer quand plus aucun site n'est servi par le Varnish Puppet.
+      - name: Purge cache (Puppet Varnish)
         if: ${{ !env.ACT }} # do not run locally
         uses: IMIO/gha/rundeck-notify@v3.8
         with:

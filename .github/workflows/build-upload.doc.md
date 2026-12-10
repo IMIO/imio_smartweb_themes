@@ -39,13 +39,15 @@ graph TD
         D4[Build themes]
         D5[Upload themes]
         D6[Get vhost]
-        D7[Purge cache]
+        D7[Ban site from cache - cloud-vinyl]
+        D8[Purge cache - Puppet Varnish]
         D1 --> D2
         D2 --> D3
         D3 --> D4
         D4 --> D5
         D5 --> D6
         D6 --> D7
+        D7 --> D8
     end
 
     style A fill:#f9f,stroke:#333,stroke-width:2px
@@ -70,6 +72,7 @@ graph TD
     style D5 fill:#fbf,stroke:#333,stroke-width:2px
     style D6 fill:#bff,stroke:#333,stroke-width:2px
     style D7 fill:#fbb,stroke:#333,stroke-width:2px
+    style D8 fill:#bfb,stroke:#333,stroke-width:2px
 ```
 
 ### Step Descriptions
@@ -97,7 +100,12 @@ graph TD
    - **Build themes**: Compiles the themes.
    - **Upload themes**: Uploads the compiled themes.
    - **Get vhost**: Retrieves virtual host information.
-   - **Purge cache**: Purges the cache to ensure that changes are taken into account.
+   - **Ban site from cache (cloud-vinyl)**: Calls `POST <site>/@ban-site-cache`
+     (imio.smartweb.common) with the Plone credentials used for the upload. The
+     site bans all its pages and resources from the Kubernetes cache (cloud-vinyl);
+     on the Puppet Varnish, it only bans HTML pages.
+   - **Purge cache (Puppet Varnish)**: Runs the Rundeck job that bans the whole vhost
+     on the Puppet Varnish servers. To remove once no site is served by them.
 ### Lancement manuel
 
 Pour builder et pousser des thèmes sans modifier leurs fichiers (ex. après
