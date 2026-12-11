@@ -54,12 +54,25 @@
       display: inline-block;
       transition: all 0.1s ease;
 
-      &:hover,
+      // Au focus, l'aspect normal plus un contour, et non l'aspect du survol :
+      // sinon le bouton qui a le focus ressort plus que les autres (les trois
+      // choix doivent rester à égalité, check-list cookies de l'APD).
+      // :focus est explicite car imio.smartweb.core lui donne un fond gris.
       &:focus {
+        background: $cookie-banner-bg;
+        color: $cookie-banner-color;
+        border: $cookie-banner-border;
+      }
+
+      &:hover {
         background: $cookie-banner-hv-bg;
         color: $cookie-banner-hv-color;
-        outline: none;
         border: $cookie-banner-hv-border;
+      }
+
+      &:focus-visible {
+        outline: 2px solid $cookie-banner-focus-color;
+        outline-offset: 3px;
       }
     }
   }
