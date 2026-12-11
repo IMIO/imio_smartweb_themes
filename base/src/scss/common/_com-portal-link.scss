@@ -32,3 +32,42 @@
   line-height: 1;
   vertical-align: middle;
 }
+
+// En mobile, le lien passe de la barre au-dessus de l'en-tête (elle décalait le
+// logo sur le menu) au bas du panneau du menu. imio.smartweb.core rend les deux
+// (a.to-portal-menu, après la liste du menu) et cache la copie par défaut.
+@include media-breakpoint-down(lg) {
+  .to-portal {
+    display: none;
+  }
+
+  .to-portal-menu {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-top: 1.5rem;
+    padding: 10px 1rem;
+    border-radius: 10px;
+    background: $to-portal-link-bg;
+    color: $to-portal-link-color;
+    line-height: 1;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      background: $to-portal-link-hv-bg;
+      color: $to-portal-link-hv-color;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $to-portal-link-hv-bg;
+      outline-offset: 3px;
+    }
+  }
+
+  // Menu sticky : le core décale l'en-tête de 1.8rem pour laisser la place à
+  // la barre, cachée ici.
+  .is-in-minisite.menu-sticky-on-top #portal-header #portal-header-top {
+    margin-top: 0;
+  }
+}
