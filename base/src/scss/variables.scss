@@ -482,6 +482,9 @@ $cookie-banner-border: 2px solid #1863dc !default;
 $cookie-banner-hv-border: 2px solid #1863dc !default;
 $cookie-banner-color: #fff !default;
 $cookie-banner-hv-color: #1863dc !default;
+// Contour des boutons au focus clavier, dessiné sur le fond de la bannière
+// (#fff) : à surcharger si un thème change ce fond.
+$cookie-banner-focus-color: #353535 !default;
 
 :root {
   --bs-card-spacer-x: 1rem;
