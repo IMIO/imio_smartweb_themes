@@ -32,6 +32,22 @@ $enable-roboto-webfont: false;
   padding-bottom: 0.2rem;
 }
 
+// Minisite + menu sticky, desktop : le cœur descend l'en-tête fixe de 1.8rem pour
+// la barre « Aller vers arlon.be », mais ne réserve que --header-height au-dessus
+// du contenu : l'en-tête coupait le titre. On réserve aussi les 1.8rem, et la barre
+// y tient (avec ses 10px de padding, elle faisait 40px et passait sous l'en-tête).
+// En mobile, la barre est dans le menu et la base remet la marge à 0.
+@include media-breakpoint-up(lg) {
+  .is-in-minisite.menu-sticky-on-top {
+    padding-top: calc(var(--header-height, 80px) + 1.8rem) !important;
+
+    .to-portal a {
+      height: 1.8rem;
+      padding-block: 0;
+    }
+  }
+}
+
 .see_all a::after {
   display: none;
 }
