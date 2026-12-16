@@ -1,3 +1,7 @@
+## [1.0.8](https://github.com/IMIO/imio_smartweb_themes/compare/base-v1.0.7...base-v1.0.8) (2026-12-16)
+
+* Limit logo height in mobile menu (1d26cae1)
+
 ## [1.0.7](https://github.com/IMIO/imio_smartweb_themes/compare/base-v1.0.6...base-v1.0.7) (2026-12-16)
 
 * Minisite: render the Go to link inside menu on mobile (8a5d4317)
