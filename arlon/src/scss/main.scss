@@ -27,6 +27,11 @@ $enable-roboto-webfont: false;
 @import "./common/sectiongallery";
 @import "./minisite-mobile";
 
+.is-in-minisite.menu-sticky-on-top #portal-header #portal-header-top {
+  padding-top: 0.2rem;
+  padding-bottom: 0.2rem;
+}
+
 .see_all a::after {
   display: none;
 }
