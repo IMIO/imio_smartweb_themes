@@ -1,3 +1,8 @@
+## [1.0.7](https://github.com/IMIO/imio_smartweb_themes/compare/base-v1.0.6...base-v1.0.7) (2026-12-16)
+
+* Minisite: render the Go to link inside menu on mobile (8a5d4317)
+* Fix cookie default focus (6af2ab74)
+
 ## [1.0.6](https://github.com/IMIO/imio_smartweb_themes/compare/base-v1.0.5...base-v1.0.6) (2026-12-10)
 
 * Defined max-height for sub-menu (d2467f6f)
