@@ -69,6 +69,25 @@
     z-index: 99;
   }
 
+  // Logo limité en hauteur. La limite porte sur l'image ou le SVG, qui donnent
+  // sa hauteur au lien : posée sur le lien, elle ferait déborder le logo des
+  // minisites (lien avec padding). Plus étroit que le lien une fois réduit, le
+  // logo y reste centré. Sélecteur plus fort que celui des minisites
+  // ($minisite-logo-max-height), qui vaut aussi en mobile.
+  #portal-header-top #portal-logo {
+    img,
+    svg {
+      display: block;
+      max-height: $menu-mobile-logo-max-height;
+      margin-inline: auto;
+    }
+
+    // largeur fixée par un thème (width: 100 %) : l'image garde ses proportions
+    img {
+      object-fit: contain;
+    }
+  }
+
   // ---------------------------------------------------------------------------
   // Panneau principal
   // ---------------------------------------------------------------------------
