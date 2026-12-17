@@ -6,9 +6,12 @@
   );
 }
 
-// Le hero n'a deux colonnes qu'à partir de xxl (1400 px) : en dessous, le
-// titre (≈ 600 px) et l'anneau (644 px) se chevauchent. On masque alors le
-// slider et la section « Huit villages » reprend sa place dans la page.
+// Le hero a deux colonnes dès lg (992 px). Entre lg et xxl (1400 px),
+// l'anneau, le titre et la colonne gauche rétrécissent pour tenir dans le
+// conteneur (960 px puis 1140 px de large). Sous lg, le conteneur (720 px)
+// est trop étroit et le menu passe en burger (en-tête d'une autre hauteur) :
+// on masque alors le slider et la section « Huit villages » reprend sa
+// place dans la page.
 
 // Slider en rond, entouré de l'anneau des villages (maquette) : anneau
 // exporté de Figma en 644 px, photo ronde de 540 px centrée (52 px d'écart
@@ -18,7 +21,7 @@
 $hero-anneau-taille: 550px;
 
 .smartweb_herobanner {
-  @include media-breakpoint-down(xxl) {
+  @include media-breakpoint-down(lg) {
     display: none;
   }
 
@@ -49,10 +52,21 @@ $hero-anneau-taille: 550px;
 // Colonne gauche du hero, posée par-dessus l'en-tête (visiteurs seulement,
 // pour ne pas gêner l'édition).
 body:not(.userrole-authenticated) .home-call-action.sectionlinks {
-  @include media-breakpoint-up(xxl) {
+  @include media-breakpoint-up(lg) {
     position: absolute;
     top: 160px;
     padding: 0;
+  }
+}
+
+// La base centre les .row de la page d'accueil avec max-width: 992px, donc
+// aussi à 992 px pile : la colonne gauche, en position absolue, serait
+// centrée sur l'anneau.
+@include media-breakpoint-up(lg) {
+  .portaltype-imio-smartweb-portalpage
+    #content-core
+    .row:has(> .home-call-action) {
+    justify-content: flex-start;
   }
 }
 
@@ -197,4 +211,38 @@ body:not(.userrole-authenticated) .home-call-action.sectionlinks {
       }
     }
   }
+}
+
+// Hero réduit entre lg et xxl : anneau collé au bord droit du conteneur,
+// colonne gauche sur le reste moins 40 px d'écart, titre et surtitre réduits
+// dans la même proportion que la colonne (84 px et 44 px pour 654 px de
+// large) pour garder les mêmes retours à la ligne. L'anneau garde la hauteur
+// de la colonne gauche.
+@mixin cg-hero-reduit($anneau, $colonne) {
+  .smartweb_herobanner {
+    max-width: $anneau;
+    margin-left: calc(50% - #{$anneau});
+  }
+
+  .home-call-action.sectionlinks {
+    max-width: $colonne;
+
+    .section-container::before {
+      font-size: round(44px * $colonne / 654px);
+    }
+
+    .section-title {
+      font-size: round(84px * $colonne / 654px);
+    }
+  }
+}
+
+// Conteneur de 960 px.
+@include media-breakpoint-only(lg) {
+  @include cg-hero-reduit($anneau: 420px, $colonne: 500px);
+}
+
+// Conteneur de 1140 px.
+@include media-breakpoint-only(xl) {
+  @include cg-hero-reduit($anneau: 500px, $colonne: 600px);
 }
