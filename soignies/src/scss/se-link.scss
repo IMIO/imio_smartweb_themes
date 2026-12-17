@@ -423,7 +423,13 @@
 // Sans image → fond rose
 .portaltype-imio-smartweb-page #main-container .sectionlinks,
 .portaltype-imio-smartweb-procedure #main-container .sectionlinks {
+  // Cartes de même hauteur sur une ligne (0.5rem = marge basse de .table_display)
+  .table_display:has(> .no-image) {
+    height: calc(100% - 0.5rem);
+  }
+
   .table_display .table_image.no-image {
+    height: 100%;
     background-color: $primary-rose;
     background-image: url("../../assets/svg/icon-ouvrir.svg");
     background-repeat: no-repeat;
@@ -452,8 +458,17 @@
       font-size: 16px;
     }
 
+    .table_description {
+      padding: 0 var(--bs-card-spacer-x) var(--bs-card-spacer-y);
+
+      p:last-child {
+        margin-bottom: 0;
+      }
+    }
+
     div,
     span,
+    p,
     a {
       color: #fff !important;
     }

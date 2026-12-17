@@ -284,6 +284,57 @@ footer {
         }
       }
     }
+
+    // Newsletter : sous les réseaux sociaux, bouton avec enveloppe + texte
+    li:has(a[title*="newsletter" i]) {
+      order: 1;
+      width: 100% !important;
+      margin-top: 40px; // les icônes au-dessus sont en absolute (40px de haut)
+
+      .table_display .table_image {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 20px;
+        background: $primary-rose;
+        border-radius: 50px;
+        transition: all 0.5s ease;
+
+        &::after {
+          content: "Newsletter";
+        }
+
+        .image {
+          position: static !important;
+          flex-shrink: 0;
+          width: 20px !important;
+          height: 20px !important;
+          margin: 0;
+          background: none;
+
+          svg {
+            display: none;
+          }
+
+          &::before {
+            content: "";
+            width: 20px;
+            height: 20px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>')
+              no-repeat center / contain;
+          }
+        }
+
+        &:hover,
+        &:focus {
+          background: $primary-dark-rose;
+
+          .image {
+            background: none;
+          }
+        }
+      }
+    }
   }
 }
 
