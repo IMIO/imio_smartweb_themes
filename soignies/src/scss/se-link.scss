@@ -461,6 +461,12 @@
     .table_description {
       padding: 0 var(--bs-card-spacer-x) var(--bs-card-spacer-y);
 
+      p {
+        font-size: 12px;
+        line-height: 1.4;
+        text-decoration: underline;
+      }
+
       p:last-child {
         margin-bottom: 0;
       }
