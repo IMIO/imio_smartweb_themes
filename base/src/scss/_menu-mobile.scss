@@ -149,8 +149,14 @@
   // Sous-menus (tous niveaux) : plein écran, glissent depuis la droite.
   // Une seule croix (celle du bouton burger) : celle du panneau est retirée.
   // Le contenu démarre sous la barre d'en-tête.
+  // Seule la liste défile : « Retour » et le titre restent visibles. Même
+  // comportement à toutes les largeurs (dès md, _sitenav.scss passait déjà
+  // le sous-menu en colonne flex avec la liste qui défile ; en dessous,
+  // c'était tout le panneau).
   // ---------------------------------------------------------------------------
   #portal-globalnav-wrapper .navbar-nav li .has_subtree.dropdown {
+    display: flex;
+    flex-direction: column;
     position: fixed !important;
     z-index: 1;
     top: 0;
@@ -160,8 +166,7 @@
     height: 100dvh;
     max-height: none; // base (≥ md) : 85vh
     padding-top: $menu-mobile-header-height;
-    overflow: hidden auto;
-    overscroll-behavior: contain; // le défilement ne passe pas à la page
+    overflow: hidden;
     background: #fff;
     box-shadow:
       0 0 6.5px rgb(0 0 0 / 4.7%),
@@ -180,6 +185,15 @@
 
     .close-nav {
       display: none;
+    }
+
+    // min-height: 0 : sans lui, l'élément flex garde la hauteur de son
+    // contenu et ne défile pas.
+    > ul {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain; // le défilement ne passe pas à la page
     }
   }
 
