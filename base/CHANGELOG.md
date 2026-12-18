@@ -1,3 +1,7 @@
+## [1.0.9](https://github.com/IMIO/imio_smartweb_themes/compare/base-v1.0.8...base-v1.0.9) (2026-12-18)
+
+* Fix mobile menu scroll (0db739a9)
+
 ## [1.0.8](https://github.com/IMIO/imio_smartweb_themes/compare/base-v1.0.7...base-v1.0.8) (2026-12-16)
 
 * Limit logo height in mobile menu (1d26cae1)
